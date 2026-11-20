@@ -1,125 +1,146 @@
 ---
 title: "Martial Arts Gym Management Software Comparison (2026)"
-description: "Should a dojo run general gym software or a martial-arts-specific platform? Six options compared on belt testing support, published pricing and lock-in. Verified July 2026."
+description: "Gym software or martial arts software for your school? Six platforms compared on belt testing and prices from each vendor's own site, checked Nov 20, 2026."
 image: /images/blog-dojo-interior.jpg
 imageAlt: "Interior of a martial arts dojo showing training space and equipment"
 date: "2026-02-06"
-updatedDate: "2026-07-29"
+updatedDate: "2026-11-20"
 tags: ["Software"]
 author: "BeltManager Team"
 faqs:
   - question: "Can I use general gym management software for a martial arts school?"
-    answer: "Yes, and plenty of schools do. The trade-off is rank. General gym platforms handle memberships, bookings and payments well but treat belt progression as a custom field you maintain manually. If grading drives your class structure and retention, that manual work recurs at every grading. If you run mixed fitness programming and rank is secondary, general gym software is often the better fit."
+    answer: "Yes, and many schools do. Some gym platforms now describe belt features for martial arts: Gymdesk's and Zen Planner's own martial arts pages (checked November 20, 2026) describe rank requirements, promotion eligibility and testing. Check how belt testing works in a trial with your own belt ladder rather than relying on the category label."
   - question: "What is the difference between gym software and martial arts software?"
-    answer: "Martial arts software treats rank progression, grading events, time-in-grade and curriculum as built-in concepts. Gym software treats members, classes and payments as the core model, with rank bolted on if at all. Clubworx illustrates the gap precisely: it is gym software that sells martial arts grading events as a $10/month add-on."
+    answer: "Martial arts software is sold only to martial arts schools, so belts, belt testing and curriculum sit at the center of the product. Gym software is sold to many kinds of gyms and studios and adds martial arts features alongside. For example, Clubworx sells to many business types and lists martial arts belt test events as a separate add-on on two of its paid plans (pricing page checked November 20, 2026)."
   - question: "Which gym management software is cheapest for a martial arts school?"
-    answer: "At under 20 active members, Clubworx's free tier costs nothing. Between 25 and 50 students, Kicksite ($49-$99/month) and Martialytics ($69/month) are the cheapest purpose-built options. Gymdesk starts at $75/month for up to 50 members. BeltManager is free for up to 25 students, with paid plans at £29 / £49 / £79 a month. Verified July 2026."
+    answer: "BeltManager is free for up to 25 active students and Clubworx is free for up to 20 active members. Among paid entry prices on the vendors' own pricing pages, checked November 20, 2026: Kicksite $49 a month (0-25 students), Martialytics $69 (0-50 students), and Gymdesk $75 with Gymdesk Payments or $100 without (up to 50 members). BeltManager's paid plans are $29, $49 and $79 a month."
   - question: "Do I need martial arts software if I only teach one discipline?"
-    answer: "It depends on whether you grade. A single-discipline school that runs regular belt testing gets more from martial-arts-specific software than a multi-discipline gym that rarely grades. The number of arts you teach matters less than how central rank is to your student journey."
+    answer: "It depends on how often you run belt tests. A single-discipline school that tests regularly gets more from strong belt testing features than a multi-discipline gym that rarely tests. How central rank is to your students matters more than the number of arts you teach."
   - question: "What should I check before switching gym management software?"
-    answer: "Three things: whether you can export your full student list and grading history, what the payment processing rate is on top of the subscription, and what your cancellation terms are. Processing margin and exit friction cost more than the subscription difference between most of these platforms."
+    answer: "Three things: whether you can export your full student list and belt history, what payment processing costs on top of the subscription, and what your cancellation terms are. Processing costs and exit terms can outweigh the subscription difference between platforms."
 ---
 
-Most "gym management software comparison" articles are written for gyms. If you run a dojo, the comparison you actually need is a step earlier: **should you be buying gym software at all, or something built around rank?**
+If belt testing drives your school and you want a system built only for martial arts, Kicksite, Martialytics, Spark Membership and BeltManager (free up to 25 students) are the martial-arts-only options here. If you also run fitness classes, Gymdesk and Zen Planner sell to many kinds of gyms but both describe belt promotion features on their own martial arts pages, and Clubworx suits very small schools that want a free plan (up to 20 active members, priced in Australian dollars). Every competitor price and feature below comes from the vendor's own website, checked on **November 20, 2026**, with a link to the page.
 
-That question decides more than which vendor you pick. We build [martial arts software](/martial-arts-software/), so we have an obvious bias — this guide is written to be useful even if you conclude general gym software is the right call for your school, which for some schools it genuinely is.
+Most "gym management software comparison" articles are written for gyms. If you run a martial arts school, the question comes a step earlier: **should you buy gym software at all, or something built around belts?** We build [martial arts software](/martial-arts-software/), so we have an obvious bias. This guide is written to be useful even if you decide gym software is the right call for your school.
 
-All pricing below was verified against vendor pricing pages in **July 2026**.
+## The real dividing line: how belt testing works
 
-## The real dividing line: does it understand rank?
+Every platform here manages members, classes, bookings and payments. That's table stakes and not worth choosing on. The line used to be simple: martial arts software understood belts and gym software didn't. That's no longer true. On their own websites, the gym platforms in this comparison describe belt features too:
 
-Every platform here manages members, classes, bookings and payments competently. That is table stakes and not worth choosing on. The dividing line is what happens at a grading.
+- **Gymdesk**'s martial arts page describes setting what each rank takes (classes, hours, time at rank, skills or age), automatic stripes, and a list of who's ready for promotion day.
+- **Zen Planner**'s martial arts page describes tracking belts, stripes and skill milestones, promotion-eligibility notifications and testing events.
+- **Clubworx** lists style and belt tracking, and sells <span data-uk>"Martial arts grading events"</span> as an add-on on its Accelerating and Established plans.
 
-**Martial-arts-first platforms** treat rank as a core object. Time-in-grade, eligibility, curriculum requirements, grading events and promotion history are built in. When you run a grading, the system already knows who is eligible.
-
-**General gym platforms** treat rank as metadata. You can record a belt in a custom field, but nothing computes eligibility, nothing tracks time-in-grade, and generating a grading list means exporting to a spreadsheet and filtering by hand.
-
-Clubworx makes the gap unusually visible: it is gym software that sells **martial arts grading events as a $10/month add-on** on its paid plans. That is an honest reflection of where rank sits in a gym-first product — useful, supported, but an extra.
+So don't choose on the category label. Choose on how belt testing works day to day. In a trial, set up your real belt ladder and check four things: does it work out who is eligible from attendance and time at each belt, can you run a belt test session and record results quickly, does it print certificates, and can parents see their child's progress?
 
 ## Comparison table
 
-| Platform | Built for | Rank/grading | Entry price | Free tier |
+| Platform | Sold to | Belt features (vendor's own words) | Entry price | Free plan |
 |---|---|---|---|---|
-| **Kicksite** | Martial arts | Core | $49/mo (0–25 students) | No |
-| **Martialytics** | Martial arts | Core | $69/mo (0–50 students) | No |
-| **BeltManager** | Martial arts | Core | Free up to 25 students; £29 / £49 / £79 | Yes, ≤25 students |
-| **Clubworx** | Gyms/studios | $10/mo add-on | A$0 (≤20 members) | Yes, ≤20 |
-| **Gymdesk** | Gyms/studios | Not rank-first | $75/mo (≤50 members) | No |
-| **Zen Planner** | Fitness businesses | Not rank-first | $99/mo (Studio) | No |
+| **Kicksite** | Martial arts schools | Attendance and belt tracking, promote with a click | $49/mo (0–25 students) | None listed |
+| **Martialytics** | Martial arts schools | Belt eligibility from attendance and skill progression, certificates | $69/mo (0–50 students) | None listed |
+| **Spark Membership** | Martial arts schools | Belt history on student profiles | $199/mo after an 8-week trial | None listed |
+| **BeltManager** | Martial arts schools | Ready-to-test list from attendance and time at each belt, belt test sessions, certificates | Free up to 25 students; then $29 / $49 / $79 | Yes, up to 25 students |
+| **Gymdesk** | Many gym types, including martial arts | Rank requirements, automatic stripes, ready-for-promotion list | $75/mo with Gymdesk Payments, $100 without (up to 50 members) | None listed |
+| **Zen Planner** | Gyms and fitness businesses, including martial arts | Belts, stripes, promotion eligibility, testing events | Studio from $99/mo | None listed |
+| **Clubworx** | Many gym and studio types, including martial arts | Style and belt tracking; belt test events add-on | Free (up to 20 members); paid from A$109/mo | Yes, up to 20 members |
 
-Prices as published July 2026. Clubworx in AUD; others in USD.
+Prices and features read from each vendor's own website on November 20, 2026 (sources under each platform below). Clubworx prices in Australian dollars; the others show US dollars or a plain $ sign.
 
 ## Where each one fits
 
-### Kicksite — martial arts, cheapest entry
+### Kicksite: martial arts only, lowest paid entry
 
-$49/month for up to 25 students, rising to $99 (26–50), $149 (51–100) and $199 (101+). Every feature is available at every tier, which removes the usual trap where growing past a member threshold also unlocks the feature you needed six months ago.
+$49 a month for 0–25 students, then $99 (26–50), $149 (51–100) and $199 (101+). All features are included at every tier, so growing past a band doesn't also unlock a feature you were missing. Kicksite describes attendance and belt tracking built for martial arts programs.
 
-Best for small and mid-size schools that want martial-arts-native grading without negotiating over features. The bands step up faster than competitors, so it becomes comparatively expensive around the 100-student mark.
+Best for small martial arts schools that want a dedicated platform at the lowest paid entry price. Its bands step up faster than Martialytics', so from 26 students it costs more than Martialytics.
 
-### Martialytics — martial arts, most consistent as you grow
+Source: [Kicksite pricing](https://kicksite.com/pricing/), checked November 20, 2026.
 
-$69/month for up to 50 active students, then $99 (51–100), $129 (101–200) and $199 (200+). Leads and inactive students don't count toward your tier, which matters if you carry a long tail of lapsed members. States no payment-processing markup beyond standard Stripe rates.
+### Martialytics: martial arts only, flatter as you grow
 
-Best for schools planning to grow, because the curve is flatter than Kicksite's across the mid range.
+$69 a month for 0–50 students, then $99 (51–100), $129 (101–200) and $199 (200+), in USD, with every feature on every plan. Leads and inactive students are free, and the pricing page states no payment processing markup on top of standard Stripe rates. Its karate page describes belt eligibility worked out from attendance and skill progression, plus certificates.
 
-### BeltManager — martial arts, free up to 25 students
+Best for schools planning to grow, because its price changes less across the mid range than Kicksite's.
 
-Free for up to 25 students, then £29 / £49 / £79 a month for up to 75 / 150 / unlimited students, with every feature on every plan and belt and rank progression built in rather than bolted on.
+Sources: [Martialytics pricing](https://www.martialytics.com/pricing) and [Martialytics karate page](https://www.martialytics.com/best-software-for-martial-arts/karate-dojos), checked November 20, 2026.
 
-The honest caveat: we're newer than everything else here, and the integration ecosystem and body of community documentation are correspondingly smaller. If you need a mature third-party integration library, the established platforms have one and we don't yet.
+### Spark Membership: martial arts only, set up for you
 
-### Clubworx — gym software with a free tier and a grading add-on
+An 8-week free trial, then $199 a month, with free student data migration and a dedicated account rep who handles setup. Spark describes its CRM as built for martial arts schools, with belt history on each student profile. The pricing page doesn't say whether the price changes with student count.
 
-A free plan for up to 20 active members, then A$109 (≤100), A$149 (≤250) and A$169 (unlimited). Includes online booking, payments, SMS, a check-in kiosk and attendance tracking.
+Best for schools that want the vendor to do the setup. Ask whether $199 depends on your size.
 
-Best for very small schools who need something free from an established vendor. Two caveats: prices are in **Australian dollars**, and grading events cost **$10/month extra** on paid plans.
+Source: [Spark Membership pricing](https://sparkmembership.com/pricing/), checked November 20, 2026.
 
-### Gymdesk — clean general-purpose gym software
+### BeltManager: martial arts only, free up to 25 students
 
-$75/month for up to 50 active members, then $100 (51–100), $150 (101–200) and $200 (201–400). Includes a responsive website and unlimited staff accounts, month-to-month with no contracts. Frozen and cancelled members don't count toward your tier.
+Free for up to 25 active students, then $29 a month (Club, up to 75), $49 (School, up to 150) or $79 (Academy, unlimited), with every feature on every plan, unlimited staff, no setup fee and no contract. UK schools pay the same numbers in pounds. Paid plans take effect April 1, 2027, and schools that join before then are free until March 31, 2027.
 
-Best for mixed academies running fitness programming alongside martial arts, where rank isn't the organising principle of the timetable.
+Set a minimum time at each belt and a minimum number of classes, and BeltManager builds the list of students ready for belt testing from attendance. You run belt test sessions, record results and print rank certificates, and parents follow progress in a free app.
 
-### Zen Planner — the incumbent
+The honest caveats: BeltManager is made in the UK, and some screens still use UK wording and show dates day first. US card billing is coming in 2027; until then you set up memberships and record payments by hand.
 
-$99/month Studio, $198 Essentials, $348 Ultimate. The most recognised product in this space and the most expensive to run at scale. Its Capterra listing shows no free trial and no free version, and records reviewer complaints about payment-processing fees, billing errors and charges tied to cancellation and merchant requirements.
+See [BeltManager pricing](/pricing/).
 
-Best for larger multi-instructor operations that need the ecosystem and can absorb the cost. Price the processing fees and exit terms before you sign.
+### Gymdesk: gym software with real belt features
 
-## The costs that don't appear on the pricing page
+$75 a month for up to 50 active members with Gymdesk Payments ($100 without), then $100 (51–100), $150 (101–150) and $200 (151–250) with Gymdesk Payments, or $125 / $175 / $240 without. Enterprise (251+ members) is "Contact us", so not published. Every plan includes unlimited staff accounts and a responsive gym website; it's month to month with no contracts, and frozen or cancelled members don't count toward your tier.
 
-**Payment processing.** The subscription is the visible cost; the processing rate is the recurring one. On a school collecting £8,000/month, a one-point difference in processing is £80/month — more than the gap between most of these platforms. Ask for the rate in writing.
+Best for academies running fitness classes alongside martial arts that want one system for both, with belt features its martial arts page describes in detail.
 
-**Add-on modules.** Grading events on Clubworx. Marketing modules, websites and branded apps on the larger platforms. The base price is frequently not the running price.
+Sources: [Gymdesk pricing](https://gymdesk.com/pricing) and [Gymdesk martial arts page](https://gymdesk.com/software/martial-arts), checked November 20, 2026.
 
-**Currency.** Clubworx prices in AUD and the rest in USD. For a UK school, a 10% currency move outweighs the difference between two competing products.
+### Zen Planner: gym software sold in packages
 
-**Migration time.** Getting student records, payment mandates and grading history into a new system is a week of someone's attention. Do it in a quiet period, never in the run-up to a grading.
+Studio starting at $99 a month, Essentials starting at $198, Ultimate starting at $348. A website (from $99 a month), Zen Planner Engage (from $249), a branded mobile app ($99) and card readers ($39) are priced separately, and Zen Planner Payments is "custom pricing". It runs month to month, with an annual contract on request. Its martial arts page describes belt and stripe tracking, promotion-eligibility notifications and testing events.
+
+Best for gyms and fitness businesses that want marketing tools and a website from the same vendor. Every price is a starting price, so ask for a written quote.
+
+Sources: [Zen Planner pricing](https://zenplanner.com/pricing/) and [Zen Planner martial arts page](https://zenplanner.com/martial-arts-software/), checked November 20, 2026.
+
+### Clubworx: gym software with a free plan
+
+Free forever for up to 20 active members, then Growing A$109 a month (up to 100), Accelerating A$149 (up to 250) and Established A$169 (unlimited). The free plan includes one website, online booking, payments, email and SMS, a self check-in kiosk and attendance tracking.
+
+Best for very small schools that want a free plan. Two caveats: prices are in **Australian dollars**, and the belt test events add-on ("$10pm") is listed only on the Accelerating and Established plans.
+
+Source: [Clubworx pricing](https://clubworx.com/pricing/), checked November 20, 2026.
+
+## The costs that don't appear on the headline price
+
+**Payment processing.** The subscription is the visible cost; the processing rate is the recurring one. On a school collecting $8,000 a month in tuition, each percentage point of processing is $80 a month, which is more than the gap between several of these subscriptions. Ask for the rate in writing. Gymdesk's pricing shows the link directly: its plans cost less if you process with Gymdesk Payments.
+
+**Add-ons.** Belt test events on Clubworx's upper plans. A website, Engage marketing, a branded app and card readers on Zen Planner. The base price is often not the running price.
+
+**Currency.** Clubworx prices in Australian dollars. For a US school, exchange-rate moves change the monthly cost.
+
+**Migration time.** Moving student records, memberships and belt history into a new system takes real attention. Do it in a quiet period, never in the run-up to a belt test.
 
 ## How to decide
 
-**Start with grading frequency.** If you grade regularly and eligibility rules matter, buy martial-arts-first software. The manual work of maintaining rank in a gym platform recurs forever and grows with your student count.
+**Start with how often you test.** If you run belt tests regularly and eligibility rules matter, put belt testing first on your list and test it properly in each trial.
 
-**Then find your band.** Every platform prices by active students or members. Locate your number on each pricing page before comparing anything else — it eliminates half the shortlist immediately.
+**Then find your band.** Most platforms price by active students or members. Find your number on each pricing page before comparing anything else.
 
-**Then price the whole thing.** Subscription plus processing plus add-ons. A $49 platform with a rich processing margin can cost more annually than a $99 one without.
+**Then price the whole thing.** Subscription plus processing plus add-ons. A cheaper subscription with costly processing or add-ons can cost more over a year.
 
-**Then test with real data.** Import twenty real students and run one real grading. Vendor demos are built to look effortless; your school's edge cases are what actually break software.
+**Then test with real data.** Import twenty real students and run one real belt test. Demos are built to look effortless; your school's edge cases are what break software.
 
 ## Summary
 
-If rank is central to how you run classes, the martial-arts-first platforms — Kicksite, Martialytics, BeltManager — will save you recurring manual work that general gym software will not.
+If belt testing is central to your school and you want software built only for martial arts, compare Kicksite, Martialytics, Spark Membership and BeltManager.
 
-If you run mixed programming and grade infrequently, Gymdesk and Zen Planner are capable and you're not missing much.
+If you run fitness classes alongside martial arts, Gymdesk and Zen Planner both describe belt features on their own martial arts pages, so check them in a trial rather than ruling them out.
 
-If you have under 20 members and no budget, Clubworx's free tier and BeltManager (free up to 25 students) are the two genuinely free routes, and we've compared them properly in our guide to [free martial arts software](/free-martial-arts-software/).
+If you have 25 or fewer students and no budget, BeltManager (free up to 25 students) and Clubworx (free up to 20 members) are the two free routes. We compare them in our guide to [free martial arts software](/free-martial-arts-software/).
 
-For the full buying comparison ranked by school size, see [best martial arts software 2026](/blog/best-martial-arts-software/).
+For the full buying comparison by school size, see [best martial arts software 2026](/blog/best-martial-arts-software/).
 
 ## Try BeltManager
 
-BeltManager is free for up to 25 students, with paid plans from £29 a month and no card required to start. [See what it does](/martial-arts-software/).
+BeltManager is free for up to 25 students, with paid plans from $29 a month and no credit card needed to start. [See what it does](/martial-arts-software/).
 
 ## Related Articles
 

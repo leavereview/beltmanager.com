@@ -15,12 +15,10 @@ export const UK_PAGES = ['/uk/', '/switch/bmaba-club-manager/', '/terms/', '/pri
 export const PENDING_PAGES = [
   '/blog/adult-karate-classes-guide/',
   '/blog/best-martial-arts-self-defense/',
-  '/blog/best-martial-arts-software/',
   '/blog/bjj-belts-order-complete-guide/',
   '/blog/bjj-blue-belt-guide/',
   '/blog/cost-to-open-gym/',
   '/blog/gym-crm-software-guide/',
-  '/blog/gym-management-software-comparison/',
   '/blog/gym-owner-salary-guide/',
   '/blog/jiu-jitsu-belt-ranks/',
   '/blog/karate-belt-order-complete-guide/',
