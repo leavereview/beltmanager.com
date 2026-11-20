@@ -9,11 +9,11 @@ tags: ["Software"]
 author: "BeltManager Team"
 faqs:
   - question: "Can I use general gym management software for a martial arts school?"
-    answer: "Yes. What matters is how the software handles belt testing day to day, not whether it is sold as gym software or martial arts software. In a trial, set up your real belt ladder and check whether it works out who is eligible from attendance and time at each belt. The comparison above quotes what each platform's own website says about belt features, checked November 20, 2026."
+    answer: "Yes. What matters is how the software handles belt testing day to day, not whether it is sold as gym software or martial arts software. In a trial or demo, set up your real belt ladder and check whether it works out who is eligible from attendance and time at each belt. The comparison in this article quotes what each platform's own website says about belt features, checked November 20, 2026."
   - question: "What is the difference between gym software and martial arts software?"
-    answer: "Martial arts software is built for martial arts schools, so belts, belt testing and curriculum sit at the center of the product. Gym software is built for many kinds of gyms and studios, and some of it includes belt features for martial arts. Compare how belt testing works rather than the label. BeltManager is built for martial arts and builds its ready-to-test list from attendance and time at each belt. The comparison above quotes what each platform's own website says, checked November 20, 2026."
+    answer: "Martial arts software is built for martial arts schools, so belts, belt testing and curriculum sit at the center of the product. Gym software is built for many kinds of gyms and studios, and some of it includes belt features for martial arts. Compare how belt testing works rather than the label. BeltManager is built for martial arts and builds its ready-to-test list from attendance and time at each belt. The comparison in this article quotes what each platform's own website says, checked November 20, 2026."
   - question: "Which gym management software is cheapest for a martial arts school?"
-    answer: "It depends on your school's size, because most platforms price by active students or members. Find your band on each pricing page, then add payment processing and any add-ons to the subscription. BeltManager is free for up to 25 active students, then $29, $49 or $79 a month, with every feature on every plan. The comparison above lists each platform's published prices, checked November 20, 2026."
+    answer: "It depends on your school's size, because most platforms price by active students or members. Find your band on each pricing page, then add payment processing and any add-ons to the subscription. BeltManager is free for up to 25 active students, then $29, $49 or $79 a month, with every feature on every plan. The comparison in this article lists each platform's published prices, checked November 20, 2026."
   - question: "Do I need martial arts software if I only teach one discipline?"
     answer: "It depends on how often you run belt tests. A single-discipline school that tests regularly gets more from strong belt testing features than a multi-discipline gym that rarely tests. How central rank is to your students matters more than the number of arts you teach."
   - question: "What should I check before switching gym management software?"
@@ -26,13 +26,13 @@ Most "gym management software comparison" articles are written for gyms. If you 
 
 ## The real dividing line: how belt testing works
 
-Every platform here manages members, classes, bookings and payments. That's table stakes and not worth choosing on. Belt features don't split the field by category either: on their own websites, the gym platforms in this comparison describe belt features too:
+Belt features don't split the field by category: on their own websites, the gym platforms in this comparison describe belt features too:
 
 - **Gymdesk**'s martial arts page describes setting what each rank takes (classes, hours, time at rank, skills or age), automatic stripes, and a list of who's ready for promotion day.
 - **Zen Planner**'s martial arts page describes tracking belts, stripes and skill milestones, promotion-eligibility notifications and testing events.
 - **Clubworx** lists style and belt tracking, and sells <span data-uk>"Martial arts grading events"</span> as an add-on on its Accelerating and Established plans.
 
-So don't choose on the category label. Choose on how belt testing works day to day. In a trial, set up your real belt ladder and check four things: does it work out who is eligible from attendance and time at each belt, can you run a belt test session and record results quickly, does it print certificates, and can parents see their child's progress?
+So don't choose on the category label. Choose on how belt testing works day to day. In a trial or demo, set up your real belt ladder and check four things: does it work out who is eligible from attendance and time at each belt, can you run a belt test session and record results quickly, does it print certificates, and can parents see their child's progress?
 
 ## Comparison table
 
@@ -54,7 +54,7 @@ Prices and features read from each vendor's own website on November 20, 2026 (so
 
 $49 a month for 0–25 students, then $99 (26–50), $149 (51–100) and $199 (101+). All features are included at every tier, so growing past a band doesn't also unlock a feature you were missing. Kicksite describes attendance and belt tracking built for martial arts programs.
 
-Best for small martial arts schools that want a dedicated platform at the lowest paid entry price among the other platforms here. Its bands step up faster than Martialytics', so from 26 to 200 students it costs more than Martialytics; above 200 students both list $199.
+Best for small martial arts schools that want a dedicated platform at the lowest paid entry price among the competitors here (BeltManager's Club plan is $29). Its bands step up faster than Martialytics', so from 26 to 200 students it costs more than Martialytics; above 200 students both list $199.
 
 Source: [Kicksite pricing](https://kicksite.com/pricing/), checked November 20, 2026.
 
@@ -120,7 +120,7 @@ Source: [Clubworx pricing](https://clubworx.com/pricing/), checked November 20, 
 
 ## How to decide
 
-**Start with how often you test.** If you run belt tests regularly and eligibility rules matter, put belt testing first on your list and test it properly in each trial.
+**Start with how often you test.** If you run belt tests regularly and eligibility rules matter, put belt testing first on your list and test it properly in each trial or demo.
 
 **Then find your band.** Most platforms price by active students or members. Find your number on each pricing page before comparing anything else.
 
@@ -132,7 +132,7 @@ Source: [Clubworx pricing](https://clubworx.com/pricing/), checked November 20, 
 
 If belt testing is central to your school and you want software built for martial arts schools, compare Kicksite, Martialytics, Spark Membership and BeltManager.
 
-If you run fitness classes alongside martial arts, Gymdesk and Zen Planner both describe belt features on their own martial arts pages, so check them in a trial rather than ruling them out.
+If you run fitness classes alongside martial arts, Gymdesk and Zen Planner both describe belt features on their own martial arts pages, so test them with your own belt ladder, in a trial or a demo, rather than ruling them out.
 
 If you have 25 or fewer students and no budget, BeltManager (free up to 25 students) and Clubworx (free up to 20 members) are the two free routes. We compare them in our guide to [free martial arts software](/free-martial-arts-software/).
 
