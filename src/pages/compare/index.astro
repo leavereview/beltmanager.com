@@ -5,28 +5,27 @@ import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro'
 import FeaturedAnswer from '../../components/seo/FeaturedAnswer.astro';
 import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
 
-// All competitor pricing below is taken from the vendor's own public pricing page.
-// Kicksite re-verified against kicksite.com/pricing in August 2026; the remainder
-// verified July 2026 as part of the martial arts software roundup. Currencies are
-// as each vendor lists them — most price in USD, which matters for UK schools.
+// Every competitor statement below comes from docs/seo/2026-11-competitor-facts.md
+// (vendor pricing pages checked 2026-11-20). Do not add a competitor fact that is not
+// in that sheet, and keep the source links and checked date next to the figures.
 const platforms = [
   {
     name: 'Kicksite',
     href: '/compare/kicksite/',
-    positioning: 'Martial-arts-specific, priced by active student count',
+    positioning: 'Built for martial arts programs, priced by active student count',
     price: '$49/mo (0–25 students), rising to $199/mo (101+)',
-    trial: '30 days, via a booked demo',
-    bestFor: 'Small schools that want purpose-built rank tracking and predictable per-student tiers.',
-    gap: 'Cost steps up sharply as you grow; every tier requires a demo call to start.',
+    trial: 'First 30 days free, after booking a demo',
+    bestFor: 'Schools that want belt tracking built for martial arts programs and every feature at every tier.',
+    gap: 'Price steps up with student count: $49 at 0–25 students, $99 at 26–50. Annual prices are not published.',
   },
   {
     name: 'Zen Planner',
     href: '/compare/zen-planner/',
-    positioning: 'The established all-in-one for gyms and martial arts schools',
-    price: '$99/mo (Studio) up to $348/mo (Ultimate)',
-    trial: 'None listed',
-    bestFor: 'Larger schools wanting a mature, broad platform with a long track record.',
-    gap: 'Most expensive option here, no listed free trial, and cancellation terms worth confirming first.',
+    positioning: 'Pricing page talks about gyms and fitness businesses; also sells martial arts software',
+    price: 'Studio starting at $99/mo, Essentials starting at $198/mo, Ultimate starting at $348/mo',
+    trial: 'Pricing page does not mention a free trial',
+    bestFor: 'Schools that want membership, billing, scheduling, member apps and payment processing in one plan.',
+    gap: 'Prices are "starting at" figures, not published by school size; website, branded app and card readers are add-ons.',
   },
 ];
 
@@ -34,25 +33,28 @@ const faqItems = [
   {
     question: 'What is the best martial arts school management software?',
     answer:
-      'There is no universal answer — it turns on your school size and whether you need belt progression as a first-class concept or just a gym CRM. Kicksite is the cheapest purpose-built option at $49/month for up to 25 students. Zen Planner is the most established but starts at $99/month and reaches $348/month. Gymdesk sits between at $75/month for up to 50 members. BeltManager is free up to 25 students, with paid plans at $29 / $49 / $79 a month, and treats rank progression as core rather than a custom field. Pricing verified against vendor sites, July–August 2026.',
+      'There is no universal answer: it turns on your school size and how you run belt testing, so find your price band on each platform before comparing features. BeltManager is free up to 25 students, with paid plans at $29 / $49 / $79 a month and belt progression built in. The comparison on this page lists Kicksite\'s and Zen Planner\'s published prices, checked November 20, 2026, with a link to each vendor\'s pricing page.',
     links: [{ text: 'Full software roundup', url: '/blog/best-martial-arts-software/' }],
   },
   {
     question: 'How much does martial arts software cost per month?',
     answer:
-      'Published 2026 entry prices run from $49/month (Kicksite, up to 25 students) to $249/month (Spark Membership, flat rate). Most purpose-built platforms sit between $69 and $99/month for a school of about 50 students. Note that almost all of them price in US dollars, so UK schools should factor in the exchange rate and any card fees. Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free up to 25 students.',
-    links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
+      'It depends on the platform and on how many active students you have, because prices usually step up in bands. BeltManager is free up to 25 students, then $29, $49 or $79 a month, with every feature on every plan. The comparison on this page and the full roundup list each vendor\'s published prices, checked November 20, 2026, with links to their pricing pages.',
+    links: [
+      { text: 'BeltManager pricing', url: '/pricing/' },
+      { text: 'Full software roundup', url: '/blog/best-martial-arts-software/' },
+    ],
   },
   {
     question: 'Do I need martial-arts-specific software, or will gym software do?',
     answer:
-      'The dividing line is belt progression. Purpose-built platforms treat rank, belt test eligibility and testing cycles as core objects; general gym software usually treats a belt as a custom field you maintain by hand. If you test students for belts, that difference shows up every testing cycle. If you run classes with no ranking system, general gym software will serve you perfectly well and is often cheaper.',
+      'Choose on how belt testing works day to day, not on the category label. Look for belt test eligibility worked out from attendance and time at each belt, belt test sessions with recorded results, and certificates, and check them in a trial or demo with your own belt ladder. If you run classes with no ranking system, those features matter less.',
     links: [{ text: 'Gym software vs dojo software', url: '/blog/gym-management-software-comparison/' }],
   },
   {
     question: 'Why should I trust a comparison written by a competitor?',
     answer:
-      'Read it skeptically — we sell one of the products. What we offer instead of neutrality is verifiability: every competitor price on these pages comes from that vendor\'s own published pricing page and is dated, and we state plainly where a competitor is more established or better suited than we are. Where a vendor does not publish something, we say so rather than filling the gap. Check the figures yourself against the vendor sites.',
+      'Read it skeptically: we sell one of the products. What we offer instead of neutrality is verifiability. Every competitor price on these pages comes from that vendor\'s own pricing page, with the date we checked it and a link to the page. Where a vendor does not publish something, we say so rather than filling the gap. Check the figures yourself against the vendor sites.',
     links: [],
   },
 ];
@@ -62,7 +64,7 @@ const schemaMarkup = {
   '@type': 'CollectionPage',
   name: 'Martial Arts Software Comparisons',
   description:
-    'Honest side-by-side comparisons of martial arts school management software: BeltManager vs Kicksite, Zen Planner and others. Vendor-verified pricing.',
+    'Side-by-side comparisons of martial arts school management software: BeltManager vs Kicksite, Zen Planner and others, with prices from each vendor\'s own pricing page, checked November 20, 2026.',
   url: 'https://beltmanager.com/compare/',
   publisher: { '@type': 'Organization', name: 'BeltManager' },
 };
@@ -70,7 +72,7 @@ const schemaMarkup = {
 
 <BaseLayout
   title="Compare Martial Arts School Software"
-  description="Honest side-by-side comparisons of martial arts management software. Vendor-verified pricing for Kicksite, Zen Planner and BeltManager."
+  description="Side-by-side comparisons of martial arts school software: Kicksite, Zen Planner and BeltManager, with prices from each vendor's own page, checked Nov 20, 2026."
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
 
@@ -88,7 +90,7 @@ const schemaMarkup = {
         <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Platform Comparisons</span>
         <h1 class="text-4xl md:text-5xl font-bold mb-4">Compare Martial Arts School Software</h1>
         <p class="text-xl text-gray-300 mb-8">
-          Side-by-side against the platforms dojo owners actually shortlist. Every competitor price comes from that vendor's own pricing page — and we say where they beat us.
+          Side-by-side against the platforms dojo owners shortlist. Every competitor price comes from that vendor's own pricing page, checked November 20, 2026, and we link the page so you can check it.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary text-lg px-8 py-4">Try BeltManager Free</a>
@@ -99,13 +101,13 @@ const schemaMarkup = {
   </section>
 
   <FeaturedAnswer question="Which martial arts software should a school owner choose?">
-    For a school under 25 students, Kicksite is the cheapest purpose-built option at $49/month, though every tier starts with a demo call. For a larger, established school wanting a mature platform, Zen Planner is the safe choice at $99/month rising to $348/month for its Ultimate tier, with no free trial listed. BeltManager is free up to 25 students, with paid plans at $29 / $49 / $79 a month, and belt progression built in as a core concept rather than a custom field. The decision usually comes down to whether you test students for belts and how fast you expect to grow. Verified against vendor pricing pages, July–August 2026.
+    Kicksite's pricing page lists $49/month for 0–25 students, rising to $199 for 101 or more, with the first 30 days free when you book a demo. Zen Planner lists Studio starting at $99/month, Essentials starting at $198 and Ultimate starting at $348, and its pricing page does not mention a free trial. BeltManager is free up to 25 students, with paid plans at $29 / $49 / $79 a month and belt progression built in. The decision usually comes down to how you run belt testing and how fast you expect to grow. Sources: <a href="https://kicksite.com/pricing/" class="text-brand-red hover:underline">Kicksite pricing</a> and <a href="https://zenplanner.com/pricing/" class="text-brand-red hover:underline">Zen Planner pricing</a>, checked November 20, 2026.
   </FeaturedAnswer>
 
   <section class="section bg-white">
     <div class="container-custom max-w-5xl">
       <h2 class="text-3xl font-bold text-brand-navy mb-3">Head-to-head comparisons</h2>
-      <p class="text-gray-600 mb-10">Each page covers features, published pricing, where the competitor genuinely wins, and who we think we suit better.</p>
+      <p class="text-gray-600 mb-10">Each page covers features, published pricing, what the competitor's own pages offer, and who we think we suit better.</p>
 
       <div class="grid md:grid-cols-2 gap-6">
         {platforms.map((p) => (
@@ -137,6 +139,11 @@ const schemaMarkup = {
         ))}
       </div>
 
+      <p class="text-gray-500 text-sm mt-6">
+        Sources: <a href="https://kicksite.com/pricing/" class="text-brand-red hover:underline">Kicksite pricing</a> and
+        <a href="https://zenplanner.com/pricing/" class="text-brand-red hover:underline">Zen Planner pricing</a>, checked November 20, 2026.
+      </p>
+
       <p class="text-gray-500 text-sm mt-8">
         Want the wider field including Martialytics, Gymdesk, Clubworx and Spark Membership? The
         <a href="/blog/best-martial-arts-software/" class="text-brand-red hover:underline"> full martial arts software roundup</a> compares six named platforms on published 2026 pricing, and
@@ -150,17 +157,17 @@ const schemaMarkup = {
       <h2 class="text-2xl font-bold text-brand-navy mb-6">What actually separates these platforms</h2>
       <div class="space-y-5 text-gray-700">
         <p>
-          Most platforms here will take a booking, take attendance and charge a card (US card billing is coming in 2027 for BeltManager). Those are table stakes. Three things genuinely differ, and they are the ones worth deciding on.
+          Check that any platform takes bookings, records attendance and collects payments the way your school needs (US card billing is coming in 2027 for BeltManager). Beyond that, three things are worth deciding on.
         </p>
         <p>
-          <strong>Whether belt progression is a real concept.</strong> Purpose-built tools model rank, stripes, belt test eligibility and testing cycles directly. General gym software makes a belt a custom text field you maintain yourself — which works until your first belt test with sixty students. See
-          <a href="/martial-arts-software/" class="text-brand-red hover:underline">martial arts management software</a> for what that looks like in practice.
+          <strong>How belt testing works day to day.</strong> Look for belt test eligibility worked out from attendance and time at each belt, belt test sessions with recorded results, and certificates, and check them in a trial or demo with your own belt ladder. See
+          <a href="/martial-arts-software/" class="text-brand-red hover:underline">martial arts management software</a> for what that looks like in BeltManager.
         </p>
         <p>
-          <strong>How pricing scales.</strong> Student-count tiers such as Kicksite's look cheap at 20 students and rather less so at 101. Flat-rate tiers cost more on day one and stop mattering as you grow. Model your expected size in eighteen months, not today.
+          <strong>How pricing scales.</strong> Kicksite's tiers run from $49/month at 0–25 students to $199 at 101 or more (<a href="https://kicksite.com/pricing/" class="text-brand-red hover:underline">Kicksite pricing</a>, checked November 20, 2026). Model your expected size in eighteen months, not today.
         </p>
         <p>
-          <strong>Currency and cancellation.</strong> Almost all of these platforms price in US dollars, which is a real cost for a UK school. And cancellation terms vary far more than the marketing pages suggest — confirm them in writing before you migrate student data, whichever platform you pick. Our
+          <strong>Cancellation and export.</strong> Confirm cancellation terms and how you export your student data in writing before you migrate, whichever platform you pick. Our
           <a href="/martial-arts-billing-software/" class="text-brand-red hover:underline">billing guide</a> covers what to check on payment terms.
         </p>
       </div>

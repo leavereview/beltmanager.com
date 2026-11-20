@@ -6,58 +6,65 @@ import FeaturedAnswer from '../../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
 
-// Kicksite figures taken from kicksite.com/pricing, re-verified August 2026:
-// $49 (0-25 students) / $99 (26-50) / $149 (51-100) / $199 (101+),
-// all features included at every tier, 30-day free trial via a booked demo,
-// discounted annual pricing available on request.
+// Kicksite figures come from docs/seo/2026-11-competitor-facts.md (kicksite.com/pricing,
+// checked 2026-11-20): $49 (0-25 students) / $99 (26-50) / $149 (51-100) / $199 (101+)
+// per month, all features at every tier, first 30 days free via the demo-booking form,
+// discounted annual pricing on request (no figure published), no free plan listed.
+// Do not add a Kicksite fact that is not in that sheet.
+const KICKSITE_PRICING = 'https://kicksite.com/pricing/';
+
 const comparisonRows = [
   { label: 'Belt & rank progression built in', values: [true, true] },
   { label: 'Price at 20 students', values: ['Free (up to 25 students)', '$49/mo'], highlight: true },
   { label: 'Price at 60 students', values: ['$29/mo', '$149/mo'], highlight: true },
   { label: 'Price at 120 students', values: ['$49/mo', '$199/mo'], highlight: true },
-  { label: 'Per-student pricing tiers', values: [false, true] },
-  { label: 'Self-serve sign-up (no demo call)', values: [true, false], highlight: true },
-  { label: 'Free trial', values: ['Not needed — free plan up to 25 students', '30 days, via demo'] },
+  { label: 'Priced by active student count', values: [true, true] },
+  { label: 'Self-serve sign-up (no demo call)', values: [true, 'Free start offered with demo booking'], highlight: true },
+  { label: 'Free trial', values: ['Not needed — free plan up to 25 students', 'First 30 days free, after booking a demo'] },
   { label: 'All features included', values: [true, true] },
   { label: 'Attendance tracking', values: [true, true] },
-  { label: 'Automated recurring billing', values: ['US card billing coming in 2027', true] },
-  { label: 'Class scheduling', values: [true, true] },
-  { label: 'Online class booking', values: ['RSVP only', true] },
-  { label: 'Parent / student portal', values: [true, true] },
-  { label: 'Prices in USD and GBP', values: [true, false], highlight: true },
-  { label: 'Years in market', values: ['Newer platform', 'Long established'] },
+  { label: 'Currency on pricing page', values: ['US dollars; UK schools pay the same numbers in pounds', '$ (no currency code given)'], highlight: true },
 ];
 
 const faqItems = [
   {
     question: 'How much does Kicksite cost compared to BeltManager?',
     answer:
-      'Kicksite publishes four tiers by active student count: $49/month for 0–25 students, $99 for 26–50, $149 for 51–100 and $199 for 101 or more, with all features included at every tier and discounted annual pricing on request. BeltManager is free for up to 25 students, then $29 a month for up to 75, $49 for up to 150 and $79 for unlimited, with every feature on every plan. Note Kicksite prices in US dollars, so a UK school also carries the exchange rate. Verified against kicksite.com/pricing, August 2026.',
-    links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
+      'Kicksite\'s pricing page lists four tiers by active student count: $49/month for 0–25 students, $99 for 26–50, $149 for 51–100 and $199 for 101 or more, with all features included at every tier. It mentions discounted annual pricing to ask about when you book a demo, but publishes no annual figure. BeltManager is free for up to 25 students, then $29 a month for up to 75, $49 for up to 150 and $79 for unlimited, with every feature on every plan. Kicksite figures checked November 20, 2026 on kicksite.com/pricing.',
+    links: [
+      { text: 'BeltManager pricing', url: '/pricing/' },
+      { text: 'Kicksite pricing (checked November 20, 2026)', url: KICKSITE_PRICING },
+    ],
   },
   {
     question: 'Is BeltManager better than Kicksite?',
     answer:
-      'On cost, yes — BeltManager is free up to 25 students and $29–$79/month beyond that, against Kicksite\'s $49–$199/month, and you can sign up yourself rather than booking a demo. On track record, no: Kicksite is a long-established martial arts platform with a large customer base, and we would rather you knew that than found out later. Both treat belt progression as a core concept rather than a bolt-on. If maturity matters more to you than price, Kicksite is a sound choice.',
-    links: [{ text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }],
+      'On cost, BeltManager is lower at every school size: free up to 25 students and $29–$79/month beyond that, against Kicksite\'s published $49–$199/month (checked November 20, 2026). You can also sign BeltManager up yourself without booking a demo. Both treat belt progression as a core concept: Kicksite\'s page describes attendance and belt tracking tools for martial arts programs, with promotion "with the click of a button". Compare them on how belt testing works for your school.',
+    links: [
+      { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') },
+      { text: 'Kicksite pricing (checked November 20, 2026)', url: KICKSITE_PRICING },
+    ],
   },
   {
     question: 'Does Kicksite charge more as my school grows?',
     answer:
-      'Yes — that is the design of its pricing. Growing from 25 to 26 students moves you from $49 to $99/month, and passing 50 moves you to $149. The tiers are transparent and all features are included at each one, so there are no surprises, but the cost curve is steep for a school in a growth phase. BeltManager also steps up by student count, in four plans (Free up to 25, then $29, $49 and $79 a month), with every feature on every plan.',
-    links: [],
+      'Yes, its price is set by active student count. Growing from 25 to 26 students moves you from $49 to $99/month, and passing 50 moves you to $149. The tiers are published and all features are included at each one, so you know what the next tier costs. BeltManager also steps up by student count, in four plans (Free up to 25, then $29, $49 and $79 a month), with every feature on every plan. Kicksite figures checked November 20, 2026.',
+    links: [{ text: 'Kicksite pricing (checked November 20, 2026)', url: KICKSITE_PRICING }],
   },
   {
     question: 'Can I try Kicksite without talking to sales?',
     answer:
-      'Not currently. Kicksite offers a 30-day free trial, but its site routes that through booking a demo first. That is a reasonable model and the demo is genuinely useful for a larger school, though it does mean you cannot evaluate the product on a Sunday evening. BeltManager is self-serve: you sign up and set your school up without speaking to anyone.',
-    links: [{ text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }],
+      'Kicksite\'s pricing page invites you to "book a brief demo and get started", adding "Your first 30 days are free!", and its plan cards also carry a "Try for Free" button. Ask Kicksite how the free start works for you. BeltManager is self-serve: you sign up and set your school up without speaking to anyone. Checked November 20, 2026.',
+    links: [
+      { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') },
+      { text: 'Kicksite pricing (checked November 20, 2026)', url: KICKSITE_PRICING },
+    ],
   },
   {
     question: 'Where does Kicksite genuinely win?',
     answer:
-      'Longevity and support. Kicksite has been serving martial arts schools for years, has a substantial installed base, and its per-student tiers are honest and easy to understand — you always know what the next tier costs. Its demo-led onboarding also means a larger school gets guided setup rather than a blank screen. If you are migrating a hundred students and want somebody on a call while you do it, that is a real advantage.',
-    links: [],
+      'Its pricing is published in full: four tiers by active student count, with every feature included at each one, so you never trade features for price and always know what the next tier costs. Its page also offers a demo to get started, and discounted annual pricing you can ask about when you book it. If you would rather be shown the product by a person than set it up yourself, that is a real difference. Checked November 20, 2026.',
+    links: [{ text: 'Kicksite pricing (checked November 20, 2026)', url: KICKSITE_PRICING }],
   },
   {
     question: 'Can I move my student records from Kicksite to BeltManager?',
@@ -76,13 +83,13 @@ const schemaMarkup = {
   author: { '@type': 'Organization', name: 'BeltManager' },
   publisher: { '@type': 'Organization', name: 'BeltManager' },
   datePublished: '2026-08-19',
-  dateModified: '2026-08-19',
+  dateModified: '2026-11-20',
 };
 ---
 
 <BaseLayout
   title="BeltManager vs Kicksite: Pricing & Features Compared"
-  description="BeltManager vs Kicksite for martial arts schools. Kicksite is $49–$199/month by student count; BeltManager is free to 25 students, then $29–$79. Aug 2026."
+  description="BeltManager vs Kicksite. Kicksite lists $49–$199/month by student count; BeltManager is free to 25 students, then $29–$79. Checked Nov 20, 2026."
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
 
@@ -112,7 +119,7 @@ const schemaMarkup = {
   </section>
 
   <FeaturedAnswer question="How does BeltManager compare to Kicksite?">
-    Kicksite is an established martial arts platform priced by active student count: $49/month for 0–25 students, $99 for 26–50, $149 for 51–100 and $199 for 101 or more, with every feature included at each tier and a 30-day trial arranged through a demo. BeltManager is free up to 25 students and $29 / $49 / $79 a month beyond that, and is self-serve. Kicksite is the more established platform; BeltManager is cheaper at each size. Verified against kicksite.com/pricing, August 2026.
+    Kicksite is martial arts software priced by active student count: $49/month for 0–25 students, $99 for 26–50, $149 for 51–100 and $199 for 101 or more, with every feature included at each tier and the first 30 days free when you book a demo. BeltManager is free up to 25 students and $29 / $49 / $79 a month beyond that, and is self-serve. BeltManager is cheaper at each size. Source: <a href={KICKSITE_PRICING} class="text-brand-red hover:underline">Kicksite pricing</a>, checked November 20, 2026.
   </FeaturedAnswer>
 
   <section class="section bg-white">
@@ -122,8 +129,8 @@ const schemaMarkup = {
         <div class="card p-6 border-t-4 border-gray-300">
           <h3 class="font-bold text-brand-navy text-lg mb-3">Choose Kicksite if…</h3>
           <ul class="space-y-2 text-gray-700 text-sm">
-            <li>Track record matters more to you than price — it has years of martial arts schools behind it.</li>
-            <li>You are migrating a large school and want guided onboarding on a call.</li>
+            <li>You want attendance and belt tracking tools built for martial arts programs, with every feature at every tier.</li>
+            <li>You would rather start with a demo: its page offers the first 30 days free when you book one.</li>
             <li>You want a per-student price you can predict tier by tier.</li>
           </ul>
         </div>
@@ -131,12 +138,15 @@ const schemaMarkup = {
           <h3 class="font-bold text-brand-navy text-lg mb-3">Choose BeltManager if…</h3>
           <ul class="space-y-2 text-gray-700 text-sm">
             <li>You want to try it tonight without booking a demo.</li>
-            <li>You are growing, and do not want the bill to step up every 25 students.</li>
+            <li>You are growing and want more room per plan: the Club plan covers up to 75 students for $29 a month.</li>
             <li>You are a UK school and want to pay in pounds: UK schools pay the same numbers in pounds. See <a href="/uk/" class="text-brand-red hover:underline">BeltManager for UK clubs</a>.</li>
             <li>Cost is the binding constraint right now — BeltManager is free up to 25 students and starts at $29 a month beyond that.</li>
           </ul>
         </div>
       </div>
+      <p class="text-gray-500 text-sm mt-6">
+        Source: <a href={KICKSITE_PRICING} class="text-brand-red hover:underline">Kicksite pricing</a>, checked November 20, 2026.
+      </p>
     </div>
   </section>
 
@@ -144,10 +154,13 @@ const schemaMarkup = {
     <div class="container-custom max-w-4xl">
       <ComparisonTable
         title="BeltManager vs Kicksite"
-        description="Kicksite figures taken from its own published pricing page and re-verified in August 2026."
+        description="Kicksite figures taken from its own pricing page, checked November 20, 2026."
         headers={['Feature', 'BeltManager', 'Kicksite']}
         rows={comparisonRows}
       />
+      <p class="text-gray-500 text-sm mt-4">
+        Source: <a href={KICKSITE_PRICING} class="text-brand-red hover:underline">Kicksite pricing</a>, checked November 20, 2026. BeltManager prices: <a href="/pricing/" class="text-brand-red hover:underline">pricing page</a>.
+      </p>
     </div>
   </section>
 
@@ -155,24 +168,21 @@ const schemaMarkup = {
     <div class="container-custom max-w-4xl">
       <h2 class="text-3xl font-bold text-brand-navy mb-6">What the per-student model actually costs you</h2>
       <p class="text-gray-700 mb-4">
-        Kicksite's pricing is refreshingly transparent, so it is easy to model. The thing worth noticing is that it is a step function, not a curve — the cost does not creep, it jumps.
+        Kicksite describes its pricing as "Simple, transparent pricing", so it is easy to model. The thing worth noticing is that it is a step function, not a curve — the cost does not creep, it jumps.
       </p>
       <p class="text-gray-700 mb-4">
-        A school with 24 active students pays $49/month. Sign two more and you are on $99 — the price has doubled for two students. Cross 50 and it is $149. Cross 100 and it is $199, which is $2,388 a year before the exchange rate. None of this is hidden; it is published plainly on their pricing page. But it does mean that the month you succeed at recruitment is also the month your software bill rises, which is an odd incentive.
+        A school with 24 active students pays $49/month. Sign two more and you are on $99 — the price has doubled for two students. Cross 50 and it is $149. Cross 100 and it is $199, which is $2,388 over twelve months at the monthly price. None of this is hidden; it is published on <a href={KICKSITE_PRICING} class="text-brand-red hover:underline">Kicksite's pricing page</a> (checked November 20, 2026). But it does mean that the month you succeed at recruitment is also the month your software bill rises, which is an odd incentive.
       </p>
       <p class="text-gray-700 mb-8">
         BeltManager is free for up to 25 students, then $29 a month for up to 75, $49 for up to 150 and $79 for unlimited. Every feature is on every plan, with no contract. See the <a href="/pricing/" class="text-brand-red hover:underline">pricing page</a>.
       </p>
 
-      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where Kicksite is genuinely the safer pick</h2>
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where Kicksite may suit you better</h2>
       <p class="text-gray-700 mb-4">
-        We would rather be useful than flattering. Kicksite has been doing this a long time, and there are real situations where that is worth more than a lower price.
-      </p>
-      <p class="text-gray-700 mb-4">
-        If you are moving a school of 150 students with years of belt test history, a guided migration with a person on the other end of a call is genuinely valuable, and Kicksite's demo-led onboarding provides that. BeltManager is self-serve, which is exactly what you want at 20 students and less reassuring at 150.
+        We would rather be useful than flattering. Kicksite's pricing page offers a demo to get started, with the first 30 days free, and discounted annual pricing you can ask about when you book it. Every Kicksite tier includes every feature, so you never trade features for price.
       </p>
       <p class="text-gray-700 mb-8">
-        If you are a US school, Kicksite's dollar pricing is simply its pricing, with none of the exchange-rate friction a UK school carries. And a long-established vendor carries a lower risk of the product changing direction underneath you — a fair thing to weigh against a newer platform, including ours.
+        If you are moving a school of 150 students with years of belt test history and would rather be walked through the product by a person, that matters. BeltManager is self-serve, which is exactly what you want at 20 students and less reassuring at 150.
       </p>
 
       <h2 class="text-3xl font-bold text-brand-navy mb-6">Where we think BeltManager is the better fit</h2>
@@ -180,7 +190,7 @@ const schemaMarkup = {
         <strong>You can evaluate it without an appointment.</strong> Sign up, add your classes, add a few students and see whether it fits your week. No demo, no card, no sales sequence.
       </p>
       <p class="text-gray-700 mb-4">
-        <strong>Growth does not cost you.</strong> Belt progression, class scheduling and
+        <strong>More students per plan.</strong> The Club plan covers up to 75 students for $29 a month and School up to 150 for $49. Belt progression, class scheduling and
         <a href="/martial-arts-crm/" class="text-brand-red hover:underline">lead and retention tracking</a> are all included on every plan.
         <a href="/martial-arts-billing-software/" class="text-brand-red hover:underline">US card billing</a> is coming in 2027.
       </p>
@@ -215,7 +225,7 @@ const schemaMarkup = {
       <div class="grid md:grid-cols-3 gap-6">
         <a href="/compare/zen-planner/" class="card p-6 hover:shadow-lg transition-shadow group">
           <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Zen Planner</h3>
-          <p class="text-gray-600 text-sm">The established all-in-one, $99–$348/month</p>
+          <p class="text-gray-600 text-sm">Published plans and add-ons compared, checked November 20, 2026</p>
         </a>
         <a href="/blog/best-martial-arts-software/" class="card p-6 hover:shadow-lg transition-shadow group">
           <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">Full software roundup</h3>

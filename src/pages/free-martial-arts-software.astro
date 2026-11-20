@@ -9,17 +9,19 @@ const faqs = [
   {
     question: 'Is there genuinely free martial arts software?',
     answer:
-      'Yes, from two directions. Clubworx publishes a permanently free plan for up to 20 active members that includes online booking, payment acceptance, attendance tracking and a self check-in kiosk. BeltManager has a free-forever plan for up to 25 students with every feature included; paid plans start at $29 a month. Most other platforms offer a 15 to 30 day trial rather than a free tier. Pricing verified July 2026.',
+      'Yes, from two directions. Clubworx lists a free-forever plan for up to 20 active members that includes online booking, payment acceptance, attendance tracking and a self check-in kiosk. BeltManager has a free-forever plan for up to 25 students with every feature included; paid plans start at $29 a month. Kicksite, Martialytics and Gymdesk list 30-day free trials instead, and Zen Planner\'s pricing page does not mention a free trial. Checked November 20, 2026 on each vendor\'s pricing page; the sources are linked under the table on this page.',
+    links: [{ text: 'Clubworx pricing (checked November 20, 2026)', url: 'https://clubworx.com/pricing/' }],
   },
   {
     question: 'What is the catch with free martial arts software?',
     answer:
-      'Usually a member cap. Clubworx free stops at 20 active members, and moving past it costs A$109/month. Free tiers also tend to exclude the martial-arts-specific features you came for — Clubworx charges $10/month extra for belt test events even on paid plans. The other common catch is payment processing: free software can still take a margin on every payment you collect.',
+      'Usually a member cap. Clubworx\'s free plan stops at 20 active members, and its next plan, Growing, is A$109 a month for up to 100. Check which plan includes the martial arts features you came for: Clubworx lists its belt test events add-on, at "$10pm" on a page priced in AUD, only on its Accelerating and Established plans. The other common catch is payment processing: free software can still take a margin on every payment you collect. Clubworx figures checked November 20, 2026.',
+    links: [{ text: 'Clubworx pricing (checked November 20, 2026)', url: 'https://clubworx.com/pricing/' }],
   },
   {
     question: 'Can I run a dojo entirely on free software?',
     answer:
-      'Under about 20 students, yes. Above that you are choosing between paying for software and paying in admin time. The realistic threshold is when manual belt test records and chasing payments starts costing you more than an hour a week — at typical class rates that hour is worth more than most subscriptions.',
+      'Under about 20 students, yes. Above that you are choosing between paying for software and paying in admin time. The realistic threshold is when manual belt test records and chasing payments start costing you more than an hour a week; put a value on that hour and compare it with the subscription.',
   },
   {
     question: 'Is free martial arts software safe for student data?',
@@ -40,7 +42,7 @@ const faqs = [
 
 const title = 'Free Martial Arts Software: What the No-Cost Options Actually Cover';
 const description =
-  'Which martial arts software is really free, where the free tiers stop and what the catches are. Clubworx, BeltManager and trial-only tools compared. July 2026.';
+  'Which martial arts software is really free, where the free plans stop and what to check. Clubworx, BeltManager and trial tools compared. Checked Nov 20, 2026.';
 ---
 
 <BaseLayout
@@ -48,7 +50,7 @@ const description =
   description={description}
   schemaType="WebPage"
   publishedDate="2026-07-29"
-  modifiedDate="2026-07-29"
+  modifiedDate="2026-11-20"
 >
   <div class="bg-gray-50 py-4">
     <div class="container-custom">
@@ -71,9 +73,9 @@ const description =
           Free Martial Arts Software
         </h1>
         <p class="text-xl text-gray-300 mb-8">
-          Two platforms are genuinely free. Everything else calls a trial "free" and hopes
-          you won't check. Here's exactly where each one stops, verified against vendor
-          pricing pages in July 2026.
+          Of the platforms we compare, two list a free plan. The others list paid plans,
+          some with a free trial. Here's where each one stops, checked against vendor
+          pricing pages on November 20, 2026.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
           <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary text-lg px-8 py-4">Start Free — No Card</a>
@@ -88,11 +90,12 @@ const description =
       <div class="max-w-3xl mx-auto">
         <FeaturedAnswer question="Is there genuinely free martial arts software?">
           <p>
-            Yes, but only two options are free in the sense most school owners mean.
-            <strong>Clubworx</strong> offers a permanently free plan for up to 20 active
+            Of the platforms compared here, two list a free plan.
+            <strong>Clubworx</strong> lists a free-forever plan for up to 20 active
             members. <strong>BeltManager</strong> has a free-forever plan for up to 25 students.
-            Everything else in the category — Kicksite, Martialytics, Gymdesk, Zen Planner —
-            offers a time-limited trial, not a free tier.
+            Kicksite, Martialytics and Gymdesk list 30-day free trials instead, and Zen
+            Planner's pricing page does not mention a free trial. Checked November 20, 2026;
+            the sources are linked under the table below.
           </p>
         </FeaturedAnswer>
 
@@ -116,7 +119,7 @@ const description =
 
           <h3>Clubworx free plan — up to 20 active members</h3>
           <p>
-            Clubworx publishes a free tier at <strong>A$0/month for up to 20 active
+            Clubworx lists a plan that is <strong>free forever for up to 20 active
             members</strong>. It is not a trial and does not expire. Included: one website,
             online booking, payment acceptance, email and SMS, a self check-in kiosk, and
             attendance tracking.
@@ -124,13 +127,16 @@ const description =
           <p>
             Two things to know before you build your school on it. First, the cap is on
             <em>active</em> members, and 20 arrives quickly — the next tier up is
-            <strong>A$109/month</strong> for up to 100. Second, martial arts belt test events
-            are a <strong>$10/month add-on</strong> even on the paid plans, so the feature
-            most likely to have brought you to martial arts software specifically is not part
-            of the free tier at all.
+            Growing, at <strong>A$109/month</strong> for up to 100. Second, Clubworx lists
+            <span data-uk>"Martial arts grading events"</span> (belt test events) as an add-on at
+            <strong>"$10pm"</strong> on its Accelerating and Established plans only, so it is not
+            on the free plan.
           </p>
           <p>
             Note also that Clubworx prices in <strong>Australian dollars</strong>. For a US school the real cost moves with the exchange rate.
+          </p>
+          <p class="text-sm text-gray-500">
+            Source: <a href="https://clubworx.com/pricing/">Clubworx pricing</a>, checked November 20, 2026.
           </p>
 
           <h3>BeltManager — free forever for up to 25 students</h3>
@@ -144,9 +150,9 @@ const description =
             custom fields you maintain yourself.
           </p>
           <p>
-            The honest trade: we are newer than every other platform in this category, and
-            the surrounding ecosystem — third-party integrations, years of community
-            documentation, a large pool of staff who already know the interface — is smaller.
+            The honest trade: BeltManager is a new product, and its surrounding ecosystem —
+            third-party integrations, years of community documentation, a large pool of staff
+            who already know the interface — is still small.
             If you outgrow 25 students, paid plans are $29 a month for up to 75 students, $49 for up to 150 and
             $79 for unlimited, with every feature on every plan. You can
             export your students and belt test history whenever you want.
@@ -154,9 +160,10 @@ const description =
 
           <h2>What "free" means everywhere else</h2>
           <p>
-            The rest of the category offers trials. Useful, but a different thing entirely —
-            a trial that expires mid-term means migrating student data during your busiest
-            weeks.
+            The other platforms here list paid plans. Kicksite, Martialytics and Gymdesk list
+            30-day free trials, and Zen Planner's pricing page does not mention one. A trial is
+            useful, but a different thing entirely — a trial that expires mid-term means
+            migrating student data during your busiest weeks.
           </p>
 
           <div class="overflow-x-auto my-8">
@@ -179,39 +186,45 @@ const description =
                 <tr class="border-b border-gray-100">
                   <td class="py-3 pr-4 font-semibold">Clubworx</td>
                   <td class="py-3 pr-4">Yes — ≤20 members</td>
-                  <td class="py-3 pr-4">15 days (paid plans)</td>
+                  <td class="py-3 pr-4">15 days of its premium plan</td>
                   <td class="py-3">A$109/mo (≤100)</td>
                 </tr>
                 <tr class="border-b border-gray-100">
                   <td class="py-3 pr-4 font-semibold">Kicksite</td>
-                  <td class="py-3 pr-4">No</td>
-                  <td class="py-3 pr-4">30 days, via demo</td>
-                  <td class="py-3">$49/mo (≤25 students)</td>
+                  <td class="py-3 pr-4">None listed</td>
+                  <td class="py-3 pr-4">First 30 days free, after booking a demo</td>
+                  <td class="py-3">$49/mo (0–25 students)</td>
                 </tr>
                 <tr class="border-b border-gray-100">
                   <td class="py-3 pr-4 font-semibold">Martialytics</td>
-                  <td class="py-3 pr-4">No</td>
+                  <td class="py-3 pr-4">None in its published bands</td>
                   <td class="py-3 pr-4">30 days, no card</td>
-                  <td class="py-3">$69/mo (≤50 students)</td>
+                  <td class="py-3">$69/mo (0–50 students)</td>
                 </tr>
                 <tr class="border-b border-gray-100">
                   <td class="py-3 pr-4 font-semibold">Gymdesk</td>
-                  <td class="py-3 pr-4">No</td>
+                  <td class="py-3 pr-4">None listed</td>
                   <td class="py-3 pr-4">30 days, no card</td>
-                  <td class="py-3">$75/mo (≤50 members)</td>
+                  <td class="py-3">$75/mo up to 50 active members with Gymdesk Payments; $100 without</td>
                 </tr>
                 <tr>
                   <td class="py-3 pr-4 font-semibold">Zen Planner</td>
-                  <td class="py-3 pr-4">No</td>
-                  <td class="py-3 pr-4">None listed</td>
-                  <td class="py-3">$99/mo (Studio)</td>
+                  <td class="py-3 pr-4">None in its published plans</td>
+                  <td class="py-3 pr-4">Pricing page does not mention one</td>
+                  <td class="py-3">Studio starting at $99/mo</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="text-sm text-gray-500">
-            Published pricing, verified against vendor pricing pages July 2026. Clubworx in
-            AUD; others in USD.
+            Published pricing, checked on each vendor's pricing page on November 20, 2026.
+            Clubworx prices in AUD; Martialytics and Gymdesk state USD; Kicksite and Zen Planner
+            show $ with no currency code. Sources:
+            <a href="https://clubworx.com/pricing/">Clubworx</a>,
+            <a href="https://kicksite.com/pricing/">Kicksite</a>,
+            <a href="https://www.martialytics.com/pricing">Martialytics</a>,
+            <a href="https://gymdesk.com/pricing">Gymdesk</a> and
+            <a href="https://zenplanner.com/pricing/">Zen Planner</a>.
           </p>
 
           <h2>The four catches worth checking</h2>
@@ -222,18 +235,19 @@ const description =
             for the paid tier rather than treating the free plan as permanent infrastructure.
           </p>
 
-          <h3>2. Free rarely includes belt testing</h3>
+          <h3>2. Check whether belt testing is in the free plan</h3>
           <p>
             Rank progression is the reason martial arts software exists as a category
-            separate from gym software. If a free tier treats belt testing as a paid add-on, it is
-            a gym product with a martial arts label.
+            separate from gym software. Check which plan includes belt tracking and belt test
+            events: Clubworx, for example, lists its belt test events add-on only on its
+            Accelerating and Established plans.
           </p>
 
           <h3>3. Payment processing is where free software earns</h3>
           <p>
             Software that costs nothing can still take a margin on every payment you collect.
-            Across a year, a percentage on collections usually costs more than a subscription
-            would have. Ask what the processing rate is before you judge anything as free.
+            Work out what a percentage on a year of collections comes to and compare it with a
+            subscription. Ask what the processing rate is before you judge anything as free.
           </p>
 
           <h3>4. Data export is not guaranteed</h3>
@@ -247,8 +261,8 @@ const description =
           <p>
             The switch point is not a student count, it's an admin-hours count. Once
             maintaining belt test records, chasing payments and rebuilding the class attendance list
-            costs you more than an hour a week, a subscription is cheaper than your own time
-            at almost any class rate.
+            costs you more than an hour a week, a subscription can be cheaper than your own
+            time.
           </p>
           <p>
             You can model that properly with our
@@ -264,8 +278,9 @@ const description =
 
           <h2>Our recommendation</h2>
           <p>
-            <strong>Under 20 students and testing the water:</strong> Clubworx's free tier is
-            the safest established option, as long as you don't need belt test events.
+            <strong>Under 20 students and testing the water:</strong> Clubworx's free plan
+            covers up to 20 active members with booking, payments and attendance; its belt test
+            events add-on is listed only on its Accelerating and Established plans.
           </p>
           <p>
             <strong>Any size, and rank tracking matters:</strong> BeltManager's free plan covers up to 25
@@ -273,8 +288,9 @@ const description =
             maturity, and we'd rather you knew that upfront.
           </p>
           <p>
-            <strong>You know you'll pay eventually:</strong> skip the free tiers and use the
-            30-day trials on Martialytics or Kicksite with real student data. Better to test
+            <strong>You know you'll pay eventually:</strong> skip the free tiers and use
+            Martialytics' 30-day trial, or Kicksite's first 30 days free after booking a demo,
+            with real student data. Better to test
             the product you'll actually run than the cut-down version.
           </p>
         </div>
