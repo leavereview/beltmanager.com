@@ -23,6 +23,7 @@ const comparisonRows = [
   { label: 'Contract', values: ['No contract', 'Month-to-month; annual contract on request'] },
   { label: 'Add-ons priced separately', values: ['None: every feature on every plan', 'Website from $99/mo, Engage from $249/mo, Branded Mobile App $99/mo, Card Readers $39/mo'] },
   { label: 'Class scheduling', values: [true, true] },
+  { label: 'Online class booking', values: ['RSVP only', 'Not stated on its pricing page; ask Zen Planner'] },
   { label: 'Automated recurring billing', values: ['US card billing coming in 2027', 'Billing included in Studio'] },
   { label: 'Attendance tracking', values: [true, true] },
   { label: 'Member / parent portal', values: [true, 'Member mobile app included in Studio'] },
@@ -42,7 +43,7 @@ const faqItems = [
   {
     question: 'Is BeltManager better than Zen Planner?',
     answer:
-      'It depends on what you want in one system. Zen Planner\'s pricing page talks about gyms and fitness businesses, and its Studio plan lists membership management, billing and scheduling, staff and member mobile apps, attendance tracking and reporting, and payment processing and payroll. Its martial arts page describes tracking belts, stripes and skill milestones. BeltManager is built for martial arts schools, has a free plan for up to 25 students and self-serve sign-up, and puts every feature on every plan. Compare the two on the features you would actually use. Checked November 20, 2026.',
+      'It depends on what you want in one system. Zen Planner\'s pricing page talks about gyms and fitness businesses, and its Studio plan lists membership management, billing and scheduling, staff and member mobile apps, attendance tracking and reporting, and payment processing and payroll. Its martial arts page describes tracking belts, stripes and skill milestones. BeltManager is built for martial arts schools, has a free plan for up to 25 students and self-serve sign-up, and puts every feature on every plan. Compare the two on the features you would actually use. Zen Planner details checked November 20, 2026 on zenplanner.com/pricing and zenplanner.com/martial-arts-software.',
     links: [
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') },
       { text: 'Zen Planner pricing (checked November 20, 2026)', url: ZP_PRICING },
@@ -51,7 +52,7 @@ const faqItems = [
   {
     question: 'Does Zen Planner have a free trial?',
     answer:
-      'Its pricing page does not mention one; it mentions free onboarding sessions. Ask Zen Planner how you can try it before you commit. BeltManager is self-serve with a free plan for up to 25 students, so trying it costs nothing but an evening. Checked November 20, 2026.',
+      'Its pricing page does not mention one; it mentions free onboarding sessions. Ask Zen Planner how you can try it before you commit. BeltManager is self-serve with a free plan for up to 25 students, so trying it costs nothing but an evening. Zen Planner details checked November 20, 2026 on zenplanner.com/pricing.',
     links: [
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') },
       { text: 'Zen Planner pricing (checked November 20, 2026)', url: ZP_PRICING },
@@ -60,19 +61,19 @@ const faqItems = [
   {
     question: 'What should I check before signing up to Zen Planner?',
     answer:
-      'Cancellation and payment-processing terms. Zen Planner says it runs month-to-month, with an annual contract available on request, and its pricing page lists Zen Planner Payments as "Custom pricing", so ask for the processing rates in writing. Confirm cancellation terms and how you export student data before migrating, with any vendor. Checked November 20, 2026.',
+      'Cancellation and payment-processing terms. Zen Planner says it runs month-to-month, with an annual contract available on request, and its pricing page lists Zen Planner Payments as "Custom pricing", so ask for the processing rates in writing. Confirm cancellation terms and how you export student data before migrating, with any vendor. Zen Planner details checked November 20, 2026 on zenplanner.com/pricing.',
     links: [{ text: 'Zen Planner pricing (checked November 20, 2026)', url: ZP_PRICING }],
   },
   {
     question: 'Where does Zen Planner genuinely win?',
     answer:
-      'Range in one subscription and from one vendor. Its Studio plan lists membership management, billing and scheduling, staff and member mobile apps, attendance tracking and reporting, and payment processing and payroll, and it sells a website, Zen Planner Engage, a branded mobile app and card readers as add-ons. It also offers an annual contract on request alongside month-to-month. If you want those in one place, ask Zen Planner to show you them. Checked November 20, 2026.',
+      'Range in one subscription and from one vendor. Its Studio plan lists membership management, billing and scheduling, staff and member mobile apps, attendance tracking and reporting, and payment processing and payroll, and it sells a website, Zen Planner Engage, a branded mobile app and card readers as add-ons. It also offers an annual contract on request alongside month-to-month. If you want those in one place, ask Zen Planner to show you them. Zen Planner details checked November 20, 2026 on zenplanner.com/pricing.',
     links: [{ text: 'Zen Planner pricing (checked November 20, 2026)', url: ZP_PRICING }],
   },
   {
     question: 'Which is better for a small dojo?',
     answer:
-      'BeltManager, on cost. A 30-student school is on BeltManager\'s Club plan at $29 a month. Zen Planner\'s Studio plan starts at $99 a month (checked November 20, 2026), which is $1,188 over twelve months at that starting price. BeltManager is free up to 25 students (then from $29/month), self-serve, and focused on the things a small dojo actually does: classes, attendance and belt tests.',
+      'BeltManager, on cost. A 30-student school is on BeltManager\'s Club plan at $29 a month. Zen Planner\'s Studio plan starts at $99 a month, which is $1,188 over twelve months at that starting price. BeltManager is free up to 25 students (then from $29/month), self-serve, and focused on the things a small dojo actually does: classes, attendance and belt tests. Zen Planner figures checked November 20, 2026 on zenplanner.com/pricing.',
     links: [
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') },
       { text: 'Zen Planner pricing (checked November 20, 2026)', url: ZP_PRICING },
@@ -144,8 +145,8 @@ const schemaMarkup = {
         <div class="card p-6 border-t-4 border-brand-red">
           <h3 class="font-bold text-brand-navy text-lg mb-3">Choose BeltManager if…</h3>
           <ul class="space-y-2 text-gray-700 text-sm">
-            <li>You run a dojo, not a gym, and want software that assumes belt tests exist.</li>
-            <li>You want to evaluate it yourself tonight, without a demo call.</li>
+            <li>You want belt progression at the center: rank, stripes, belt test eligibility and testing cycles are core parts of BeltManager.</li>
+            <li>You want to sign up and try it yourself tonight.</li>
             <li>You are a UK school and want to pay in pounds: UK schools pay the same numbers in pounds. See <a href="/uk/" class="text-brand-red hover:underline">BeltManager for UK clubs</a>.</li>
             <li>You would rather not pay for add-ons: every BeltManager feature is on every plan.</li>
           </ul>
@@ -173,12 +174,12 @@ const schemaMarkup = {
 
   <section class="section bg-white">
     <div class="container-custom max-w-4xl">
-      <h2 class="text-3xl font-bold text-brand-navy mb-6">Paying for breadth you will not use</h2>
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">What the Studio plan includes, and what you would use</h2>
       <p class="text-gray-700 mb-4">
         Zen Planner's Studio plan starts at $99 a month, which is $1,188 over twelve months at that starting price. Its pricing page lists add-ons on top: a website starting at $99/month, Zen Planner Engage starting at $249/month, a branded mobile app at $99/month and card readers at $39/month (<a href={ZP_PRICING} class="text-brand-red hover:underline">Zen Planner pricing</a>, checked November 20, 2026).
       </p>
       <p class="text-gray-700 mb-4">
-        Studio lists membership management, billing and scheduling, staff and member mobile apps, attendance tracking and reporting, and payment processing and payroll. If you will use that range, you are paying for what you use. For a 40-student karate school whose software needs are attendance, a belt test record and a way to collect monthly tuition, BeltManager's Club plan is $29 a month.
+        Studio lists membership management, billing and scheduling, staff and member mobile apps, attendance tracking and reporting, and payment processing and payroll. If you will use that range, you are paying for what you use. For a 40-student karate school whose software needs are attendance and a belt test record, BeltManager's Club plan is $29 a month.
       </p>
       <p class="text-gray-700 mb-8">
         Its pricing page does not mention a free trial (it mentions free onboarding sessions), so ask Zen Planner how you can try it before you commit.
@@ -197,7 +198,7 @@ const schemaMarkup = {
 
       <h2 class="text-3xl font-bold text-brand-navy mb-6">Where we think BeltManager is the better fit</h2>
       <p class="text-gray-700 mb-4">
-        <strong>Belt progression is built in on every plan.</strong> Rank, stripes, belt test eligibility and testing cycles are core objects, so eligibility for the next belt test is computed rather than maintained by hand. See
+        <strong>Belt progression is built in on every plan.</strong> Rank, stripes, belt test eligibility and testing cycles are core objects, and BeltManager works out eligibility for the next belt test from attendance. See
         <a href="/martial-arts-software/" class="text-brand-red hover:underline">martial arts management software</a> for how that works.
       </p>
       <p class="text-gray-700 mb-4">

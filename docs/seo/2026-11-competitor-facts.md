@@ -6,6 +6,9 @@ aggregator, blog post or memory was used for any vendor figure. Quotes are copie
 Articles this feeds:
 - `src/content/blog/best-martial-arts-software.md` (A1)
 - `src/content/blog/gym-management-software-comparison.md` (A2)
+- `src/pages/compare/index.astro` (I), `src/pages/compare/kicksite.astro` (K),
+  `src/pages/compare/zen-planner.astro` (Z), `src/pages/free-martial-arts-software.astro` (F);
+  see "Pages aligned on 2026-11-20" below
 
 How pages were fetched: plain `curl` GET with a desktop browser user agent, page text extracted from
 the HTML. Zen Planner's site returned a Vercel security checkpoint (HTTP 429) to curl on three URLs, so
@@ -432,3 +435,29 @@ there before (counted with "updated").
 | F | 39 | "a subscription is cheaper than your own time at almost any class rate" | — (no vendor) | updated | "a subscription can be cheaper than your own time" |
 | F | 40 | Recommendation: "Clubworx's free tier is the safest established option, as long as you don't need belt test events" | #28, #29, #31; no FS row for "safest established" | updated | "Clubworx's free plan covers up to 20 active members with booking, payments and attendance; its belt test events add-on is listed only on its Accelerating and Established plans" |
 | F | 41 | Recommendation: "use the 30-day trials on Martialytics or Kicksite" | #4, #11 | kept | "Martialytics' 30-day trial, or Kicksite's first 30 days free after booking a demo" |
+| K | 56 | Table row "Self-serve sign-up (no demo call)": Kicksite "Free start offered with demo booking" (row K7) | #4 (demo form and a "Try for Free" button) | removed (page fix round 1) | Row removed; the "Free trial" row states Kicksite's condition |
+| K | 57 | (row K11 removed) | no FS row | restored (page fix round 1) | "Automated recurring billing": BeltManager "US card billing coming in 2027"; Kicksite "Not stated on its pricing page; ask Kicksite" |
+| K | 58 | (row K13 removed) | no FS row | restored (page fix round 1) | "Online class booking": BeltManager "RSVP only" (pricing.astro "One-tap RSVP before class"); Kicksite "Not stated on its pricing page; ask Kicksite" |
+| K | 59 | FAQ 2: "You can also sign BeltManager up yourself without booking a demo"; source only mid-answer "(checked November 20, 2026)" | #1, #2, #43 | updated (page fix round 1) | "You can sign BeltManager up yourself, or book an optional 30-minute setup call…"; ends "Kicksite figures checked November 20, 2026 on kicksite.com/pricing" |
+| K | 60 | FAQ 3: ends "Kicksite figures checked November 20, 2026." | Kicksite table | updated (page fix round 1) | "…on kicksite.com/pricing" |
+| K | 61 | FAQ 4: "BeltManager is self-serve: you sign up… without speaking to anyone. Checked November 20, 2026." | #4 | updated (page fix round 1) | "…on your own, or book an optional 30-minute setup call. Kicksite figures checked November 20, 2026 on kicksite.com/pricing" |
+| K | 62 | FAQ 5: "If you would rather be shown the product by a person than set it up yourself, that is a real difference. Checked November 20, 2026." | #3, #4; annual pricing | updated (page fix round 1) | Demo "with the first 30 days free"; "BeltManager is self-serve to start and also offers an optional 30-minute setup call"; source with domain |
+| K | 63 | FAQ 6: "Most schools are running live within a day or two" | no FS row (BeltManager claim, unsourced) | updated (page fix round 1) | "You can also book an optional 30-minute setup call, which can cover your import" (index.astro) |
+| K | 64 | "Choose BeltManager if… try it tonight without booking a demo" | #4 | updated (page fix round 1) | "You want to sign up and try it yourself tonight" |
+| K | 65 | "the month you succeed at recruitment is also the month your software bill rises, which is an odd incentive" | Kicksite table (judgement) | updated (page fix round 1) | Removed; "BeltManager's price also steps up at its plan limits, at 25, 75 and 150 active students" |
+| K | 66 | "BeltManager is self-serve, which is exactly what you want at 20 students and less reassuring at 150" | #4 | updated (page fix round 1) | "Kicksite's page offers a demo to get started. BeltManager is self-serve to start, and also offers an optional 30-minute setup call…" |
+| K | 67 | "You can evaluate it without an appointment… No demo, no card, no sales sequence" (in "better fit", implied Kicksite needs an appointment) | #4 ("Try for Free" button) | updated (page fix round 1) | "You can try it on your own… No card required" |
+| K | 68 | "belt testing cycles that do not fit a generic gym template" (implied contrast with a martial arts vendor) | #43 | updated (page fix round 1) | "…belt testing cycles are all part of the core product" |
+| Z | 62 | (row Z8 removed) | Zen Planner: Studio includes lists "scheduling", not booking | restored (page fix round 1) | "Online class booking": BeltManager "RSVP only"; Zen Planner "Not stated on its pricing page; ask Zen Planner" |
+| Z | 63 | "Choose BeltManager if… You run a dojo, not a gym, and want software that assumes belt tests exist" | #41 (Zen Planner describes eligibility notifications, testing events) | updated (page fix round 1) | "You want belt progression at the center: rank, stripes, belt test eligibility and testing cycles are core parts of BeltManager" |
+| Z | 64 | "Choose BeltManager if… evaluate it yourself tonight, without a demo call" | no FS row for a demo requirement | updated (page fix round 1) | "You want to sign up and try it yourself tonight" |
+| Z | 65 | H2 "Paying for breadth you will not use" | — (judgement) | updated (page fix round 1) | "What the Studio plan includes, and what you would use" |
+| Z | 66 | "…attendance, a belt test record and a way to collect monthly tuition, BeltManager's Club plan is $29" | — (BeltManager: US card billing coming in 2027) | updated (page fix round 1) | Tuition clause dropped: "…attendance and a belt test record…" |
+| Z | 67 | "eligibility for the next belt test is computed rather than maintained by hand" | #41 | updated (page fix round 1) | "BeltManager works out eligibility for the next belt test from attendance" |
+| Z | 68 | FAQ 2–5 end "Checked November 20, 2026."; FAQ 6 has "(checked November 20, 2026)" mid-answer | Zen Planner table; feature pages | updated (page fix round 1) | Each ends "Zen Planner details/figures checked November 20, 2026 on zenplanner.com/pricing" (FAQ 2 also names zenplanner.com/martial-arts-software) |
+| F | 42 | FAQ 1, featured answer, "What free means everywhere else": "Kicksite, Martialytics and Gymdesk list 30-day free trials" | #4, #11, #18 | updated (page fix round 1) | "Kicksite lists the first 30 days free after booking a demo, Martialytics and Gymdesk list 30-day free trials with no card required" |
+| F | 43 | FAQ 1: "Checked… on each vendor's pricing page; the sources are linked under the table on this page" | — | updated (page fix round 1) | "Checked November 20, 2026 on clubworx.com/pricing, kicksite.com/pricing, martialytics.com/pricing, gymdesk.com/pricing and zenplanner.com/pricing" |
+| F | 44 | FAQ 2: ends "Clubworx figures checked November 20, 2026." | #28, #30, #31 | updated (page fix round 1) | "…on clubworx.com/pricing" |
+| F | 45 | Table: Clubworx "Yes — ≤20 members" | #28 | updated (page fix round 1) | "Yes — ≤20 active members" |
+| F | 46 | Table: Martialytics "$69/mo (0–50 students)" | #6, #49 | updated (page fix round 1) | adds "its pricing page also shows a per-student example, so ask which pricing applies" |
+| F | 47 | Table: Gymdesk "$75/mo… with Gymdesk Payments; $100 without" | #13, #48 | updated (page fix round 1) | "…with Gymdesk Payments or an approved partner; $100 without" |
