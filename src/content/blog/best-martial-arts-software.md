@@ -1,6 +1,6 @@
 ---
 title: "Best Martial Arts Software 2026: 6 Platforms Compared on Real Pricing"
-description: "Six martial arts software platforms compared on prices from each vendor's own pricing page, checked November 20, 2026. Includes the two with free plans."
+description: "Martial arts software platforms compared on prices from each vendor's own pricing page, checked November 20, 2026. Includes the two with free plans."
 image: /images/blog-instructor.jpg
 imageAlt: "Martial arts instructor teaching class at dojo, demonstrating the need for efficient school management software"
 date: "2026-01-23"
@@ -9,30 +9,30 @@ tags: ["Software"]
 author: "BeltManager Team"
 faqs:
   - question: "What is the best martial arts software for a small dojo?"
-    answer: "For a school with up to 25 active students, BeltManager is free with every feature included. Clubworx has a free-forever plan for up to 20 active members, priced in Australian dollars above that. Among paid martial arts platforms, Kicksite's pricing page lists $49 a month for 0-25 students and Martialytics lists $69 a month for 0-50 students (both checked November 20, 2026)."
+    answer: "It depends on how many active students you have and how you run belt testing, so find your price band on each platform before comparing features. BeltManager is free for up to 25 active students with every feature included, and paid plans start at $29 a month. The comparison above lists each platform's published prices, checked November 20, 2026."
   - question: "Is there free martial arts software?"
-    answer: "Yes. BeltManager is free forever for up to 25 active students, with every feature included and no credit card. Clubworx's pricing page lists a free-forever plan for up to 20 active members (checked November 20, 2026). The other platforms in this comparison offer free trials rather than a free plan."
+    answer: "Yes. BeltManager is free forever for up to 25 active students, with every feature included and no credit card needed. Whether another platform has a free plan, a free trial or neither varies by vendor: the comparison above lists each platform's published prices, free plans and trials, checked November 20, 2026."
   - question: "How much does martial arts software cost per month?"
-    answer: "On the vendors' own pricing pages, checked November 20, 2026: Kicksite starts at $49 a month (0-25 students), Martialytics at $69 (0-50 students), Gymdesk at $75 with Gymdesk Payments or $100 without (up to 50 members), Zen Planner Studio starts at $99, and Spark Membership lists $199 a month after an 8-week free trial. BeltManager is free up to 25 students, then $29, $49 or $79 a month."
+    answer: "It depends on the platform and on how many active students you have, because prices usually step up in bands. BeltManager is free up to 25 active students, then $29, $49 or $79 a month, with every feature on every plan. The comparison above lists each platform's published prices, checked November 20, 2026, and what each works out to at 20, 60 and 150 students."
   - question: "Does martial arts software handle belt and rank tracking?"
-    answer: "All six platforms in this comparison describe belt or rank tracking on their own websites. What differs is how much they automate: look for eligibility worked out from attendance and time at each belt, belt test sessions, and certificates. BeltManager builds a ready-to-test list from attendance and time at each belt."
+    answer: "How much martial arts software automates belt tracking varies. Look for eligibility worked out from attendance and time at each belt, belt test sessions with recorded results, and certificates, and test it in a trial with your own belt ladder. BeltManager builds a ready-to-test list from attendance and time at each belt, runs belt test sessions and prints rank certificates. The comparison above quotes what each platform's own website says, checked November 20, 2026."
   - question: "Should I choose martial arts software or general gym software?"
-    answer: "Some gym platforms, such as Gymdesk and Zen Planner, now describe belt promotion features for martial arts schools, so the split is less sharp than it was. Choose on how belt testing works day to day and on price at your student count, not on the category label."
+    answer: "Choose on how belt testing works day to day and on the price at your student count, not on the category label. Whichever kind you look at, set up your real belt ladder in a trial and check whether it works out who is ready to test. The comparison above quotes what each platform's own website says and lists its published prices, checked November 20, 2026."
   - question: "Do these platforms lock you into a contract?"
-    answer: "According to their pricing pages checked November 20, 2026: Gymdesk is month to month with no contracts; Clubworx offers month-to-month subscriptions with no lock-in contracts; Martialytics says no lock-in contracts; Zen Planner runs month to month with an annual contract available on request. BeltManager has no contract and no setup fee. Always confirm cancellation terms before moving student data."
+    answer: "Terms vary by platform, so check them before you sign. BeltManager has no contract and no setup fee, and you can cancel whenever you like. For the other platforms, the comparison above links each vendor's own pricing page, checked November 20, 2026. Always confirm cancellation terms and how you export your student data before you move."
 ---
 
 For a small school watching every dollar, BeltManager (free up to 25 students) and Clubworx (free up to 20 active members) are the two free plans, while Kicksite, Martialytics and Spark Membership suit martial arts schools that are ready to pay for a dedicated martial arts platform. Gymdesk, Zen Planner and Clubworx sell to many kinds of gyms and studios, so they suit academies that run fitness classes alongside martial arts, and all three describe belt tracking for martial arts schools. Every competitor price below was read from the vendor's own pricing page on **November 20, 2026**, and each section links to the page it came from.
 
 We build [martial arts software](/martial-arts-software/) ourselves, so treat our own entry with the skepticism it deserves. The useful part of this guide is the pricing, because pricing is the thing vendors make hardest to compare and the thing that decides most purchases.
 
-## How these six were chosen
+## How these platforms were chosen
 
 Every platform here is either built for martial arts or sells to martial arts schools, and every one publishes at least an entry price. Where a vendor does not publish a figure (Gymdesk's Enterprise tier, Zen Planner Payments), we say so rather than guess.
 
 Two questions matter more than feature lists when you actually run a school:
 
-**How does it handle belt testing?** All six describe belt or rank tracking on their own websites. The difference is in the detail: does it work out who is eligible from attendance and time at each belt, does it run belt test sessions and record results, and does it print certificates? Ask to see that in a demo with your own belt ladder.
+**How does it handle belt testing?** Every platform here describes belt or rank tracking on its own website. The difference is in the detail: does it work out who is eligible from attendance and time at each belt, does it run belt test sessions and record results, and does it print certificates? Ask to see that in a demo with your own belt ladder.
 
 **What does it cost at your size?** Most platforms price by active students or members, so the headline number means little until you know which band you fall into.
 
@@ -60,15 +60,15 @@ Full published bands:
 - **Spark Membership:** "8-Week Free Trial, Then Just $199/Month". Source: [sparkmembership.com/pricing](https://sparkmembership.com/pricing/), checked November 20, 2026.
 - **BeltManager:** Free (up to 25 active students), Club $29 (up to 75), School $49 (up to 150), Academy $79 (unlimited) per month. See [our pricing page](/pricing/).
 
-## The six platforms
+## The platforms
 
-### Kicksite: lowest paid entry price
+### Kicksite: $49 a month to start
 
-Kicksite's pricing page lists **$49 a month for 0–25 students** and says all features are included at every tier, so you don't have to move up a band to unlock a feature. Its own page describes attendance and belt tracking tools for Jiu-Jitsu, Taekwondo, Karate and other martial arts programs, with promotion "with the click of a button".
+Kicksite's pricing page lists **$49 a month for 0–25 students**, the lowest paid entry price among the other platforms here, and says all features are included at every tier, so you don't have to move up a band to unlock a feature. Its own page describes attendance and belt tracking tools for Jiu-Jitsu, Taekwondo, Karate and other martial arts programs, with promotion "with the click of a button".
 
 Its bands step up quickly: $99 at 26 students, $149 at 51 and $199 from 101. Kicksite also mentions discounted annual pricing, but you have to ask for it when you book a demo.
 
-**Best for:** small martial arts schools that want a dedicated martial arts platform at the lowest paid entry price.
+**Best for:** small martial arts schools that want a dedicated martial arts platform at the lowest paid entry price among the other platforms here.
 **Watch for:** the 30 free days are offered through the demo-booking form, and annual prices are not published.
 
 Source: [Kicksite pricing](https://kicksite.com/pricing/), checked November 20, 2026.
@@ -78,7 +78,7 @@ Source: [Kicksite pricing](https://kicksite.com/pricing/), checked November 20, 
 Martialytics lists **$69 a month for 0–50 students**, then $99 (51–100), $129 (101–200) and $199 (200+), and says every plan has access to every feature. Its pricing page states that leads and inactive students are free, and that it charges no payment processing markup on top of standard Stripe rates. Its karate page describes belt eligibility worked out from attendance and skill progression, plus certificates.
 
 **Best for:** martial arts schools of 50 to 200 students, where its bands are flatter than Kicksite's.
-**Watch for:** the same pricing page also shows a worked example priced at "$39 then $0.50/month per student", which doesn't match the band table, so confirm which pricing you'd be on.
+**Watch for:** its pricing page also shows a per-student example; ask which pricing applies to your school.
 
 Sources: [Martialytics pricing](https://www.martialytics.com/pricing) and [Martialytics karate page](https://www.martialytics.com/best-software-for-martial-arts/karate-dojos), checked November 20, 2026.
 
@@ -119,8 +119,6 @@ Source: [Clubworx pricing](https://clubworx.com/pricing/), checked November 20, 
 
 Spark's pricing page offers an **8-week free trial, then $199 a month**, with free student data migration and a dedicated account rep who handles setup. It says you get "Full access to every feature". Its CRM is described as built for martial arts schools, with belt history on each student profile. The page does not say whether the $199 changes with student count.
 
-When we checked, the page also showed a time-limited Black Friday offer for new schools (50% off for 12 months plus 8 weeks free, ending December 4).
-
 **Best for:** martial arts schools that want the vendor to do the setup for them.
 **Watch for:** at under 50 students, $199 a month is well above the per-student plans above. Ask whether the price depends on your student count.
 
@@ -143,7 +141,7 @@ See [BeltManager pricing](/pricing/).
 
 A traditional dojo needs a few things a general gym rarely thinks about: a kyu and dan belt ladder in your own names, a minimum time at each belt, a clear list of who is ready to test, and certificates on test day. Every platform above says it tracks belts, so put each one through the same test: set up your real ladder, add a few real students, and see whether the system tells you who is ready or leaves you to work it out.
 
-On price alone, a small dojo has two free routes (BeltManager up to 25 students, Clubworx up to 20 members) and Kicksite as the lowest paid entry at $49 a month. For a closer look at what dojo software should do, and how BeltManager handles kyu and dan ranks, see our guide to [dojo management software](/dojo-management-software/).
+On price alone, a small dojo has two free routes (BeltManager up to 25 students, Clubworx up to 20 members) and Kicksite at $49 a month, the lowest paid entry price among the other platforms here. For a closer look at what dojo software should do, and how BeltManager handles kyu and dan ranks, see our guide to [dojo management software](/dojo-management-software/).
 
 ## What it actually costs at your school size
 
@@ -151,11 +149,11 @@ The headline price is a poor guide, because the bands differ. Here is what each 
 
 | School size | Kicksite | Martialytics | Gymdesk (with / without Gymdesk Payments) | Zen Planner | Clubworx | Spark | BeltManager |
 |---|---|---|---|---|---|---|---|
-| 20 students | $49 | $69 | $75 / $100 | from $99 | **Free** | $199 | **Free** |
-| 60 students | $149 | $99 | $100 / $125 | from $99 | A$109 | $199 | $29 |
-| 150 students | $199 | $129 | $150 / $175 | from $99 | A$149 | $199 | $49 |
+| 20 students | $49 | $69 | $75 / $100 | Starting at $99 (not published by size) | **Free** | $199 (not published by size) | **Free** |
+| 60 students | $149 | $99 | $100 / $125 | Starting at $99 (not published by size) | A$109 | $199 (not published by size) | $29 |
+| 150 students | $199 | $129 | $150 / $175 | Starting at $99 (not published by size) | A$149 | $199 (not published by size) | $49 |
 
-Zen Planner and Spark don't publish prices by student count, so their figures are the published starting price, not a quote for your size. Clubworx is in Australian dollars.
+Zen Planner and Spark don't publish prices by student count, so their cells show Zen Planner Studio's published starting price and Spark's single published price, not a quote for your size. Clubworx is in Australian dollars.
 
 Two things stand out among the paid martial arts platforms. **Kicksite is cheapest at 20 students but its bands step up fastest**, reaching $149 at 51 students. **Martialytics changes least across the range**, which matters if you plan to grow.
 
@@ -169,7 +167,7 @@ Two free plans exist, and they are free in different ways.
 
 **BeltManager** is free forever for up to 25 active students, with every feature included. Past that, paid plans start at $29 a month.
 
-Everything else here offers a trial, not a free plan: 30 days on Kicksite (via the demo form), Martialytics and Gymdesk, 15 days of a premium plan on Clubworx, and 8 weeks on Spark. Zen Planner's pricing page doesn't mention a trial.
+The other platforms list trials rather than a free plan: 30 days on Kicksite (via the demo form), Martialytics and Gymdesk, and 8 weeks on Spark. Clubworx also offers 15 days of a premium plan. Zen Planner's pricing page doesn't mention a trial.
 
 We've written a fuller breakdown of what the no-cost options cover, and where they stop being enough, in our guide to [free martial arts software](/free-martial-arts-software/).
 
@@ -199,7 +197,7 @@ We've written a fuller breakdown of what the no-cost options cover, and where th
 
 If you have **25 or fewer students and no budget**, BeltManager (free up to 25 students) and Clubworx (free up to 20 members) are the two free routes.
 
-If you have **26 to 75 students**, Martialytics ($69 to 50 students, $99 to 100) and Kicksite ($99 at 26–50, $149 at 51–100) are the published martial arts options, and Gymdesk is $100 to $125 at 51–100 members.
+If you have **26 to 75 students**, Martialytics ($69 to 50 students, $99 to 100) and Kicksite ($99 at 26–50, $149 at 51–100) are the martial arts options priced in student bands, and Gymdesk is $100 to $125 at 51–100 members.
 
 If you have **150 or more students**, compare Martialytics ($129 up to 200), Gymdesk ($150 to $200 with Gymdesk Payments) and Spark ($199), and ask Spark whether its price depends on your size.
 

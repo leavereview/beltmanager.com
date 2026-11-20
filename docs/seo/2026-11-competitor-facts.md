@@ -17,50 +17,61 @@ confirm the three prices before publishing.**
 
 | # | Claim in the July 2026 articles | Where | Status | What the article now does |
 |---|---|---|---|---|
-| 1 | Kicksite $49/mo (0–25 students) | A1, A2 | confirmed | kept, with source link and date |
+| 1 | Kicksite $49/mo (0–25 students) | A1, A2 | confirmed | kept in the body with source link and date; removed from both FAQs (fix round 1) |
 | 2 | Kicksite bands $99 (26–50), $149 (51–100), $199 (101+) | A1, A2 | confirmed | kept |
 | 3 | Kicksite: every feature at every tier | A1, A2 | confirmed | kept |
 | 4 | Kicksite trial: 30 days, via demo | A1 | confirmed (30 days free is stated next to the demo-booking form; the cards also have a "Try for Free" button) | kept as "first 30 days free", tied to booking a demo |
 | 5 | Kicksite: no free tier | A1, A2 | confirmed (no free plan on the page) | kept as "no free plan listed" |
-| 6 | Martialytics $69/mo (0–50) | A1, A2 | confirmed | kept |
+| 6 | Martialytics $69/mo (0–50) | A1, A2 | confirmed | kept in the body; removed from both FAQs (fix round 1) |
 | 7 | Martialytics bands $99 (51–100), $129 (101–200), $199 (200+) | A1, A2 | confirmed | kept |
 | 8 | Martialytics: every feature on every plan | A1 | confirmed | kept |
 | 9 | Martialytics: leads and inactive students don't count | A1, A2 | confirmed | kept |
 | 10 | Martialytics: no processing markup beyond standard Stripe rates | A1, A2 | confirmed | kept |
 | 11 | Martialytics: 30-day trial, no card | A1 | confirmed | kept |
 | 12 | Martialytics operates out of Perth and London | A1 | could not verify on 2026-11-20 (not on the pricing page; no other page checked) | removed |
-| 13 | Gymdesk $75/mo (≤50 members) | A1, A2 | changed: $75 is the price **with Gymdesk Payments**; $100 without | now "$75 with Gymdesk Payments, $100 without" |
+| 13 | Gymdesk $75/mo (≤50 members) | A1, A2 | changed: $75 is the price **with Gymdesk Payments**; $100 without | now "$75 with Gymdesk Payments, $100 without" in the body; removed from both FAQs (fix round 1) |
 | 14 | Gymdesk bands $100 (51–100), $150 (101–200), $200 (201–400), Enterprise custom | A1, A2 | changed → Small 51–100 $100 / $125; Medium 101–150 $150 / $175; Large 151–250 $200 / $240; Enterprise 251+ "Contact us" (with / without Gymdesk Payments) | updated to new bands |
 | 15 | Gymdesk: responsive website + unlimited staff accounts included | A1, A2 | confirmed | kept |
-| 16 | Gymdesk: month-to-month, no contracts | A1, A2 | confirmed | kept |
+| 16 | Gymdesk: month-to-month, no contracts | A1, A2 | confirmed | kept in the body; removed from the A1 FAQ (fix round 1) |
 | 17 | Gymdesk: frozen and cancelled members don't count | A1, A2 | confirmed | kept |
 | 18 | Gymdesk: 30-day trial, no card | A1 | confirmed | kept |
 | 19 | Gymdesk: third-party sites report a limited free version | A1 | third-party claim; not on Gymdesk's page | removed (article says no free plan is listed) |
 | 20 | Gymdesk is "closer to general gym software" | A1, A2 | softened to vendor's own words: page lists gym types incl. martial arts schools, fitness gyms, CrossFit, yoga, Pilates | rewritten to what the page lists |
-| 21 | Zen Planner $99 Studio, $198 Essentials, $348 Ultimate | A1, A2 | changed (minor): page says "Starting at" each price | now "starting at" |
-| 22 | Zen Planner: no trial listed | A1 | confirmed (pricing page does not mention a free trial) | kept as "pricing page doesn't mention a free trial" |
-| 23 | Zen Planner: month-to-month, annual on request | A1 FAQ | confirmed | kept |
+| 21 | Zen Planner $99 Studio, $198 Essentials, $348 Ultimate | A1, A2 | changed (minor): page says "Starting at" each price | now "starting at"; A1 cost-by-size table cells read "Starting at $99 (not published by size)" (fix round 1); removed from the A1 FAQ |
+| 22 | Zen Planner: no trial listed | A1 | confirmed (pricing page does not mention a free trial) | kept in the A1 body as "pricing page doesn't mention a trial"; the A1 FAQ line "The other platforms in this comparison offer free trials", which implied a Zen Planner trial, was removed (fix round 1) |
+| 23 | Zen Planner: month-to-month, annual on request | A1 FAQ, A1, A2 | confirmed | kept in the A1 and A2 bodies with source link; removed from the A1 FAQ (fix round 1) |
 | 24 | Zen Planner: Capterra shows no free trial/free version and reviewer complaints about fees, billing errors, cancellation charges | A1, A2, A1 FAQ | third-party source | removed |
 | 25 | Zen Planner: several add-ons priced separately | A1 | confirmed (Website, Engage, Branded Mobile App, Card Readers listed separately) | kept, with the listed add-on prices |
 | 26 | Zen Planner "$198 ≈ three times a Kicksite school of the same size" | A1 | not supported (Kicksite is $99 at 26–50 students) | removed |
 | 27 | Zen Planner targets "fitness businesses" | A2 | confirmed ("Trusted by 5,000+ fitness businesses" heading; "built for fitness businesses") | kept as "describes itself as built for gyms and fitness businesses" (user count not repeated) |
-| 28 | Clubworx free plan ≤20 active members, not a trial | A1, A2 | confirmed ("free forever") | kept |
+| 28 | Clubworx free plan ≤20 active members, not a trial | A1, A2 | confirmed ("free forever") | kept in the body; removed from both FAQs (fix round 1) |
 | 29 | Clubworx free plan includes online booking, payments, email and SMS, self-check-in kiosk, attendance tracking | A1, A2 | confirmed (plus "1 website") | kept |
 | 30 | Clubworx A$109 (≤100), A$149 (≤250), A$169 (unlimited) | A1, A2 | confirmed (plan names Growing, Accelerating, Established; "AUD /mo") | kept, AUD retained |
-| 31 | Clubworx martial arts grading events $10/month add-on "on paid plans" | A1, A2, both FAQs | changed: the add-on is listed only on **Accelerating and Established**, as "$10pm" on a page priced in AUD | now "on its Accelerating and Established plans", amount as written |
+| 31 | Clubworx martial arts grading events $10/month add-on "on paid plans" | A1, A2, both FAQs | changed: the add-on is listed only on **Accelerating and Established**, as "$10pm" on a page priced in AUD | now "on its Accelerating and Established plans", amount as written, in the body only; removed from the A2 FAQ (fix round 1) |
 | 32 | Clubworx 15-day trial on paid plans | A1 | confirmed | kept |
-| 33 | Clubworx no contracts, cancel anytime | A1 FAQ | confirmed | kept |
-| 34 | Spark Membership ~$249/mo flat rate | A1, A1 FAQ | changed → "8-Week Free Trial, Then Just $199/Month"; the page does **not** say the price is flat or independent of student count | now $199/month after an 8-week trial; "flat rate / unlimited students" removed |
+| 33 | Clubworx no contracts, cancel anytime | A1 FAQ, A1 | confirmed | kept in the A1 body ("no lock-in contracts") with source link; removed from the A1 FAQ (fix round 1) |
+| 34 | Spark Membership ~$249/mo flat rate | A1, A1 FAQ | changed → "8-Week Free Trial, Then Just $199/Month"; the page does **not** say the price is flat or independent of student count | now $199/month after an 8-week trial in the body; "flat rate / unlimited students" removed; A1 cost-by-size cells read "$199 (not published by size)"; removed from the A1 FAQ (fix round 1) |
 | 35 | Spark: cheapest per head at 400 students; flat rate wins around 200 students | A1 | not supported (derived from the unconfirmed flat-rate claim) | removed |
 | 36 | Spark: SMS credit packages, done-for-you marketing module, cannot bring own merchant services | A1 | "reported" / "some sources" (third-party) | removed |
-| 37 | Spark: promotional sub-$249 rates | A1 | changed: page shows a Black Friday offer (50% off for 12 months plus 8 weeks free, new schools only, ends Dec 4) | mentioned as a time-limited offer, dated |
+| 37 | Spark: promotional sub-$249 rates | A1 | changed: page shows a Black Friday offer (50% off for 12 months plus 8 weeks free, new schools only, ends Dec 4) | removed from A1 in fix round 1 (goes stale after Dec 4; not visible to the reviewer on the vendor page on 2026-11-20); record kept in the Spark section below |
 | 38 | "A school of 60 students pays roughly double what a school of 40 pays on most of these" | A1 | not supported by the published bands | removed |
-| 39 | "Most purpose-built platforms sit between $69 and $99/month for a school of 50 students" | A1 FAQ | not a vendor statement; replaced with per-vendor figures | rewritten |
+| 39 | "Most purpose-built platforms sit between $69 and $99/month for a school of 50 students" | A1 FAQ | not a vendor statement; replaced with per-vendor figures | rewritten; in fix round 1 the per-vendor figures were also removed from the FAQ, which now gives BeltManager's prices and points to the dated comparison |
 | 40 | Gymdesk is "not rank-first"; rank "isn't the organising principle"; for a rank-centred school "that's a real gap" | A1, A2 | **contradicted** by Gymdesk's own martial arts page, which describes rank requirements, automatic stripes and a ready-for-promotion list | removed; article now says what Gymdesk's page says |
 | 41 | Zen Planner is "not rank-first" | A2 | **contradicted** by Zen Planner's own martial arts page ("Track belts, stripes, and skill milestones across every discipline", promotion-eligibility notifications, testing events) | removed; article now says what Zen Planner's page says |
-| 42 | General gym software treats rank as a custom field; "nothing computes eligibility" | A1, A2, A2 FAQ | not true of the gym-type platforms named here (Gymdesk and Zen Planner both describe eligibility features) | rewritten as a checklist of what to look for, without claiming any named vendor lacks it |
+| 42 | General gym software treats rank as a custom field; "nothing computes eligibility" | A1, A2, A2 FAQ | not true of the gym-type platforms named here (Gymdesk and Zen Planner both describe eligibility features) | rewritten as a checklist of what to look for, without claiming any named vendor lacks it; fix round 1 also removed the history framing ("used to be simple… no longer true", "now describe", "less sharp than it was"), which implied these vendors lacked belt features until recently |
 | 43 | Kicksite, Martialytics include rank progression as a core concept | A1 FAQ, A2 | confirmed on vendors' own pages (Kicksite pricing page; Martialytics karate page) | kept |
-| 44 | Clubworx is "gym software" with rank as an extra | A2 | partly confirmed: Clubworx sells to many business types; its compare table lists "Style and belt tracking" and the grading-events add-on | softened to the vendor's own wording |
+| 44 | Clubworx is "gym software" with rank as an extra | A2 | partly confirmed: Clubworx sells to many business types; its compare table lists "Style and belt tracking" and the grading-events add-on | softened to the vendor's own wording; removed from the A2 FAQ (fix round 1) |
+
+### Claims changed in review fix round 1 (2026-11-20)
+
+| # | Claim in the 2026-11-20 draft | Where | Status | What the article now does |
+|---|---|---|---|---|
+| 45 | Kicksite costs more than Martialytics "from 26 students" | A2 | false above 200 students (both list $199: Kicksite 101+, Martialytics 200+) | "from 26 to 200 students it costs more than Martialytics; above 200 students both list $199" |
+| 46 | Kicksite has the "lowest paid entry price" | A1, A2 | overstated: BeltManager's Club plan is $29. Among the other platforms Kicksite's $49 is lowest (Martialytics $69, Gymdesk $75, Zen Planner from $99, Clubworx A$109, Spark $199; A$109 is above US$49 at any recent exchange rate) | "the lowest paid entry price among the other platforms here"; headings now state the $49 price instead |
+| 47 | Kicksite, Martialytics, Spark are "martial arts only" / "sold only to martial arts schools" / "Sold to: Martial arts schools" | A2, A2 FAQ | not supported: the pages say they are for martial arts schools, not only for them | "built for martial arts schools"; table column renamed "Built for" (Kicksite cell "Martial arts programs", its page's wording) |
+| 48 | Gymdesk's lower prices depend on processing with Gymdesk Payments "or an approved partner" | A1 | confirmed: quote added to the Gymdesk section below | kept |
+| 49 | Martialytics' pricing page contradicts itself | A1 | the page does show both, but "inconsistent" is our judgement | neutral: "its pricing page also shows a per-student example; ask which pricing applies to your school" |
+| 50 | Named-competitor prices, trials, contracts and features in FAQ answers | A1 FAQ, A2 FAQ | FAQ answers render only into JSON-LD, so they cannot carry source links | removed; answers give BeltManager's own facts and point to the dated comparison |
 
 ## Feature pages read for belt/rank claims (2026-11-20)
 
@@ -142,6 +153,7 @@ Other facts:
 - Contracts: "No contracts", "Cancel anytime", "Month to month from day one. No setup fee, no minimum term, no cancellation cost."
 - Trial: "Start Your Free 30-Day Trial", "No credit card required to start"
 - Extra locations: "Each additional location is $50 a month with Gymdesk Payments or a preferred partner, or $100 a month with your own processor."
+- Approved partner (added in fix round 1; fetched again with curl on 2026-11-20, HTTP 200, https://gymdesk.com/pricing): "Processing with Gymdesk Payments or an approved partner lowers what the software costs." The same page also says: "Outside the US and Canada, integrated processing through an approved partner qualifies for the same rate."
 - Who it is for: navigation lists "Martial Arts Schools, Fitness Gyms, Crossfit Gyms, Pilates Studios, Yoga Studios, Gymnastics Centers, Dance Studios".
 - Free plan: none listed (only the 30-day trial).
 
@@ -209,3 +221,4 @@ Other facts:
 - Setup: "Your dedicated account rep handles the entire setup."
 - Who it is for: page title "Martial Arts Software Pricing"; "Spark's CRM is purpose-built for martial arts schools".
 - Not stated on the page: whether $199 depends on student count, SMS pricing, merchant-services requirements. None of these are claimed in the articles.
+- Black Friday offer: left out of the articles in fix round 1 (2026-11-20). It ends December 4, so the line would go stale, and the reviewer did not see it on the vendor page when re-checking that day. Kept here as the record of what the first fetch showed.
