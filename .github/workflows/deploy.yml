@@ -36,8 +36,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # PUBLIC_POSTHOG_* are variables of the production environment (the project key is public: it ends
+      # up in the page). Without them PostHog.astro renders nothing, so the check below stops a deploy
+      # that would silently switch analytics off (it happened on 30 Nov 2026).
       - name: Build site
-        run: npm run build
+        env:
+          PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
+          PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
+        run: |
+          npm run build
+          grep -q 'posthog.init' dist/index.html || { echo "::error::PostHog is missing from the built homepage: set PUBLIC_POSTHOG_KEY and PUBLIC_POSTHOG_HOST as variables of the production environment"; exit 1; }
 
       - name: Set up SSH
         env:
