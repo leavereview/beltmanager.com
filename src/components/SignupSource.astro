@@ -1,0 +1,42 @@
+---
+// Adds where the visitor came from to every link into the app, so app.beltmanager.com can store
+// the source of a sign-up: ad click IDs, the referring host, the first page of the visit and any
+// campaign tags the arriving link carried. See src/utils/signupSource.ts for the rules.
+//
+// Without cookie consent nothing is stored on the device: a link carries only what the current
+// page's own address and referrer say. With consent, the first page of the visit is kept in
+// sessionStorage (gone when the tab closes) so a click three pages later still knows the ad.
+---
+<script>
+  import { decorateAppLink, mergeVisit, parseStoredVisit, readVisit } from '../utils/signupSource';
+
+  const STORAGE_KEY = 'bm_signup_source';
+
+  function consented(): boolean {
+    try {
+      const consent = localStorage.getItem('cookieConsent');
+      return Boolean(consent) && JSON.parse(consent as string).accepted === true;
+    } catch {
+      return false;
+    }
+  }
+
+  function decorate(): void {
+    let visit = readVisit(location.search, document.referrer, location.pathname);
+    if (consented()) {
+      try {
+        visit = mergeVisit(parseStoredVisit(sessionStorage.getItem(STORAGE_KEY)), visit);
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(visit));
+      } catch {
+        // storage unavailable: the links still carry what this page knows
+      }
+    }
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="https://app.beltmanager.com"]').forEach((link) => {
+      link.href = decorateAppLink(link.href, visit);
+    });
+  }
+
+  decorate();
+  // Accepting cookies on this page starts remembering the visit from here.
+  window.addEventListener('cookieConsentAccepted', decorate);
+</script>

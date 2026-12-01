@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import PostHog from '../components/PostHog.astro';
+import SignupSource from '../components/SignupSource.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -229,5 +230,7 @@ const schemaOrg = {
   
   <Footer />
   <CookieConsent />
+  <!-- Adds where the visitor came from to links into the app (no storage without cookie consent) -->
+  <SignupSource />
 </body>
 </html>
