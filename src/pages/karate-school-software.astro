@@ -12,6 +12,7 @@ import LoopVideo from '../components/visual/LoopVideo.astro';
 import BeltChip from '../components/visual/BeltChip.astro';
 import BeltLadder from '../components/visual/BeltLadder.astro';
 import FeatureBand from '../components/visual/FeatureBand.astro';
+import PhotoBand from '../components/visual/PhotoBand.astro';
 import CtaBand from '../components/visual/CtaBand.astro';
 import { SCREENS, LOOPS } from '../components/visual/screens';
 import { KARATE_LADDER } from '../components/visual/ladders';
@@ -231,6 +232,8 @@ const faqItems = [
       <AppScreenshot {...SCREENS.dashboard} caption="The dashboard: students ready to test, who's in today and attendance over the last 30 days" class="!my-0" />
     </Fragment>
   </FeatureBand>
+
+  <PhotoBand name="belt-promotion" alt="An instructor presents a new belt to a student while families clap" position="50% 45%" />
 
   <!-- Comparison Table -->
   <section class="section band-canvas">

@@ -14,6 +14,7 @@ import BeltChip from '../components/visual/BeltChip.astro';
 import BeltLadder from '../components/visual/BeltLadder.astro';
 import StatTile from '../components/visual/StatTile.astro';
 import FeatureBand from '../components/visual/FeatureBand.astro';
+import PhotoBand from '../components/visual/PhotoBand.astro';
 import CtaBand from '../components/visual/CtaBand.astro';
 import { SCREENS, LOOPS } from '../components/visual/screens';
 import { TAEKWONDO_LADDER, READY_GEUP } from '../components/visual/ladders';
@@ -161,6 +162,8 @@ const faqItems = [
       <AppScreenshot {...SCREENS.studentProfile} caption="Readiness for the next belt: days at the current belt, classes since the last promotion and techniques ready" class="!my-0" />
     </Fragment>
   </FeatureBand>
+
+  <PhotoBand name="taekwondo-kids-pads" alt="A children's taekwondo class kicking pads held by teenage assistants" position="50% 50%" />
 
   <FeatureBand tone="canvas">
     <h2>Geup, Poom and Dan: Your Belt Ladder, Your Colors</h2>

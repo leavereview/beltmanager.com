@@ -1,7 +1,8 @@
 ---
 title: "Gym CRM Software Guide"
 description: "Gym CRM software compared for martial arts schools: features that matter (lead tracking, retention alerts, communication), the 12 questions to ask before buying."
-image: /images/blog-instructor.jpg
+image: "/images/photos/parent-phone-matside.jpg"
+imageAlt: "A parent on a bench at the side of the mat, smiling at a phone while a kids' class trains"
 date: "2026-01-30"
 tags: ["Software"]
 author: "BeltManager Team"

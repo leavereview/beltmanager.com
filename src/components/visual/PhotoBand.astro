@@ -1,0 +1,38 @@
+---
+/**
+ * A wide photo between two bands, on the same tone as the band above it (no top padding, so it
+ * reads as that band's closing image). The photos in /images/photos/ are AI-generated and
+ * illustrative: never caption or describe them as a real customer or school.
+ *
+ *   <PhotoBand name="belt-promotion" alt="…" position="50% 40%" />
+ */
+interface Props {
+  /** File name in /images/photos/ without extension (needs <name>.webp and <name>-1200.webp). */
+  name: string;
+  alt: string;
+  tone?: 'white' | 'canvas';
+  /** CSS object-position for the wider desktop crop. */
+  position?: string;
+  class?: string;
+}
+
+const { name, alt, tone = 'white', position = '50% 50%', class: className = '' } = Astro.props;
+const base = `/images/photos/${name}`;
+---
+
+<section class:list={[tone === 'canvas' ? 'band-canvas' : 'band-white', 'pb-16 md:pb-24', className]}>
+  <div class="container-custom">
+    <img
+      src={`${base}-1200.webp`}
+      srcset={`${base}-1200.webp 1200w, ${base}.webp 2400w`}
+      sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)"
+      alt={alt}
+      width="2400"
+      height="1600"
+      loading="lazy"
+      decoding="async"
+      class="aspect-[3/2] w-full rounded-2xl object-cover shadow-frame md:aspect-[2/1]"
+      style={`object-position: ${position}`}
+    />
+  </div>
+</section>
