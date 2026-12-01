@@ -1,6 +1,6 @@
 ---
 title: "Martial Arts Gym Management Software Comparison (2026)"
-description: "Should a dojo run general gym software or a martial-arts-specific platform? Six options compared on belt testing support, published pricing and lock-in. Verified July 2026."
+description: "Should a dojo run general gym software or a martial-arts-specific platform? Six options compared on belt testing support, published pricing and lock-in. Verified December 2026."
 image: /images/blog-dojo-interior.jpg
 imageAlt: "Interior of a martial arts dojo showing training space and equipment"
 date: "2026-02-06"
@@ -13,7 +13,7 @@ faqs:
   - question: "What is the difference between gym software and martial arts software?"
     answer: "Martial arts software treats rank progression, grading events, time-in-grade and curriculum as built-in concepts. Gym software treats members, classes and payments as the core model, with rank bolted on if at all. Clubworx illustrates the gap precisely: it is gym software that sells martial arts grading events as a $10/month add-on."
   - question: "Which gym management software is cheapest for a martial arts school?"
-    answer: "At under 20 active members, Clubworx's free tier costs nothing. Between 25 and 50 students, Kicksite ($49-$99/month) and Martialytics ($69/month) are the cheapest purpose-built options. Gymdesk starts at $75/month for up to 50 members. BeltManager is free for up to 25 students, with paid plans at $29 / $49 / $79 a month. Verified July 2026."
+    answer: "At under 20 active members, Clubworx's free tier costs nothing. Between 25 and 50 students, Kicksite ($49-$99/month) and Martialytics ($69/month) are the cheapest purpose-built options. Gymdesk starts at $75/month for up to 50 members with Gymdesk Payments. BeltManager is free for up to 25 students, with paid plans at $29 / $49 / $79 a month. Verified December 1, 2026."
   - question: "Do I need martial arts software if I only teach one discipline?"
     answer: "It depends on whether you grade. A single-discipline school that runs regular belt testing gets more from martial-arts-specific software than a multi-discipline gym that rarely grades. The number of arts you teach matters less than how central rank is to your student journey."
   - question: "What should I check before switching gym management software?"
@@ -24,7 +24,7 @@ Most "gym management software comparison" articles are written for gyms. If you 
 
 That question decides more than which vendor you pick. We build [martial arts software](/martial-arts-software/), so we have an obvious bias — this guide is written to be useful even if you conclude general gym software is the right call for your school, which for some schools it genuinely is.
 
-All pricing below was verified against vendor pricing pages in **July 2026**.
+All pricing below was verified against each vendor's own pricing page on **December 1, 2026**.
 
 ## The real dividing line: does it understand rank?
 
@@ -34,7 +34,7 @@ Every platform here manages members, classes, bookings and payments competently.
 
 **General gym platforms** treat rank as metadata. You can record a belt in a custom field, but nothing computes eligibility, nothing tracks time-in-grade, and generating a grading list means exporting to a spreadsheet and filtering by hand.
 
-Clubworx makes the gap unusually visible: it is gym software that sells **martial arts grading events as a $10/month add-on** on its paid plans. That is an honest reflection of where rank sits in a gym-first product — useful, supported, but an extra.
+Clubworx makes the gap unusually visible: it is gym software that sells **martial arts grading events as a $10/month add-on** on its two larger plans. That is an honest reflection of where rank sits in a gym-first product — useful, supported, but an extra.
 
 ## Comparison table
 
@@ -44,10 +44,10 @@ Clubworx makes the gap unusually visible: it is gym software that sells **martia
 | **Martialytics** | Martial arts | Core | $69/mo (0–50 students) | No |
 | **BeltManager** | Martial arts | Core | Free up to 25 students; $29 / $49 / $79 | Yes, ≤25 students |
 | **Clubworx** | Gyms/studios | $10/mo add-on | A$0 (≤20 members) | Yes, ≤20 |
-| **Gymdesk** | Gyms/studios | Not rank-first | $75/mo (≤50 members) | No |
-| **Zen Planner** | Fitness businesses | Not rank-first | $99/mo (Studio) | No |
+| **Gymdesk** | Gyms/studios | Not rank-first | $75/mo (≤50 members, with Gymdesk Payments) | No |
+| **Zen Planner** | Fitness businesses | Not rank-first | From $99/mo (Studio) | No |
 
-Prices as published July 2026. Clubworx in AUD; others in USD.
+Prices as published on December 1, 2026. Clubworx in AUD; others in USD.
 
 ## Where each one fits
 
@@ -73,17 +73,17 @@ The honest caveat: we're newer than everything else here, and the integration ec
 
 A free plan for up to 20 active members, then A$109 (≤100), A$149 (≤250) and A$169 (unlimited). Includes online booking, payments, SMS, a check-in kiosk and attendance tracking.
 
-Best for very small schools who need something free from an established vendor. Two caveats: prices are in **Australian dollars**, and grading events cost **$10/month extra** on paid plans.
+Best for very small schools who need something free from an established vendor. Two caveats: prices are in **Australian dollars**, and grading events cost **$10/month extra**, only on the two larger plans.
 
 ### Gymdesk — clean general-purpose gym software
 
-$75/month for up to 50 active members, then $100 (51–100), $150 (101–200) and $200 (201–400). Includes a responsive website and unlimited staff accounts, month-to-month with no contracts. Frozen and cancelled members don't count toward your tier.
+$75/month for up to 50 active members, then $100 (51–100), $150 (101–150) and $200 (151–250), with custom pricing above 250. These prices assume Gymdesk Payments; without it each tier costs $25–$40 more. Includes a responsive website and unlimited staff accounts, month-to-month with no contracts. Frozen and cancelled members don't count toward your tier.
 
 Best for mixed academies running fitness programming alongside martial arts, where rank isn't the organising principle of the timetable.
 
 ### Zen Planner — the incumbent
 
-$99/month Studio, $198 Essentials, $348 Ultimate. The most recognised product in this space and the most expensive to run at scale. Its Capterra listing shows no free trial and no free version, and records reviewer complaints about payment-processing fees, billing errors and charges tied to cancellation and merchant requirements.
+From $99/month Studio, $198 Essentials and $348 Ultimate. The most recognised product in this space and the most expensive to run at scale. Its Capterra listing shows no free trial and no free version, and records reviewer complaints about payment-processing fees, billing errors and charges tied to cancellation and merchant requirements.
 
 Best for larger multi-instructor operations that need the ecosystem and can absorb the cost. Price the processing fees and exit terms before you sign.
 

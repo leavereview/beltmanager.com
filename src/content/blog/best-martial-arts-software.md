@@ -1,6 +1,6 @@
 ---
 title: "Best Martial Arts Software 2026: 6 Platforms Compared on Real Pricing"
-description: "Six martial arts platforms compared on published 2026 pricing, rank tracking and contract terms. Includes the two with genuinely free tiers. Verified July 2026."
+description: "Six martial arts platforms compared on published 2026 pricing, rank tracking and contract terms. Includes the two with genuinely free tiers. Verified December 2026."
 image: /images/blog-instructor.jpg
 imageAlt: "Martial arts instructor teaching class at dojo, demonstrating the need for efficient school management software"
 date: "2026-01-23"
@@ -9,20 +9,20 @@ tags: ["Software"]
 author: "BeltManager Team"
 faqs:
   - question: "What is the best martial arts software for a small dojo?"
-    answer: "For schools under 25 students, Kicksite ($49/month) and Martialytics ($69/month for up to 50) are the cheapest purpose-built options with full feature access. If budget is the binding constraint, Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free for up to 25 students (paid plans $29 / $49 / $79 a month). Verified July 2026."
+    answer: "For schools under 25 students, Kicksite ($49/month) and Martialytics ($69/month for up to 50) are the cheapest purpose-built options with full feature access. If budget is the binding constraint, Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free for up to 25 students (paid plans $29 / $49 / $79 a month). Verified December 1, 2026."
   - question: "Is there free martial arts software?"
     answer: "Yes, but with limits. Clubworx offers a free plan for up to 20 active members including online booking, payments, attendance and a check-in kiosk. BeltManager is free for up to 25 students, with every feature included. Most other platforms offer 15-30 day trials rather than a free tier."
   - question: "How much does martial arts software cost per month?"
-    answer: "Published 2026 entry prices range from $49/month (Kicksite, up to 25 students) to $249/month (Spark Membership, flat rate). Most purpose-built platforms sit between $69 and $99/month for a school of 50 students. Zen Planner starts at $99/month and rises to $348/month for its Ultimate tier."
+    answer: "Published 2026 entry prices range from $49/month (Kicksite, up to 25 students) to $199/month (Spark Membership, after an 8-week free trial). Most purpose-built platforms sit between $69 and $99/month for a school of 50 students. Zen Planner starts at $99/month and rises to $348/month for its Ultimate tier."
   - question: "Does martial arts software handle belt and rank tracking?"
-    answer: "Purpose-built martial arts platforms do. Kicksite, Martialytics and BeltManager include rank progression as a core concept rather than an add-on. General gym software often treats grading as a custom field, and Clubworx charges $10/month extra for martial arts grading events on its paid plans."
+    answer: "Purpose-built martial arts platforms do. Kicksite, Martialytics and BeltManager include rank progression as a core concept rather than an add-on. General gym software often treats grading as a custom field, and Clubworx charges $10/month extra for martial arts grading events on its two larger plans."
   - question: "Should I choose martial arts software or general gym software?"
     answer: "Choose martial arts software if belt progression, grading events and multi-discipline tracking matter to how you run classes. Choose general gym software if you run mixed fitness programming and rank is secondary. The cost difference is small; the workflow difference is not."
   - question: "Do these platforms lock you into a contract?"
     answer: "Most are month-to-month. Gymdesk and Clubworx state no contracts and cancel-anytime. Zen Planner is month-to-month with annual contracts available on request, and its Capterra listing notes reviewer complaints about charges tied to cancellation and merchant requirements. Always confirm cancellation terms before migrating student data."
 ---
 
-Search "best martial arts software" and you get a wall of listicles that never quite tell you what anything costs. This one does. Every price below was read off the vendor's own pricing page in **July 2026**, and where a figure comes from a third party instead, it says so.
+Search "best martial arts software" and you get a wall of listicles that never quite tell you what anything costs. This one does. Every price below was read off the vendor's own pricing page on **December 1, 2026**, and where a figure comes from a third party instead, it says so.
 
 We build [martial arts software](/martial-arts-software/) ourselves, so treat our own entry with the scepticism it deserves — we have put BeltManager where the evidence puts it, not at the top. The genuinely useful part of this guide is the pricing table, because pricing is the thing vendors make hardest to compare and the thing that decides most purchases.
 
@@ -38,24 +38,24 @@ Two things matter more than feature lists when you actually run a school:
 
 ## Pricing at a glance
 
-Published monthly prices, verified July 2026. Currencies are as the vendor lists them — note that Clubworx prices in **AUD**, which materially changes the comparison for UK and US schools.
+Published monthly prices, verified on each vendor's own pricing page on December 1, 2026. Currencies are as the vendor lists them — note that Clubworx prices in **AUD**, which materially changes the comparison for UK and US schools.
 
 | Platform | Entry price | Pricing model | Free tier | Trial |
 |---|---|---|---|---|
 | **[Kicksite](/compare/kicksite/)** | $49/mo (0–25 students) | Tiered by students, all features at every tier | No | 30 days, via demo |
 | **Martialytics** | $69/mo (0–50 students) | Tiered by active students | No | 30 days, no card |
-| **Gymdesk** | $75/mo (≤50 members) | Tiered by active members | No | 30 days, no card |
-| **[Zen Planner](/compare/zen-planner/)** | $99/mo (Studio) | Flat-rate tiers | No | None listed |
+| **Gymdesk** | $75/mo (≤50 members, with Gymdesk Payments) | Tiered by active members | No | 30 days, no card |
+| **[Zen Planner](/compare/zen-planner/)** | From $99/mo (Studio) | Flat-rate tiers | No | None listed |
 | **Clubworx** | A$0 (≤20 members) | Tiered by members | **Yes, ≤20 members** | 15 days on paid plans |
-| **Spark Membership** | ~$249/mo | Flat rate, unlimited students | No | Promotional offers |
+| **Spark Membership** | $199/mo | One published price, no student tiers listed | No | 8 weeks |
 | **BeltManager** | Free up to 25 students; $29 / $49 / $79 | Tiered by active students, every feature on every plan | **Yes, ≤25 students** | n/a — free plan |
 
 Full published bands:
 
 - **Kicksite:** $49 (0–25 students), $99 (26–50), $149 (51–100), $199 (101+)
 - **Martialytics:** $69 (0–50), $99 (51–100), $129 (101–200), $199 (200+)
-- **Gymdesk:** $75 (≤50), $100 (51–100), $150 (101–200), $200 (201–400), Enterprise custom
-- **Zen Planner:** $99 Studio, $198 Essentials, $348 Ultimate
+- **Gymdesk:** $75 (≤50), $100 (51–100), $150 (101–150), $200 (151–250), custom above 250. These prices assume Gymdesk Payments; without it each tier costs $25–$40 more.
+- **Zen Planner:** from $99 Studio, $198 Essentials, $348 Ultimate (each a "starting at" price)
 - **Clubworx:** A$0 Free (≤20), A$109 Growing (≤100), A$149 Accelerating (≤250), A$169 Established (unlimited)
 
 ## The six platforms
@@ -80,7 +80,7 @@ The company operates out of Perth and London, so UK schools get a vendor in a wo
 
 ### Gymdesk — clean general-purpose option
 
-Gymdesk starts at **$75/month for up to 50 active members**, includes a responsive website and unlimited staff accounts, and runs month-to-month with no contracts. Frozen and cancelled members don't count toward your tier.
+Gymdesk starts at **$75/month for up to 50 active members** if you use Gymdesk Payments ($100 without), includes a responsive website and unlimited staff accounts, and runs month-to-month with no contracts. Frozen and cancelled members don't count toward your tier.
 
 It is closer to general gym software than a martial-arts-first product. For a school where rank is central to how you run classes, that's a real gap. For a mixed academy running fitness alongside grappling, it's arguably an advantage.
 
@@ -89,7 +89,7 @@ It is closer to general gym software than a martial-arts-first product. For a sc
 
 ### Zen Planner — the established name, at established-name prices
 
-Zen Planner is the most recognised product here and the most expensive to run at scale: **$99/month Studio, $198 Essentials, $348 Ultimate**. Its Capterra listing shows no free trial and no free version, and records reviewer complaints about payment-processing fees, billing errors, and charges tied to cancellation and merchant requirements.
+Zen Planner is the most recognised product here and the most expensive to run at scale: **from $99/month Studio, $198 Essentials and $348 Ultimate**. Its Capterra listing shows no free trial and no free version, and records reviewer complaints about payment-processing fees, billing errors, and charges tied to cancellation and merchant requirements.
 
 Recognition has real value — staff you hire may already know it, and the integration ecosystem is broad. But at $198/month for the middle tier, you are paying roughly three times a Kicksite school of the same size.
 
@@ -100,16 +100,16 @@ Recognition has real value — staff you hire may already know it, and the integ
 
 Clubworx publishes a **free plan for up to 20 active members** that is not a trial. It includes online booking, payment acceptance, email and SMS, a self-check-in kiosk and attendance tracking. Paid plans run A$109 (up to 100 members), A$149 (up to 250) and A$169 (unlimited).
 
-Two caveats. Prices are **AUD**, so the real cost to a UK or US school depends on the exchange rate. And martial arts grading events — the feature most likely to be the reason a dojo chose this category — are a **$10/month add-on** on paid plans, not a standard inclusion.
+Two caveats. Prices are **AUD**, so the real cost to a UK or US school depends on the exchange rate. And martial arts grading events — the feature most likely to be the reason a dojo chose this category — are a **$10/month add-on**, offered only on the two larger plans (Accelerating and Established), not a standard inclusion.
 
 **Best for:** brand-new schools under 20 members who need something free and established.
 **Watch for:** the grading add-on, the AUD pricing, and the 20-member ceiling arriving faster than you expect.
 
-### Spark Membership — flat rate, aimed at bigger schools
+### Spark Membership — one price, aimed at bigger schools
 
-Spark publishes a flat rate around **$249/month** regardless of student count, which inverts the economics of everything else here. At 40 students it is the most expensive option on this page by a wide margin. At 400 students it is among the cheapest per head.
+Spark publishes one price, **$199/month** after an 8-week free trial, and its pricing page lists no student tiers. For a small school that makes it the most expensive option on this page by a wide margin: at 40 students it costs about twice Kicksite and nearly three times Martialytics. For a large school the gap closes, because Kicksite and Martialytics also reach $199 at the top of their ranges.
 
-Reported add-ons include SMS credit packages and a done-for-you marketing module, and some sources note you cannot bring your own merchant services. Treat the sub-$249 promotional rates you'll find as promotional.
+Spark's pricing page includes free student data migration. Discounts appear from time to time; budget on the $199 list price.
 
 **Best for:** large schools where per-student pricing has become the dominant cost.
 **Watch for:** in-house merchant requirements and add-on costs on top of the flat fee.
@@ -125,7 +125,7 @@ The honest positioning: it is newer than everything else on this page and the ec
 
 ## What it actually costs at your school size
 
-The headline price is a poor guide, because the bands differ. Here is roughly what each platform charges at three common school sizes, using published rates verified July 2026.
+The headline price is a poor guide, because the bands differ. Here is roughly what each platform charges at three common school sizes, using published rates verified December 1, 2026 (Gymdesk with Gymdesk Payments).
 
 | School size | Kicksite | Martialytics | Gymdesk | Zen Planner | Clubworx |
 |---|---|---|---|---|---|
@@ -141,11 +141,11 @@ If you're modelling this properly, our [dojo revenue calculator](/dojo-revenue-c
 
 Two genuinely free options exist, and they are free in different ways.
 
-**Clubworx free plan** caps at 20 active members but is a permanent free tier from an established vendor. When you pass 20 members you move to A$109/month, and grading events cost $10/month extra on top.
+**Clubworx free plan** caps at 20 active members but is a permanent free tier from an established vendor. When you pass 20 members you move to A$109/month, and grading events need the A$149 plan or above, plus $10/month.
 
 **BeltManager** has a free-forever plan for up to 25 students with every feature included. Past that, paid plans start at $29 a month.
 
-Everything else on this page offers a trial, not a free tier: 30 days on Kicksite, Martialytics and Gymdesk, 15 days on Clubworx's paid plans, and nothing listed for Zen Planner.
+Everything else on this page offers a trial, not a free tier: 30 days on Kicksite, Martialytics and Gymdesk, 8 weeks on Spark, 15 days on Clubworx's paid plans, and nothing listed for Zen Planner.
 
 We've written a fuller breakdown of what the no-cost options actually cover, and where they stop being enough, in our guide to [free martial arts software](/free-martial-arts-software/).
 
@@ -155,7 +155,7 @@ We've written a fuller breakdown of what the no-cost options actually cover, and
 
 **Decide whether rank is central.** If grading drives your class structure and student retention, a martial-arts-first platform earns its place. If you're a fitness gym that also teaches kickboxing, general software is fine and often better.
 
-**Price the whole thing, not the subscription.** Payment processing rates, SMS credits, branded apps and grading add-ons are where the real cost hides. Clubworx charges $10/month for gradings; Zen Planner reviewers report processing costs as a recurring complaint; Spark sells SMS in packages.
+**Price the whole thing, not the subscription.** Payment processing rates, SMS credits, branded apps and grading add-ons are where the real cost hides. Clubworx charges $10/month for grading events on its larger plans; Zen Planner reviewers report processing costs as a recurring complaint.
 
 **Check how you get your data out.** The migration you should worry about is not the one into the platform, it's the one out of it in three years. Ask before you sign, not after.
 
@@ -177,11 +177,11 @@ If you have **under 25 students and no budget**, Clubworx's free tier or BeltMan
 
 If you have **25–75 students**, Martialytics at $69–$99 is the most consistently priced purpose-built option, with Kicksite cheaper at the very bottom of the range.
 
-If you have **150+ students**, compare Martialytics ($129) and Gymdesk ($150) against Spark's flat $249 — the flat rate starts winning somewhere around the 200-student mark.
+If you have **150+ students**, the prices converge: Martialytics is $129 up to 200 students, Gymdesk $150–$200 up to 250 (with Gymdesk Payments), and Kicksite and Spark $199. Compare features and payment terms rather than the subscription.
 
 If you need **the established ecosystem** and the budget is there, Zen Planner is the incumbent, but price the processing fees and cancellation terms carefully first.
 
-Prices change. Every figure here was verified against the vendor's published pricing in July 2026 — check before you buy, and treat any listicle that won't tell you what things cost as an advert.
+Prices change. Every figure here was verified against the vendor's own pricing page on December 1, 2026 — check before you buy, and treat any listicle that won't tell you what things cost as an advert.
 
 ## Try BeltManager
 
