@@ -1,0 +1,38 @@
+---
+/** The closing call to action on an ink band, with the belt band along its top edge. */
+interface Cta {
+  href: string;
+  label: string;
+  attrs?: Record<string, string>;
+}
+
+interface Props {
+  title: string;
+  text?: string;
+  primary: Cta;
+  secondary?: Cta;
+  note?: string;
+}
+
+const { title, text, primary, secondary, note } = Astro.props;
+---
+
+<section class="band-ink relative overflow-hidden">
+  <div class="absolute inset-x-0 top-0 h-1 bg-belt" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-48 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-brand/20 blur-3xl" aria-hidden="true"></div>
+  <div class="container-custom relative py-16 md:py-24">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="title-display-lg !text-white">{title}</h2>
+      {text && <p class="mt-6 text-lg text-gray-300 md:text-xl">{text}</p>}
+      <slot />
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href={primary.href} class="btn-primary px-8 py-4 text-lg" {...primary.attrs}>{primary.label}</a>
+        {secondary && (
+          <a href={secondary.href} class="btn border-2 border-white/30 px-8 py-4 text-lg text-white hover:border-white hover:bg-white/10" {...secondary.attrs}>{secondary.label}</a>
+        )}
+      </div>
+      {note && <p class="mt-6 text-sm text-gray-400">{note}</p>}
+      <slot name="note" />
+    </div>
+  </div>
+</section>

@@ -1,8 +1,8 @@
 ---
 title: "Best Martial Arts Software 2026: 6 Platforms Compared on Real Pricing"
 description: "Six martial arts platforms compared on published 2026 pricing, rank tracking and contract terms. Includes the two with genuinely free tiers. Verified December 2026."
-image: /images/blog-instructor.jpg
-imageAlt: "Martial arts instructor teaching class at dojo, demonstrating the need for efficient school management software"
+image: "/images/front-view-asian-people-practicing-taekwondo.jpg"
+imageAlt: "Students in white uniforms practicing punches side by side in a training hall"
 date: "2026-01-23"
 updatedDate: "2026-07-29"
 tags: ["Software"]

@@ -1,0 +1,44 @@
+---
+/**
+ * A belt as the app draws it (BeltBadge): a small belt swatch, stripes as bars at its end,
+ * and the belt's name always in words, so colour is never the only signal.
+ */
+import { BELT_COLORS, beltName, stripeColor, type Belt } from './belts';
+
+interface Props {
+  belt: Belt;
+  /** Defaults to the colour name, e.g. "Blue". */
+  label?: string;
+  stripes?: number;
+  size?: 'sm' | 'md';
+  /** Draw it as a pill (white, hairline) rather than bare. */
+  pill?: boolean;
+  class?: string;
+}
+
+const { belt, label = beltName(belt), stripes = 0, size = 'sm', pill = false, class: className = '' } = Astro.props;
+const base = size === 'sm' ? 28 : 36;
+const swatchWidth = base + stripes * 5;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-2 whitespace-nowrap font-semibold text-ink',
+    size === 'sm' ? 'text-xs' : 'text-sm',
+    pill && 'rounded-full border border-line bg-white py-1 pl-1.5 pr-3 shadow-card',
+    className,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={['flex flex-shrink-0 items-center justify-end gap-px overflow-hidden rounded-[3px] border border-ink/15 px-[3px]', size === 'sm' ? 'h-3' : 'h-3.5']}
+    style={`width: ${swatchWidth}px; background: ${BELT_COLORS[belt]};`}
+  >
+    {Array.from({ length: stripes }, () => (
+      <span class="h-full w-[2px] flex-shrink-0" style={`background: ${stripeColor(belt)};`}></span>
+    ))}
+  </span>
+  <span>
+    {label}{stripes > 0 && <span class="font-normal text-muted"> · {stripes} {stripes === 1 ? 'stripe' : 'stripes'}</span>}
+  </span>
+</span>

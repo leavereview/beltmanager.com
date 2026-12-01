@@ -20,6 +20,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DemoVideo from '../components/DemoVideo.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import { HOME_ALTERNATES } from '../utils/hreflang';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import BeltChip from '../components/visual/BeltChip.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import SectionHeading from '../components/visual/SectionHeading.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
 
 const CALENDLY_URL = 'https://calendly.com/johnpowell-hey/30min?utm_source=home';
 
@@ -124,30 +131,21 @@ const howItWorks = [
   {
     title: 'Add your students once',
     text: "Put each student in a program group, like Kids Karate. From then on they're a regular, expected at every class that group runs.",
-    image: '/images/app/karate-belt-testing.webp',
-    width: 1600,
-    height: 1000,
-    crop: 'width: 170%; transform: translate(0, -4%);',
+    screen: SCREENS.students,
     alt: 'The students list, showing each student\'s belt, groups and guardian',
     caption: 'Students, their belts and the groups they train in.'
   },
   {
     title: 'Families tell you who\'s coming',
     text: "Before class, parents answer Coming or Can't make it in one tap. You open attendance on your phone, already filled in, and tap who's there.",
-    image: '/images/app/karate-parent-portal.webp',
-    width: 1200,
-    height: 1700,
-    crop: 'width: 100%;',
-    alt: 'The parent portal: a child\'s upcoming classes with Attending and Not attending buttons',
+    screen: SCREENS.parentRsvp,
+    alt: 'The parent portal: a child\'s upcoming classes with Coming and Can\'t make it buttons',
     caption: "The parent's view: one tap per class."
   },
   {
     title: 'See who\'s ready to test',
     text: 'Attendance and time at belt build the list of students ready for belt testing, so your next belt test picks itself.',
-    image: '/images/app/dojo-dashboard.webp',
-    width: 1600,
-    height: 1220,
-    crop: 'width: 280%; transform: translate(0, -27%);',
+    screen: SCREENS.dashboard,
     alt: 'The dashboard: students ready for their next belt test, showing each student\'s current and next belt',
     caption: 'Students ready for their next belt test, on the dashboard.'
   }
@@ -177,6 +175,32 @@ const highlights = [
     title: 'Belt testing from attendance',
     text: 'Set a minimum time at each belt and a minimum number of classes. BeltManager builds the list of students ready for belt testing, so your next test picks itself.',
   },
+];
+
+const solutions = [
+  { href: "/martial-arts-software/", icon: "M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18", title: "Martial Arts Software", text: "The all-in-one platform for any martial arts school" },
+  { href: "/dojo-management-software/", icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4", title: "Dojo Management Software", text: "Run your dojo operations from one dashboard" },
+  { href: "/karate-school-software/", icon: "M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4", title: "Karate School Software", text: "Kyu/Dan tracking, belt testing and kata management" },
+  { href: "/mma-gym-software/", icon: "M13 10V3L4 14h7v7l9-11h-7z", title: "MMA Gym Software", text: "Multi-discipline management for combat sports gyms" },
+  { href: "/bjj-gym-software/", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "BJJ Gym Software", text: "Belt and stripe tracking for Brazilian Jiu-Jitsu academies" },
+  { href: "/taekwondo-school-software/", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Taekwondo School Software", text: "Geup, poom and dan tracking with forms for each belt" },
+  { href: "/kickboxing-gym-software/", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Kickboxing Gym Software", text: "Kickboxing and Muay Thai classes, with or without ranks" },
+  { href: "/judo-club-software/", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Judo Club Software", text: "Kyu and dan tracking and promotions for judo clubs" },
+  { href: "/martial-arts-crm/", icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z", title: "Martial Arts CRM", text: "Convert leads and retain members with built-in CRM" },
+  { href: "/martial-arts-billing-software/", icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z", title: "Martial Arts Billing Software", text: "Tuition billing; US card billing is coming in 2027" },
+  { href: "/martial-arts-scheduling-software/", icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z", title: "Martial Arts Scheduling Software", text: "Class schedules, RSVPs and belt test events" },
+];
+
+const styleList = [
+  { title: 'Karate & Traditional Arts:', text: 'Kyu/Dan ranking, kata tracking, tournament and seminar events' },
+  { title: 'BJJ & Grappling:', text: 'IBJJF belt system, stripe tracking, competition achievements' },
+  { title: 'MMA & Kickboxing:', text: 'Multi-discipline belt tracking, competition achievements' },
+];
+
+const calculatorPoints = [
+  'Calculate revenue across all streams—memberships, private lessons, belt testing fees, and more',
+  'Project growth over 6-24 months factoring in new sign-ups and student churn',
+  'See how your own numbers fit together and where you could increase revenue or cut costs',
 ];
 
 const faqs = [
@@ -228,15 +252,16 @@ const faqs = [
 
   <!-- Hero Section: leads with the aha moment (#22). The visual is the 70-second demo video
        (click-to-play YouTube, demo school, no real families). -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white">
+  <section class="band-ink relative overflow-hidden">
+    <div class="pointer-events-none absolute -right-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-brand/15 blur-3xl" aria-hidden="true"></div>
     <div class="container-custom relative py-16 md:py-24">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <span class="badge-primary mb-6">
             Free for up to 25 students
           </span>
-          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-            A parent app that works. Families grouped. <span class="text-brand-red">Belt testing from attendance.</span>
+          <h1 class="title-display !text-white text-4xl md:text-5xl lg:text-[3.6rem] mb-6">
+            A parent app that works. Families grouped. <span class="text-brand">Belt testing from attendance.</span>
           </h1>
           <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
             Software for martial arts schools. Add your students once, and every class knows who's coming. Free import from any spreadsheet.
@@ -244,11 +269,11 @@ const faqs = [
           <div class="flex flex-col sm:flex-row gap-4">
             <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary text-lg px-8 py-4" data-ph-capture-attribute-cta="hero-get-started" data-ph-capture-attribute-hero-version="aha-2026-11">
               Get started free
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
-            <a href="#how-it-works" class="btn-secondary text-lg px-8 py-4" data-ph-capture-attribute-cta="hero-how-it-works" data-ph-capture-attribute-hero-version="aha-2026-11">
+            <a href="#how-it-works" class="btn border-2 border-white/25 text-white hover:border-white hover:bg-white/10 text-lg px-8 py-4" data-ph-capture-attribute-cta="hero-how-it-works" data-ph-capture-attribute-hero-version="aha-2026-11">
               See how it works
             </a>
           </div>
@@ -262,68 +287,88 @@ const faqs = [
         <DemoVideo placement="hero-us" priority />
       </div>
     </div>
-    <!-- Decorative element -->
-    <div class="absolute -bottom-1 left-0 right-0">
-      <svg class="w-full h-12 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="currentColor" opacity=".25"></path>
-        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="currentColor" opacity=".5"></path>
-        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,googl172.46-45.71,248.8-84.81V0Z" fill="currentColor"></path>
-      </svg>
-    </div>
+    <div class="absolute inset-x-0 bottom-0 h-1.5 bg-belt" aria-hidden="true"></div>
   </section>
 
-  <!-- Highlights: the headline's claims in full (carried over from the retired /us/ page) -->
-  <section class="section bg-white">
+  <!-- Highlights: the headline's claims in full (carried over from the retired /us/ page), each
+       beside the real screen that does it. -->
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Less admin before class, after class and on test day</h2>
-        <p class="text-lg text-gray-600">Join a program group once and you're a regular. That one idea does most of the work.</p>
+      <SectionHeading title="Less admin before class, after class and on test day" align="center">
+        <p>Join a program group once and you're a regular. That one idea does most of the work.</p>
+      </SectionHeading>
+
+      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class="relative mx-auto flex w-full max-w-md items-start justify-center gap-5 sm:gap-8">
+          <figure class="w-1/2">
+            <AppFrame device="phone" phoneWidth={250}>
+              <LoopVideo {...LOOPS.attendance} />
+            </AppFrame>
+            <figcaption class="mt-3 text-center text-xs text-muted">Attendance, already filled in</figcaption>
+          </figure>
+          <figure class="mt-16 w-1/2">
+            <AppFrame device="phone" phoneWidth={250}>
+              <LoopVideo {...LOOPS.rsvp} />
+            </AppFrame>
+            <figcaption class="mt-3 text-center text-xs text-muted">A parent answers in one tap</figcaption>
+          </figure>
+        </div>
+        <div class="space-y-6">
+          {highlights.slice(0, 2).map((h, i) => (
+            <div class="panel p-7">
+              <p class="mb-3 font-display text-sm font-black uppercase tracking-wide text-brand-700">0{i + 1}</p>
+              <h3 class="text-xl font-bold text-ink mb-2">{h.title}</h3>
+              <p class="text-muted">{h.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
-      <div class="grid md:grid-cols-2 gap-6">
-        {highlights.map((h) => (
-          <div class="card">
-            <h3 class="text-xl font-bold text-brand-navy mb-2">{h.title}</h3>
-            <p class="text-gray-600">{h.text}</p>
-          </div>
-        ))}
+
+      <div class="mt-16 grid items-center gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-16">
+        <div class="space-y-6 lg:order-1 order-2">
+          {highlights.slice(2).map((h, i) => (
+            <div class="panel p-7">
+              <p class="mb-3 font-display text-sm font-black uppercase tracking-wide text-brand-700">0{i + 3}</p>
+              <h3 class="text-xl font-bold text-ink mb-2">{h.title}</h3>
+              <p class="text-muted">{h.text}</p>
+            </div>
+          ))}
+        </div>
+        <figure class="order-1 lg:order-2">
+          <AppFrame aspect="16 / 10">
+            <LoopVideo {...LOOPS.beltTest} />
+          </AppFrame>
+          <figcaption class="mt-3 text-center text-xs text-muted">Students ready for their next belt go straight onto the belt test.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <!-- How it works: the aha moment in three real screens (#22) -->
-  <section id="how-it-works" class="section bg-white scroll-mt-20">
+  <section id="how-it-works" class="section band-canvas scroll-mt-20">
     <div class="container-custom">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="badge-primary mb-4">How it works</span>
-        <h2 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">
-          No more paper attendance sheets
-        </h2>
-        <p class="text-xl text-gray-600">
-          Three screens, from adding a student to their next belt test.
-        </p>
-      </div>
-      <ol class="grid md:grid-cols-3 gap-8">
+      <SectionHeading eyebrow="How it works" title="No more paper attendance sheets" align="center">
+        <p>Three screens, from adding a student to their next belt test.</p>
+      </SectionHeading>
+      <ol class="grid md:grid-cols-3 gap-6 lg:gap-8">
         {howItWorks.map((step, index) => (
-          <li class="card flex flex-col">
+          <li class="panel flex flex-col p-6">
             <div class="flex items-center gap-3 mb-4">
-              <span class="w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center flex-shrink-0">{index + 1}</span>
-              <h3 class="text-xl font-bold text-brand-navy">{step.title}</h3>
+              <span class="w-10 h-10 rounded-full bg-ink text-white font-display font-black flex items-center justify-center flex-shrink-0">{index + 1}</span>
+              <h3 class="text-xl font-bold text-ink">{step.title}</h3>
             </div>
-            <p class="text-gray-600 mb-6">{step.text}</p>
+            <p class="text-muted mb-6">{step.text}</p>
             <figure class="mt-auto">
-              <div class="relative aspect-[4/3] overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
-                <img
-                  src={step.image}
-                  width={step.width}
-                  height={step.height}
-                  alt={`${step.alt} (BeltManager screenshot, demo data)`}
-                  class="absolute left-0 top-0 h-auto max-w-none"
-                  style={step.crop}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption class="mt-2 text-sm text-gray-500">{step.caption}</figcaption>
+              {step.screen.device === 'phone' ? (
+                <div class="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-xl bg-canvas px-6 pt-5">
+                  <div class="w-[46%] translate-y-[38%]">
+                    <AppFrame {...step.screen} alt={step.alt} phoneWidth={170} />
+                  </div>
+                </div>
+              ) : (
+                <AppFrame {...step.screen} alt={step.alt} aspect="4 / 3" />
+              )}
+              <figcaption class="mt-3 text-sm text-muted">{step.caption}</figcaption>
             </figure>
           </li>
         ))}
@@ -337,38 +382,29 @@ const faqs = [
   </section>
 
   <!-- Trust Badges -->
-  <section class="py-12 bg-gray-50 border-b border-gray-100">
+  <section class="py-14 band-white border-b border-line">
     <div class="container-custom">
-      <p class="text-center text-sm text-gray-500 uppercase tracking-wider mb-8">Built to scale with your school</p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <p class="eyebrow justify-center w-full mb-8">Built to scale with your school</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         {stats.map((stat) => (
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-brand-navy">{stat.number}</div>
-            <div class="text-sm text-gray-600 mt-1">{stat.label}</div>
-          </div>
+          <StatTile value={stat.number} label={stat.label} tone={stat.number === '$0' ? 'tatami' : 'default'} />
         ))}
       </div>
     </div>
   </section>
 
   <!-- Features Section -->
-  <section class="section bg-white">
+  <section class="section band-canvas">
     <div class="container-custom">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="badge-primary mb-4">Features</span>
-        <h2 class="text-3xl md:text-5xl font-bold text-brand-navy mb-6">
-          Everything You Need to Run Your Martial Arts School
-        </h2>
-        <p class="text-xl text-gray-600">
-          From class scheduling to student management, we've got you covered with powerful tools designed specifically for martial arts schools.
-        </p>
-      </div>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <SectionHeading eyebrow="Features" title="Everything You Need to Run Your Martial Arts School" align="center">
+        <p>From class scheduling to student management, we've got you covered with powerful tools designed specifically for martial arts schools.</p>
+      </SectionHeading>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map((feature) => (
-          <div class="card group">
-            <div class="w-12 h-12 rounded-xl bg-brand-red-light flex items-center justify-center mb-4 group-hover:bg-brand-red transition-colors">
-              <svg class="w-6 h-6 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div class="panel panel-hover group p-7">
+            <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center mb-5 group-hover:bg-brand transition-colors">
+              <svg class="w-6 h-6 text-brand group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 {feature.icon === 'calendar' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />}
                 {feature.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
                 {feature.icon === 'credit-card' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />}
@@ -377,16 +413,24 @@ const faqs = [
                 {feature.icon === 'mobile' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />}
               </svg>
             </div>
-            <h3 class="text-xl font-bold text-brand-navy mb-2">{feature.title}</h3>
-            <p class="text-gray-600">{feature.description}</p>
+            <h3 class="text-xl font-bold text-ink mb-2">{feature.title}</h3>
+            <p class="text-muted">{feature.description}</p>
+            {feature.icon === 'belt' && (
+              <div class="mt-5 flex flex-wrap gap-2">
+                <BeltChip belt="white" pill />
+                <BeltChip belt="yellow" pill />
+                <BeltChip belt="green" pill />
+                <BeltChip belt="blue" stripes={2} pill />
+              </div>
+            )}
           </div>
         ))}
       </div>
-      
+
       <div class="text-center mt-12">
         <a href="/martial-arts-software/" class="btn-outline">
           See All Features
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </a>
@@ -395,61 +439,44 @@ const faqs = [
   </section>
 
   <!-- Image Feature Section -->
-  <section class="section bg-gray-50">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
-          <span class="badge-primary mb-4">For All Martial Arts</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">
-            Built for Every Style and Discipline
-          </h2>
-          <p class="text-lg text-gray-600 mb-6">
-            Whether you run a karate dojo, BJJ academy, taekwondo school, or MMA gym, BeltManager adapts to your unique needs with customizable belt systems, class structures, and terminology. Running a traditional dojo? See our <a href="/dojo-management-software/" class="text-brand-red hover:underline">dojo management software</a>. Starting small? Read what our <a href="/free-martial-arts-software/" class="text-brand-red hover:underline">free martial arts software</a> plan covers.
+          <SectionHeading eyebrow="For All Martial Arts" title="Built for Every Style and Discipline" class="!mb-6" />
+          <p class="text-lg text-muted mb-6">
+            Whether you run a karate dojo, BJJ academy, taekwondo school, or MMA gym, BeltManager adapts to your unique needs with customizable belt systems, class structures, and terminology. Running a traditional dojo? See our <a href="/dojo-management-software/" class="font-medium text-brand-600 underline decoration-brand/40 underline-offset-2 hover:text-brand-700">dojo management software</a>. Starting small? Read what our <a href="/free-martial-arts-software/" class="font-medium text-brand-600 underline decoration-brand/40 underline-offset-2 hover:text-brand-700">free martial arts software</a> plan covers.
           </p>
           <ul class="space-y-4 mb-8">
-            <li class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-brand-red flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-              </svg>
-              <span class="text-gray-700"><strong class="text-brand-navy">Karate & Traditional Arts:</strong> Kyu/Dan ranking, kata tracking, tournament and seminar events</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-brand-red flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-              </svg>
-              <span class="text-gray-700"><strong class="text-brand-navy">BJJ & Grappling:</strong> IBJJF belt system, stripe tracking, competition achievements</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-brand-red flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-              </svg>
-              <span class="text-gray-700"><strong class="text-brand-navy">MMA & Kickboxing:</strong> Multi-discipline belt tracking, competition achievements</span>
-            </li>
+            {styleList.map((item) => (
+              <li class="flex items-start gap-3">
+                <svg class="w-6 h-6 text-tatami flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-muted"><strong class="text-ink">{item.title}</strong> {item.text}</span>
+              </li>
+            ))}
           </ul>
           <a href="/dojo-management-software/" class="btn-primary">
             Explore Dojo Management Software
           </a>
         </div>
-        <div class="relative">
+        <div class="relative pb-10 lg:pb-0">
           <img
             src="/images/full-shot-asian-people-practicing-taekwondo.jpg"
             alt="Martial arts students training"
-            class="rounded-2xl shadow-2xl"
+            class="w-full rounded-2xl shadow-frame"
             loading="lazy"
             width="600"
             height="400"
           />
-          <div class="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-lg p-4 hidden md:block">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-full bg-brand-red-light flex items-center justify-center">
-                <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <div>
-                <div class="font-bold text-brand-navy">All Styles</div>
-                <div class="text-sm text-gray-500">One Platform</div>
-              </div>
+          <div class="panel absolute -bottom-2 left-4 p-4 sm:-left-6 lg:-bottom-10">
+            <div class="font-display text-sm font-black uppercase tracking-wide text-ink">All Styles</div>
+            <div class="text-sm text-muted mb-3">One Platform</div>
+            <div class="flex flex-col gap-1.5">
+              <BeltChip belt="white" label="White · 10th kyu" />
+              <BeltChip belt="blue" stripes={2} />
+              <BeltChip belt="black" label="Black · 1st dan" />
             </div>
           </div>
         </div>
@@ -458,174 +485,94 @@ const faqs = [
   </section>
 
   <!-- Student database (#57: US near-miss query "martial arts database software") -->
-  <section class="section bg-white">
+  <section class="section band-canvas">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">Martial arts database software for your students</h2>
-        <p class="text-lg text-gray-600 mb-4">
-          BeltManager is a student database built for martial arts schools. Each student's record holds their contact details, their parents or guardians, the program group they train in, their current belt and belt test results, their attendance and the waivers they've signed. Brothers and sisters are linked as one family, so parents get one invoice.
-        </p>
-        <p class="text-lg text-gray-600">
-          Moving from a spreadsheet or another system? Import any CSV file with names, dates of birth, parents or guardians, program group and current belt at no cost. BeltManager is free for up to 25 students, with paid plans from $29 a month.
-        </p>
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+          <h2 class="title-display-lg mb-6">Martial arts database software for your students</h2>
+          <p class="text-lg text-muted mb-4">
+            BeltManager is a student database built for martial arts schools. Each student's record holds their contact details, their parents or guardians, the program group they train in, their current belt and belt test results, their attendance and the waivers they've signed. Brothers and sisters are linked as one family, so parents get one invoice.
+          </p>
+          <p class="text-lg text-muted">
+            Moving from a spreadsheet or another system? Import any CSV file with names, dates of birth, parents or guardians, program group and current belt at no cost. BeltManager is free for up to 25 students, with paid plans from $29 a month.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <AppFrame {...SCREENS.studentProfile} />
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Solutions — All 8 Pillar Pages -->
-  <section class="section bg-white">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="badge-primary mb-4">Solutions</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
-          Software Built for Every Martial Arts School
-        </h2>
-        <p class="text-lg text-gray-600">
-          Whether you run a traditional dojo, BJJ academy, MMA gym, or multi-discipline school, BeltManager has a tailored solution for you.
-        </p>
-      </div>
+      <SectionHeading eyebrow="Solutions" title="Software Built for Every Martial Arts School" align="center">
+        <p>Whether you run a traditional dojo, BJJ academy, MMA gym, or multi-discipline school, BeltManager has a tailored solution for you.</p>
+      </SectionHeading>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="/martial-arts-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Martial Arts Software</h3>
-          <p class="text-sm text-gray-600">The all-in-one platform for any martial arts school</p>
-        </a>
-        <a href="/dojo-management-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Dojo Management Software</h3>
-          <p class="text-sm text-gray-600">Run your dojo operations from one dashboard</p>
-        </a>
-        <a href="/karate-school-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Karate School Software</h3>
-          <p class="text-sm text-gray-600">Kyu/Dan tracking, belt testing and kata management</p>
-        </a>
-        <a href="/mma-gym-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">MMA Gym Software</h3>
-          <p class="text-sm text-gray-600">Multi-discipline management for combat sports gyms</p>
-        </a>
-        <a href="/bjj-gym-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">BJJ Gym Software</h3>
-          <p class="text-sm text-gray-600">Belt and stripe tracking for Brazilian Jiu-Jitsu academies</p>
-        </a>
-        <a href="/taekwondo-school-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Taekwondo School Software</h3>
-          <p class="text-sm text-gray-600">Geup, poom and dan tracking with forms for each belt</p>
-        </a>
-        <a href="/kickboxing-gym-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Kickboxing Gym Software</h3>
-          <p class="text-sm text-gray-600">Kickboxing and Muay Thai classes, with or without ranks</p>
-        </a>
-        <a href="/judo-club-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Judo Club Software</h3>
-          <p class="text-sm text-gray-600">Kyu and dan tracking and promotions for judo clubs</p>
-        </a>
-        <a href="/martial-arts-crm/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Martial Arts CRM</h3>
-          <p class="text-sm text-gray-600">Convert leads and retain members with built-in CRM</p>
-        </a>
-        <a href="/martial-arts-billing-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Martial Arts Billing Software</h3>
-          <p class="text-sm text-gray-600">Tuition billing; US card billing is coming in 2027</p>
-        </a>
-        <a href="/martial-arts-scheduling-software/" class="block p-6 rounded-xl border border-gray-200 hover:border-brand-red hover:shadow-md transition-all group">
-          <div class="w-10 h-10 rounded-lg bg-brand-red-light flex items-center justify-center mb-3 group-hover:bg-brand-red transition-colors">
-            <svg class="w-5 h-5 text-brand-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-          </div>
-          <h3 class="font-bold text-brand-navy mb-1">Martial Arts Scheduling Software</h3>
-          <p class="text-sm text-gray-600">Class schedules, RSVPs and belt test events</p>
-        </a>
+        {solutions.map((s) => (
+          <a href={s.href} class="panel panel-hover group block p-6">
+            <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center mb-3 group-hover:bg-brand transition-colors">
+              <svg class="w-5 h-5 text-brand group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={s.icon} /></svg>
+            </div>
+            <h3 class="font-bold text-ink mb-1 group-hover:text-brand-700">{s.title}</h3>
+            <p class="text-sm text-muted">{s.text}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
   <!-- Revenue Calculator Callout -->
-  <section class="section bg-gradient-to-br from-gray-50 to-white">
+  <section class="section band-canvas">
     <div class="container-custom">
-      <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-        <div class="grid md:grid-cols-2 gap-8 md:gap-12">
+      <div class="panel overflow-hidden">
+        <div class="grid md:grid-cols-2">
           <!-- Left: Content -->
           <div class="p-8 md:p-12">
-            <div class="badge bg-brand-red-light text-brand-red mb-4 inline-flex">
-              Free Tool
-            </div>
-            <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <p class="eyebrow mb-4">Free Tool</p>
+            <h2 class="title-display-lg mb-4">
               Plan Your Dojo's Financial Future
             </h2>
-            <p class="text-lg text-text-secondary mb-6">
+            <p class="text-lg text-muted mb-6">
               Use our free revenue calculator to model your school's income, expenses, profit, margin and growth projections from your own numbers.
             </p>
 
             <div class="space-y-3 mb-8">
-              <div class="flex items-start gap-3">
-                <svg class="w-6 h-6 text-brand-red flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span class="text-text-secondary">Calculate revenue across all streams—memberships, private lessons, belt testing fees, and more</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <svg class="w-6 h-6 text-brand-red flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span class="text-text-secondary">Project growth over 6-24 months factoring in new sign-ups and student churn</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <svg class="w-6 h-6 text-brand-red flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span class="text-text-secondary">See how your own numbers fit together and where you could increase revenue or cut costs</span>
-              </div>
+              {calculatorPoints.map((point) => (
+                <div class="flex items-start gap-3">
+                  <svg class="w-6 h-6 text-tatami flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span class="text-muted">{point}</span>
+                </div>
+              ))}
             </div>
 
             <a href="/dojo-revenue-calculator/" class="btn-primary inline-flex items-center gap-2">
               Try Free Calculator
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
               </svg>
             </a>
           </div>
 
           <!-- Right: What it models -->
-          <div class="bg-gradient-to-br from-brand-navy to-gray-900 p-8 md:p-12 text-white flex flex-col justify-center">
-            <h3 class="text-2xl font-bold mb-6">What it models</h3>
+          <div class="band-ink relative p-8 md:p-12 flex flex-col justify-center">
+            <div class="absolute inset-x-0 top-0 h-1 bg-belt md:inset-y-0 md:left-0 md:right-auto md:h-auto md:w-1" aria-hidden="true"></div>
+            <h3 class="font-display text-2xl font-black uppercase mb-6">What it models</h3>
             <div class="space-y-6">
               <div>
-                <div class="text-xl font-bold text-brand-red mb-1">Revenue and costs</div>
+                <div class="text-xl font-bold text-brand mb-1">Revenue and costs</div>
                 <p class="text-gray-300">Income from each stream, set against rent, instructor pay, insurance and other running costs</p>
               </div>
               <div>
-                <div class="text-xl font-bold text-brand-red mb-1">Profit and margin</div>
+                <div class="text-xl font-bold text-brand mb-1">Profit and margin</div>
                 <p class="text-gray-300">Your monthly profit and profit margin after instructor, rent and running costs</p>
               </div>
               <div>
-                <div class="text-xl font-bold text-brand-red mb-1">Growth and churn</div>
+                <div class="text-xl font-bold text-brand mb-1">Growth and churn</div>
                 <p class="text-gray-300">Projections over 6-24 months from your own sign-up and churn numbers</p>
               </div>
             </div>
@@ -635,27 +582,24 @@ const faqs = [
     </div>
   </section>
 
-  <FAQEnhanced faqs={faqs} title="Questions from US schools" site="beltmanager" pageUrl="https://beltmanager.com/" />
-
-  <!-- Book a call (carried over from the retired /us/ page) -->
-  <section class="section bg-gradient-to-r from-brand-red to-brand-red-dark text-white">
-    <div class="container-custom text-center max-w-2xl">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4">Set up your school on a 30-minute call</h2>
-      <p class="text-lg text-white/90 mb-8">
-        Bring your student list and class schedule. Or skip the call and set up on your own tonight. Free for up to 25 students, with paid plans from $29 a month.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href={CALENDLY_URL} class="btn bg-white text-brand-red hover:bg-gray-100 text-lg px-8 py-4" target="_blank" rel="noopener" data-ph-capture-attribute-cta="bottom-book-call">
-          Book a 30-minute call
-        </a>
-        <a href={appLink(Astro.url.pathname, 'bottom')} class="btn bg-transparent border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-4" data-ph-capture-attribute-cta="bottom-get-started">
-          Get started free
-        </a>
+  <section class="band-white py-8 md:py-12">
+    <div class="container-custom">
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced faqs={faqs} title="Questions from US schools" site="beltmanager" pageUrl="https://beltmanager.com/" />
       </div>
-      <p class="mt-6 text-sm text-white/90">
-        No credit card • <a href="/pricing/" class="underline hover:text-white">See pricing</a>
-      </p>
     </div>
   </section>
+
+  <!-- Book a call (carried over from the retired /us/ page) -->
+  <CtaBand
+    title="Set up your school on a 30-minute call"
+    text="Bring your student list and class schedule. Or skip the call and set up on your own tonight. Free for up to 25 students, with paid plans from $29 a month."
+    primary={{ href: CALENDLY_URL, label: 'Book a 30-minute call', attrs: { target: '_blank', rel: 'noopener', 'data-ph-capture-attribute-cta': 'bottom-book-call' } }}
+    secondary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free', attrs: { 'data-ph-capture-attribute-cta': 'bottom-get-started' } }}
+  >
+    <p slot="note" class="mt-6 text-sm text-gray-300">
+      No credit card • <a href="/pricing/" class="underline hover:text-white">See pricing</a>
+    </p>
+  </CtaBand>
 
 </BaseLayout>

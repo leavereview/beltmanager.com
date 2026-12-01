@@ -2,7 +2,8 @@
 title: "BJJ Belt Order: Complete Guide"
 description: "BJJ belts order from white to coral belt. Complete guide to Brazilian Jiu-Jitsu rankings, requirements, and how long each belt typically takes in 2026."
 date: "2026-01-13"
-image: "/images/karate-player-performing-karate-stance.jpg"
+image: "/images/blog-bjj.jpg"
+imageAlt: "Two students in gis grappling on a training mat"
 tags: ["BJJ", "Belts"]
 author: "BeltManager Team"
 faqs:

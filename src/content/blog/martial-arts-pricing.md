@@ -1,8 +1,8 @@
 ---
 title: "Martial Arts Pricing: How to Set Tuition, and Whether to Use Contracts"
 description: "Set tuition from your costs, see published class prices from 10 real programs, and learn what federal and state law says about membership contracts. Sourced Nov 2026."
-image: /images/blog-kids-class.jpg
-imageAlt: "Two long rows of students in white uniforms and colored belts kneel facing each other on a path beside a pond"
+image: "/images/hero-pricing.jpg"
+imageAlt: "A school owner working through invoices and a calculator at a desk"
 date: "2026-11-22"
 tags: ["Business", "Starting a Gym"]
 author: "BeltManager Team"

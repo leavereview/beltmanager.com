@@ -1,0 +1,43 @@
+---
+/**
+ * One band of a long page: the copy (H2s, paragraphs, lists — passed through unchanged) and,
+ * optionally, a product visual beside it that stays in view while the copy scrolls.
+ * Bands alternate canvas and white, which replaces the old one-long-white-column layout.
+ *
+ *   <FeatureBand tone="canvas">
+ *     <h2>Scheduling and Attendance</h2><p>…</p>
+ *     <Fragment slot="visual"><AppFrame device="phone">…</AppFrame></Fragment>
+ *   </FeatureBand>
+ */
+interface Props {
+  tone?: 'white' | 'canvas';
+  /** Visual on the left instead of the right (desktop). */
+  reverse?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { tone = 'white', reverse = false, id, class: className = '' } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section id={id} class:list={['section', tone === 'canvas' ? 'band-canvas' : 'band-white', className]}>
+  <div class="container-custom">
+    {hasVisual ? (
+      <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class:list={['copy lg:col-span-7', reverse && 'lg:order-2']}>
+          <slot />
+        </div>
+        <div class:list={['lg:col-span-5', reverse && 'lg:order-1']}>
+          <div class="space-y-6 lg:sticky lg:top-28">
+            <slot name="visual" />
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div class="copy mx-auto max-w-3xl">
+        <slot />
+      </div>
+    )}
+  </div>
+</section>

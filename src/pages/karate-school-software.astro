@@ -6,6 +6,15 @@ import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
 import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import BeltChip from '../components/visual/BeltChip.astro';
+import BeltLadder from '../components/visual/BeltLadder.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
+import { KARATE_LADDER } from '../components/visual/ladders';
 
 const comparisonData = [
   {
@@ -131,103 +140,100 @@ const faqItems = [
   title="Karate School Software (2026)"
   description="Kyu/dan belt tracking, kata readiness, belt tests and attendance built for karate dojos. Free for up to 25 students. Paid plans from $29 a month."
 >
-  <!-- Breadcrumbs -->
-  <BreadcrumbsEnhanced
-    site="beltmanager"
-    items={[
-      { label: 'Home', href: '/' },
-      { label: 'Karate School Software', href: '/karate-school-software/' }
-    ]}
-  />
-
-  <!-- Hero Section -->
-  <section class="section bg-white">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block px-4 py-2 mb-4 text-sm font-semibold text-brand-red bg-brand-red-light rounded-full">Complete Guide</span>
-        <h1 class="text-4xl md:text-5xl font-bold text-brand-navy mb-4">Karate School Software</h1>
-        <p class="text-xl text-gray-600">
-          Complete management software for karate dojos. Kyu-dan belt tracking, kata progression, automated testing eligibility, and family account management built specifically for traditional karate instruction.
-        </p>
+  <PageHero
+    eyebrow="Complete Guide"
+    title="Karate School Software"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card"
+  >
+    <BreadcrumbsEnhanced
+      slot="breadcrumbs"
+      site="beltmanager"
+      contained={false}
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Karate School Software', href: '/karate-school-software/' }
+      ]}
+    />
+    <p slot="lead">
+      Complete management software for karate dojos. Kyu-dan belt tracking, kata progression, automated testing eligibility, and family account management built specifically for traditional karate instruction.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
+      <AppFrame {...SCREENS.curriculum} priority />
+      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
       </div>
+      <BeltChip pill belt="brown" label="Brown · 2nd kyu" class="absolute -top-4 right-4 hidden sm:inline-flex" />
     </div>
-  </section>
+  </PageHero>
 
-  <!-- Featured Answer -->
-  <FeaturedAnswer question="What is karate school software?">
-    Karate school software is a management platform designed specifically for karate dojos. It handles student databases, kyu-dan belt progression, kata curriculum tracking, class scheduling, testing management, and billing while using karate-appropriate terminology and workflows. Software tracks students through 10 kyu grades to black belt dan ranks, monitors kata mastery, automates testing eligibility, and manages family accounts.
-  </FeaturedAnswer>
+  <FeatureBand tone="white" class="!pt-10 md:!pt-14">
+    <FeaturedAnswer question="What is karate school software?" contained={false} className="!mt-0">
+      Karate school software is a management platform designed specifically for karate dojos. It handles student databases, kyu-dan belt progression, kata curriculum tracking, class scheduling, testing management, and billing while using karate-appropriate terminology and workflows. Software tracks students through 10 kyu grades to black belt dan ranks, monitors kata mastery, automates testing eligibility, and manages family accounts.
+    </FeaturedAnswer>
 
-  <!-- Statistics Section -->
-  <!-- Main Content -->
-  <section class="section bg-white">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+    <h2>Management Solutions Built for Karate Dojos</h2>
 
-        <h2>Management Solutions Built for Karate Dojos</h2>
+    <p>
+      Karate instruction follows a structured path developed over generations: the systematic progression through belt ranks, the refinement of kata, the cultivation of both physical technique and mental discipline. Running a karate school in the modern era requires balancing these time-tested traditions with contemporary business demands.
+    </p>
 
-        <p>
-          Karate instruction follows a structured path developed over generations: the systematic progression through belt ranks, the refinement of kata, the cultivation of both physical technique and mental discipline. Running a karate school in the modern era requires balancing these time-tested traditions with contemporary business demands.
-        </p>
+    <p>
+      Karate school software bridges this divide by handling administrative complexity while respecting the pedagogical structures that define karate education. From tracking students through the kyu ranks to managing kihon, kata, and kumite curriculum requirements, purpose-built software supports rather than disrupts the training methodology you have established.
+    </p>
 
-        <p>
-          Karate school software bridges this divide by handling administrative complexity while respecting the pedagogical structures that define karate education. From tracking students through the kyu ranks to managing kihon, kata, and kumite curriculum requirements, purpose-built software supports rather than disrupts the training methodology you have established.
-        </p>
+    <p>
+      Many karate schools also look at broader <a href="/dojo-management-software/">dojo management software</a> to see how attendance, belt testing and family accounts fit together before choosing a system.
+    </p>
 
-        <p>
-          Many karate schools also look at broader <a href="/dojo-management-software/">dojo management software</a> to see how attendance, belt testing and family accounts fit together before choosing a system.
-        </p>
+    <h3>The Kyu-Dan Ranking System</h3>
 
-        <AppScreenshot src="/images/app/karate-dashboard.webp" width={1600} height={1000} caption="The dashboard filtered to one dojo: tonight's classes, students ready to test, and attendance over the last 30 days" />
+    <p>
+      Karate follows a colored belt progression through kyu grades before reaching dan (black belt) ranks. While belt colors vary by style and organization, the structure remains consistent:
+    </p>
 
-        <h3>The Kyu-Dan Ranking System</h3>
+    <ul>
+      <li><strong>10th-9th Kyu (White/Yellow):</strong> Basic stances, fundamental blocks and strikes</li>
+      <li><strong>8th-7th Kyu (Orange/Red):</strong> Basic kata, combination techniques, stance work</li>
+      <li><strong>6th-5th Kyu (Green):</strong> Intermediate kata, sparring introduction, timing</li>
+      <li><strong>4th-3rd Kyu (Purple/Blue):</strong> Advanced kata, free sparring, self-defense</li>
+      <li><strong>2nd-1st Kyu (Brown):</strong> Black belt kata, teaching basics, competition preparation</li>
+      <li><strong>1st Dan+ (Black):</strong> Advanced study, teaching responsibilities, style mastery</li>
+    </ul>
 
-        <p>
-          Karate follows a colored belt progression through kyu grades before reaching dan (black belt) ranks. While belt colors vary by style and organization, the structure remains consistent:
-        </p>
+    <p>
+      Software must track not just current rank but progression history, time-in-rank, attendance requirements, and specific technique mastery at each level.
+    </p>
 
-        <ul>
-          <li><strong>10th-9th Kyu (White/Yellow):</strong> Basic stances, fundamental blocks and strikes</li>
-          <li><strong>8th-7th Kyu (Orange/Red):</strong> Basic kata, combination techniques, stance work</li>
-          <li><strong>6th-5th Kyu (Green):</strong> Intermediate kata, sparring introduction, timing</li>
-          <li><strong>4th-3rd Kyu (Purple/Blue):</strong> Advanced kata, free sparring, self-defense</li>
-          <li><strong>2nd-1st Kyu (Brown):</strong> Black belt kata, teaching basics, competition preparation</li>
-          <li><strong>1st Dan+ (Black):</strong> Advanced study, teaching responsibilities, style mastery</li>
-        </ul>
+    <h3>Curriculum Components: Kihon, Kata, and Kumite</h3>
 
-        <p>
-          Software must track not just current rank but progression history, time-in-rank, attendance requirements, and specific technique mastery at each level.
-        </p>
+    <p><strong>Kihon (Basics):</strong></p>
+    <p>
+      Fundamental techniques including stances, blocks, strikes, and kicks practiced in isolation and combination. Mastery at each level requires demonstrating specific kihon elements.
+    </p>
 
-        <AppScreenshot src="/images/app/karate-kata-syllabus.webp" width={1600} height={1618} caption="The technique syllabus: Shotokan kata and kumite mapped to the kyu grade they are taught at" />
+    <p><strong>Kata (Forms):</strong></p>
+    <p>
+      Choreographed sequences representing combat scenarios. Each rank requires learning specific kata. Software should track which kata students have learned and are currently studying. Want to understand the complete belt system? See our <a href="/blog/karate-belts/">karate belt colors and order guide</a>.
+    </p>
 
-        <h3>Curriculum Components: Kihon, Kata, and Kumite</h3>
+    <p><strong>Kumite (Sparring):</strong></p>
+    <p>
+      Partner practice ranging from pre-arranged drills to free sparring. Different ranks introduce different sparring formats with progressive contact levels.
+    </p>
 
-        <p><strong>Kihon (Basics):</strong></p>
-        <p>
-          Fundamental techniques including stances, blocks, strikes, and kicks practiced in isolation and combination. Mastery at each level requires demonstrating specific kihon elements.
-        </p>
+    <p>
+      Effective karate software provides curriculum tracking across all three areas, ensuring students meet requirements before testing.
+    </p>
 
-        <p><strong>Kata (Forms):</strong></p>
-        <p>
-          Choreographed sequences representing combat scenarios. Each rank requires learning specific kata. Software should track which kata students have learned and are currently studying. Want to understand the complete belt system? See our <a href="/blog/karate-belts/">karate belt colors and order guide</a>.
-        </p>
-
-        <p><strong>Kumite (Sparring):</strong></p>
-        <p>
-          Partner practice ranging from pre-arranged drills to free sparring. Different ranks introduce different sparring formats with progressive contact levels.
-        </p>
-
-        <p>
-          Effective karate software provides curriculum tracking across all three areas, ensuring students meet requirements before testing.
-        </p>
-
-      </div>
-    </div>
-  </section>
+    <Fragment slot="visual">
+      <BeltLadder title="A karate kyu ladder" rungs={KARATE_LADDER} />
+      <AppScreenshot {...SCREENS.dashboard} caption="The dashboard: tonight's classes, students ready to test, and recent attendance" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
 
   <!-- Comparison Table -->
-  <section class="section bg-gray-50">
+  <section class="section band-canvas">
     <div class="container-custom">
       <div class="max-w-5xl mx-auto">
         <ComparisonTable
@@ -240,198 +246,129 @@ const faqItems = [
   </section>
 
   <!-- Features Section -->
-  <section class="section bg-white">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+      <h2 class="title-display-lg mb-10 max-w-3xl">Essential Features for Karate Schools</h2>
 
-        <h2>Essential Features for Karate Schools</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="feature-panel">
+          <h3>1. Belt Progression Tracking</h3>
+          <ul>
+            <li>Complete kyu and dan tracking with custom belt colors</li>
+            <li>Style-specific configurations (Shotokan, Goju-Ryu, Shito-Ryu, Wado-Ryu)</li>
+            <li>Time-in-rank counters with minimum requirements</li>
+            <li>Attendance thresholds per rank</li>
+            <li>Stripes and tips on the belt badge</li>
+            <li>Your association's minimums, set per belt</li>
+          </ul>
+        </div>
 
-        <h3>1. Belt Progression Tracking</h3>
-        <ul>
-          <li>Complete kyu and dan tracking with custom belt colors</li>
-          <li>Style-specific configurations (Shotokan, Goju-Ryu, Shito-Ryu, Wado-Ryu)</li>
-          <li>Time-in-rank counters with minimum requirements</li>
-          <li>Attendance thresholds per rank</li>
-          <li>Stripes and tips on the belt badge</li>
-          <li>Your association's minimums, set per belt</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>2. Kata Library and Progress</h3>
+          <ul>
+            <li>Complete kata list by style and level</li>
+            <li>Student progress showing learned vs. current kata</li>
+            <li>Kata requirements mapped to belt ranks</li>
+            <li>Readiness on each kata: Ready, Almost or Not ready</li>
+            <li>Video links for each kata</li>
+            <li>Per-student notes after each class</li>
+          </ul>
+        </div>
 
-        <AppScreenshot src="/images/app/karate-belt-testing.webp" width={1600} height={1000} caption="Students filtered to those eligible for their next belt test, with current belt and group" />
+        <div class="feature-panel">
+          <h3>3. Belt Testing Management</h3>
+          <ul>
+            <li>Ready-to-test list from attendance and time at belt</li>
+            <li>Belt test sessions with the students you choose</li>
+            <li>One-tap pass or not-passed results</li>
+            <li>Printable rank certificates</li>
+            <li>Belt updated automatically on a pass</li>
+            <li>Promotion notices to families by email and in the parent app</li>
+          </ul>
+        </div>
 
-        <h3>2. Kata Library and Progress</h3>
-        <ul>
-          <li>Complete kata list by style and level</li>
-          <li>Student progress showing learned vs. current kata</li>
-          <li>Kata requirements mapped to belt ranks</li>
-          <li>Readiness on each kata: Ready, Almost or Not ready</li>
-          <li>Video links for each kata</li>
-          <li>Per-student notes after each class</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>4. Family and Youth Focus</h3>
+          <ul>
+            <li>Family accounts linking parents and children</li>
+            <li>Sibling discount on the family invoice</li>
+            <li>Parent portal for youth student management</li>
+            <li>Age-appropriate program assignment</li>
+            <li>Messages to a single class or the whole school</li>
+            <li>Report cards and achievements for parents</li>
+          </ul>
+        </div>
+      </div>
 
-        <h3>3. Belt Testing Management</h3>
-        <ul>
-          <li>Ready-to-test list from attendance and time at belt</li>
-          <li>Belt test sessions with the students you choose</li>
-          <li>One-tap pass or not-passed results</li>
-          <li>Printable rank certificates</li>
-          <li>Belt updated automatically on a pass</li>
-          <li>Promotion notices to families by email and in the parent app</li>
-        </ul>
+      <div class="mt-14 grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <figure>
+            <AppFrame aspect="16 / 10">
+              <LoopVideo {...LOOPS.beltTest} />
+            </AppFrame>
+            <figcaption class="mx-auto mt-4 max-w-2xl text-center text-sm text-muted">A belt test: students who are ready for their next belt are added in a few taps.</figcaption>
+          </figure>
+        </div>
+        <div class="lg:col-span-4">
+          <AppScreenshot {...SCREENS.parentRsvp} caption="The parent portal: each child's belt and their upcoming classes, with Coming or Can't make it in one tap" class="!my-0" />
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <AppScreenshot src="/images/app/karate-parent-portal.webp" width={1200} height={1700} caption="The parent portal: each child's belt and their classes for the next two weeks, with one-tap attending or not attending" />
+  <section class="section band-canvas">
+    <div class="container-custom">
+      <div class="mx-auto max-w-3xl">
+        <div class="panel copy p-7 md:p-10">
+          <h2>Style-Specific Considerations</h2>
 
-        <h3>4. Family and Youth Focus</h3>
-        <ul>
-          <li>Family accounts linking parents and children</li>
-          <li>Sibling discount on the family invoice</li>
-          <li>Parent portal for youth student management</li>
-          <li>Age-appropriate program assignment</li>
-          <li>Messages to a single class or the whole school</li>
-          <li>Report cards and achievements for parents</li>
-        </ul>
+          <h3>Belt Color Variations</h3>
+          <p>
+            While the kyu-dan structure remains consistent, colors differ across styles. Shotokan traditionally uses white, yellow, orange, green, purple, brown, and black. Other styles may include additional colors or different sequences. Software should allow custom color configuration for each rank.
+          </p>
 
-        <h2>Style-Specific Considerations</h2>
+          <h3>Organization Requirements</h3>
+          <p>
+            Many karate schools affiliate with larger organizations (JKA, SKA, WKF, ISKF, etc.) that impose specific testing requirements. In BeltManager you set the minimum time and sessions for each belt to match your association's rules. BeltManager doesn't connect to governing bodies or track federation licenses.
+          </p>
+        </div>
 
-        <h3>Belt Color Variations</h3>
-        <p>
-          While the kyu-dan structure remains consistent, colors differ across styles. Shotokan traditionally uses white, yellow, orange, green, purple, brown, and black. Other styles may include additional colors or different sequences. Software should allow custom color configuration for each rank.
-        </p>
+        <div class="copy mt-14">
+          <h2>Related Resources</h2>
 
-        <h3>Organization Requirements</h3>
-        <p>
-          Many karate schools affiliate with larger organizations (JKA, SKA, WKF, ISKF, etc.) that impose specific testing requirements. In BeltManager you set the minimum time and sessions for each belt to match your association's rules. BeltManager doesn't connect to governing bodies or track federation licenses.
-        </p>
-
-        <h2>Related Resources</h2>
-
-        <ul>
-          <li><a href="/martial-arts-software/">Martial Arts Software Overview</a> — Complete platform comparison</li>
-          <li><a href="/dojo-management-software/">Dojo Management Software</a> — Traditional dojo features</li>
-          <li><a href="/blog/karate-belts/">Karate Belt System Guide</a> — Understanding kyu-dan ranks</li>
-          <li><a href="/blog/karate-belt-order-complete-guide/">Complete Karate Belt Order</a> — Detailed progression guide</li>
-          <li><a href="/free-martial-arts-software/">Free Martial Arts Software</a> — What the free plan covers</li>
-          <li><a href="/martial-arts-billing-software/">Billing Software Features</a> — Payment processing details</li>
-        </ul>
-
+          <ul class="link-cards">
+            <li><a href="/martial-arts-software/">Martial Arts Software Overview</a> — Complete platform comparison</li>
+            <li><a href="/dojo-management-software/">Dojo Management Software</a> — Traditional dojo features</li>
+            <li><a href="/blog/karate-belts/">Karate Belt System Guide</a> — Understanding kyu-dan ranks</li>
+            <li><a href="/blog/karate-belt-order-complete-guide/">Complete Karate Belt Order</a> — Detailed progression guide</li>
+            <li><a href="/free-martial-arts-software/">Free Martial Arts Software</a> — What the free plan covers</li>
+            <li><a href="/martial-arts-billing-software/">Billing Software Features</a> — Payment processing details</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- FAQ Section -->
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/karate-school-software/"
-    title="Frequently Asked Questions About Karate School Software"
-    faqs={faqItems}
-  />
-
-  <!-- CTA Section -->
-  <section class="section bg-brand-red text-white">
+  <section class="band-white py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-4">Ready to Streamline Your Karate Dojo?</h2>
-        <p class="text-xl mb-8 opacity-95">
-          Belt tracking, kata readiness and a ready-to-test list built from your attendance records. Free for up to 25 students. Paid plans from $29 a month.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary-large bg-white text-brand-red hover:bg-gray-100">Get started free</a>
-          <a href="/pricing/" class="btn-secondary-large border-white text-white hover:bg-white hover:bg-opacity-10">View Pricing</a>
-        </div>
-        <p class="mt-6 text-sm opacity-90">Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract</p>
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/karate-school-software/"
+          title="Frequently Asked Questions About Karate School Software"
+          faqs={faqItems}
+        />
       </div>
     </div>
   </section>
 
+  <CtaBand
+    title="Ready to Streamline Your Karate Dojo?"
+    text="Belt tracking, kata readiness and a ready-to-test list built from your attendance records. Free for up to 25 students. Paid plans from $29 a month."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract"
+  />
+
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  .prose {
-    max-width: none;
-  }
-
-  .prose h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .prose h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.5rem;
-    color: #475569;
-    line-height: 1.7;
-  }
-
-  .prose ul {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .prose li {
-    margin-bottom: 0.5rem;
-    color: #475569;
-  }
-
-  .prose strong {
-    color: var(--brand-navy);
-    font-weight: 600;
-  }
-
-  .prose a {
-    color: var(--brand-red);
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-
-  .btn-primary-large,
-  .btn-secondary-large {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 8px;
-    font-size: 1.125rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .btn-primary-large:hover,
-  .btn-secondary-large:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary-large {
-    border: 2px solid;
-  }
-
-  @media (max-width: 768px) {
-    .section {
-      padding: 3rem 0;
-    }
-
-    .prose h2 {
-      font-size: 1.5rem;
-    }
-
-    .prose h3 {
-      font-size: 1.25rem;
-    }
-  }
-</style>

@@ -1,7 +1,8 @@
 ---
 title: "How Much Do Gym Owners Make?"
 description: "Martial arts school owner salaries: annual breakdown by size. Revenue factors, profit margins, and 7 strategies to boost dojo profitability."
-image: /images/blog-dojo-interior.jpg
+image: "/images/404-martial.jpg"
+imageAlt: "A trainer coaching a client through push-ups in a small gym"
 date: "2026-02-06"
 tags: ["Business"]
 author: "BeltManager Team"

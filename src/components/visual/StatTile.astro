@@ -1,0 +1,31 @@
+---
+/**
+ * A big number with a small label, like the app's dashboard tiles. Use it for product facts
+ * (prices, limits, "1 tap"), never invented results or user counts.
+ */
+interface Props {
+  value: string;
+  label: string;
+  tone?: 'default' | 'tatami' | 'brand' | 'dark';
+  class?: string;
+}
+
+const { value, label, tone = 'default', class: className = '' } = Astro.props;
+const valueColor = {
+  default: 'text-ink',
+  tatami: 'text-tatami',
+  brand: 'text-brand-600',
+  dark: 'text-white',
+}[tone];
+---
+
+<div
+  class:list={[
+    'rounded-2xl p-5',
+    tone === 'dark' ? 'bg-white/5 ring-1 ring-white/10' : 'border border-line bg-white shadow-card',
+    className,
+  ]}
+>
+  <div class:list={['font-display text-3xl font-black leading-none tracking-tight md:text-4xl', valueColor]}>{value}</div>
+  <div class:list={['mt-2 text-sm leading-snug', tone === 'dark' ? 'text-gray-300' : 'text-muted']}>{label}</div>
+</div>

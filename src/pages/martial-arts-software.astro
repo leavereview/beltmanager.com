@@ -6,6 +6,15 @@ import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import AppScreenshot from '../components/AppScreenshot.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import BeltChip from '../components/visual/BeltChip.astro';
+import BeltProgression from '../components/visual/BeltProgression.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
 
 const comparisonData = [
   {
@@ -137,6 +146,36 @@ const faqItems = [
   }
 ];
 
+// Product facts only (prices and limits from /pricing/), never results or user counts.
+const heroFacts = [
+  { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
+  { value: '$29', label: 'a month: paid plans start here' },
+  { value: 'All', label: 'features on every plan, no contract' },
+  { value: '1 tap', label: 'for parents to say Coming or Can’t make it' },
+];
+
+const planTiles = [
+  { value: '$0', label: 'Free: up to 25 students', tone: 'tatami' as const },
+  { value: '$29', label: 'Club: up to 75 students, a month' },
+  { value: '$49', label: 'School: up to 150 students, a month' },
+  { value: '$79', label: 'Academy: unlimited students, a month' },
+];
+
+// Invented example names for the illustrative ready-for-next-belt card.
+const readyRows = [
+  { name: 'Maya Robinson', from: 'white' as const, to: 'yellow' as const, meta: '3 months at belt · 26 classes' },
+  { name: 'Ethan Brooks', from: 'yellow' as const, to: 'orange' as const, meta: '4 months at belt · 31 classes' },
+  { name: 'Sofia Martinez', from: 'green' as const, to: 'blue' as const, meta: '6 months at belt · 44 classes' },
+  { name: 'Jordan Lee', from: 'blue' as const, to: 'purple' as const, meta: '5 months at belt · 38 classes', status: 'close' as const },
+];
+
+const relatedGuides = [
+  { href: '/blog/best-martial-arts-software/', title: 'Best Martial Arts Software 2026', text: 'Six platforms compared on published pricing and rank tracking' },
+  { href: '/free-martial-arts-software/', title: 'Free Martial Arts Software', text: 'Which options are genuinely free, and where the free tiers stop' },
+  { href: '/blog/gym-management-software-comparison/', title: 'Martial Arts Gym Management Software', text: 'Dojo-specific vs general gym software: the category decision' },
+  { href: '/blog/types-of-martial-arts/', title: 'Types of Martial Arts', text: 'Choosing which disciplines to offer at your school' },
+];
+
 const breadcrumbItems = [
   { label: 'Home', url: 'https://beltmanager.com/' },
   { label: 'Martial Arts Software', url: 'https://beltmanager.com/martial-arts-software/' }
@@ -147,267 +186,291 @@ const breadcrumbItems = [
   title="Martial Arts Management Software for Dojos & Gyms"
   description="Belt progression, belt tests, class schedules and attendance in one platform for martial arts schools. Free for up to 25 students. Paid plans from $29 a month."
 >
-  <BreadcrumbsEnhanced site="beltmanager" items={breadcrumbItems} />
+  <PageHero
+    eyebrow="Complete Platform Guide"
+    title="Martial Arts Software"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+  >
+    <BreadcrumbsEnhanced slot="breadcrumbs" site="beltmanager" items={breadcrumbItems} contained={false} />
+    <p slot="lead">
+      The management platform for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing coming in 2027.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
+      <AppFrame {...SCREENS.dashboard} priority />
+      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+      </div>
+      <BeltChip pill belt="blue" stripes={2} class="absolute -top-4 right-4 hidden sm:inline-flex" />
+    </div>
+  </PageHero>
 
-  <section class="section bg-white">
+  <section class="band-white pt-10 md:pt-14">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block bg-brand-50 text-brand-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-          Complete Platform Guide
-        </span>
-        <h1 class="text-4xl md:text-5xl font-bold text-navy mb-6">
-          Martial Arts Software
-        </h1>
-        <p class="text-xl text-gray-600 mb-8">
-          The management platform for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing coming in 2027.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary">Get started free</a>
-          <a href="/pricing/" class="btn-secondary">View Pricing</a>
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {heroFacts.map((fact) => <StatTile {...fact} />)}
+      </div>
+    </div>
+  </section>
+
+  <FeatureBand tone="white" class="!pt-10 md:!pt-14">
+    <FeaturedAnswer question="What is martial arts software?" contained={false} className="!mt-0">
+      Martial arts software is a specialized management platform for dojos and combat sports gyms. It handles student databases, belt progression tracking with curriculum mapping, class scheduling, automated recurring billing, attendance tracking, family accounts, communication (email and app push), parent portals, mobile apps, and reporting.
+    </FeaturedAnswer>
+
+    <h2>What Is Martial Arts Software?</h2>
+    <p>
+      Martial arts software is a specialized management platform designed exclusively for dojos, academies, and combat sports gyms. Unlike generic gym software or retail point-of-sale systems, martial arts platforms incorporate industry-specific functionality that addresses the unique operational requirements of martial arts instruction.
+    </p>
+    <p>
+      Running a martial arts school involves far more than teaching techniques. Between tracking student progress through belt ranks, managing class schedules, processing membership payments, and communicating with families, administrative tasks can consume hours every week that should be spent on the mats. Modern martial arts software consolidates these scattered responsibilities into a single, purpose-built platform.
+    </p>
+
+    <h2>The Problem It Solves</h2>
+    <p>
+      Consider the daily operations of a typical martial arts school without dedicated software: student records scattered across paper files and spreadsheets, belt progression tracked manually with testing dates easily forgotten, payments processed through generic systems that don't understand membership models, class attendance recorded on clipboards and rarely analyzed, and parent communication handled through personal email and text messages.
+    </p>
+    <p>
+      Each of these friction points creates operational overhead and increases the likelihood of errors that damage student experience and retention. A parent who misses a belt test notification, a billing error that creates awkward conversations, or a scheduling mistake that wastes a family's time—these accumulated small failures erode trust and eventually cost you students.
+    </p>
+
+    <h2>Who Needs Martial Arts Management Software?</h2>
+    <p>
+      The inflection point for most schools occurs somewhere between 50 and 100 active students. Below this threshold, manual systems remain manageable, though inefficient. Above it, the administrative burden without software becomes unsustainable without either hiring dedicated administrative staff or accepting operational chaos.
+    </p>
+    <p>
+      Martial arts software becomes essential for single-location schools with 75+ active students, multi-location academies requiring centralized management, schools offering diverse programs (kids, adults, competition teams), instructors who want to focus on teaching rather than administration, owners seeking data to make informed business decisions, and schools with belt progression systems requiring systematic tracking.
+    </p>
+
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.students} caption="Every student with their belt, their program group and their family, in one list" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="canvas">
+    <h2>Essential Feature: Belt and Rank Progression Tracking</h2>
+    <p>
+      Belt progression tracking represents the most martial arts-specific functionality in any management platform. Generic gym software simply cannot replicate this capability because it addresses a need unique to martial arts instruction. Comprehensive belt tracking includes visual curriculum maps showing requirements for each rank, individual student progress against curriculum requirements, stripe and incremental achievement tracking, testing eligibility determination based on attendance and time-in-rank, automated notifications when students become eligible for testing, testing event management with scheduling and results recording, certificate generation for promotions, and belt test payment processing.
+    </p>
+    <p>
+      Advanced platforms support multiple martial arts disciplines simultaneously. A school teaching both Brazilian Jiu-Jitsu and Muay Thai needs separate progression tracks with different belt systems, testing requirements, and curriculum structures. Each discipline maintains its own progression logic while sharing the same student database and billing system.
+    </p>
+
+    <Fragment slot="visual">
+      <BeltProgression rows={readyRows} />
+      <AppScreenshot {...SCREENS.studentProfile} caption="A student's record: readiness for the next belt (time at belt and classes), the technique checklist and promotion history" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="white" reverse>
+    <h2>Scheduling and Attendance</h2>
+    <p>
+      Class scheduling must accommodate the recurring nature of martial arts training while handling exceptions that inevitably arise. Effective scheduling systems provide recurring class templates with day/time/instructor assignments, capacity limits per class with waitlist management, instructor availability tracking and substitute assignment, room and mat space allocation for multi-room facilities, private lesson scheduling with instructor-specific calendars, special event management (seminars, belt tests, competitions), and public-facing schedules that sync with student calendars.
+    </p>
+    <p>
+      Attendance data serves multiple purposes: verifying membership usage, determining testing eligibility, identifying at-risk students showing declining engagement, and providing instructors with class rosters. Modern check-in options include kiosk mode for tablet-based self check-in, barcode or RFID scanning for rapid processing, mobile check-in through student apps, instructor-side attendance marking, and family check-in allowing parents to check in multiple children simultaneously.
+    </p>
+
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.attendance} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">Attendance on your phone: the class list is already filled in from the program group, so you tap who's there.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="canvas">
+    <h2>Automated Billing and Payment Processing</h2>
+    <p>
+      Martial arts billing models differ significantly from standard gym memberships. Most schools offer multiple program types, family discounts, contract terms, and promotional pricing that require flexible billing configuration. Essential billing capabilities include recurring membership billing with automatic processing, multiple payment methods (card, bank transfer, cash tracking), family and sibling discount automation, promotional pricing and introductory offers, contract management with term tracking, failed payment handling with automatic retry and notifications, pro-rata billing for mid-cycle enrollments, equipment and merchandise sales, belt test fee processing, and drop-in class and punch card options.
+    </p>
+    <p>
+      Integrated payment processing eliminates the reconciliation headaches of managing payments through external systems. Look for platforms offering PCI-compliant card storage for recurring billing, multiple gateway options (Stripe, GoCardless), direct debit/ACH support for reduced processing fees, in-person payment processing for point-of-sale, automatic receipt generation and delivery, payment history and transaction reporting, and refund and credit processing.
+    </p>
+
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters under one family, so parents get one invoice. US card billing is coming in 2027" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="white" reverse>
+    <h2>Student and Parent Portals</h2>
+    <p>
+      Self-service portals reduce administrative inquiries while improving member experience. Portal functionality should include profile and contact information management, payment method updates and billing history, class schedule viewing and booking, belt progression and curriculum visibility, attendance history, document access (contracts, policies, certificates), and communication preferences.
+    </p>
+    <p>
+      Mobile accessibility has become expected rather than optional. Student and parent apps provide class schedule and booking, check-in functionality, belt progression viewing, payment management, and push notification receipt. Instructor apps offer class roster and attendance, student progress notes, schedule viewing, and student contact access—all from their phone while on the mat.
+    </p>
+
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.rsvp} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">The parent portal: each child's belt and classes, with Coming or Can't make it in one tap.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
+
+  <section class="section band-canvas">
+    <div class="container-custom">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="panel copy p-7 md:p-9">
+          <h2>Communication Tools</h2>
+          <p>
+            Effective communication keeps students and families engaged while reducing administrative burden. Comprehensive communication features include email marketing with segmentation and automation, SMS notifications for time-sensitive messages, push notifications through mobile apps, automated reminders (class, payment, testing), announcement broadcasting to specific groups, two-way messaging for individual conversations, and template libraries for common communications.
+          </p>
+          <p>
+            Automated communication sequences handle routine touchpoints without staff intervention: welcome sequences for new students, reminder sequences before belt testing, re-engagement campaigns for students with declining attendance, and win-back sequences for canceled members. These automated flows keep students engaged while freeing staff to handle high-value personal interactions.
+          </p>
+        </div>
+
+        <div class="panel copy p-7 md:p-9">
+          <h2>Lead Management and Trial Tracking</h2>
+          <p>
+            Converting inquiries to enrolled students requires systematic follow-up. Lead management features include lead capture forms for website integration, trial class scheduling and tracking, automated follow-up sequences, lead source tracking for marketing attribution, and conversion funnel reporting.
+          </p>
+          <p>
+            The trial-to-member conversion process is critical for growth. Software tracks each lead from initial inquiry through trial class attendance and enrollment decision. Automated reminders ensure trials don't forget their scheduled class. Follow-up sequences nurture fence-sitters with social proof, testimonials, and limited-time offers. Conversion reports identify which lead sources drive the highest-quality students.
+          </p>
+        </div>
+
+        <div class="panel copy p-7 md:p-9">
+          <h2>Reporting and Analytics</h2>
+          <p>
+            Data-driven decision making requires accessible reporting. Essential reports include revenue and financial summaries, membership statistics and trends, attendance patterns and utilization, retention and churn analysis, belt testing and progression metrics, lead and trial conversion tracking, instructor performance metrics, class capacity and utilization, and marketing campaign effectiveness.
+          </p>
+          <p>
+            Advanced analytics identify at-risk students before they cancel. Declining attendance patterns, approaching contract end dates, or missed payments trigger alerts for staff intervention. Retention reports segment students by program, belt rank, tenure, and other factors to understand what drives long-term commitment.
+          </p>
+        </div>
+
+        <div class="panel copy p-7 md:p-9">
+          <h2>Family Account Management</h2>
+          <p>
+            Family account functionality proves particularly valuable for schools with significant youth programs. Parents manage multiple children from a single login, viewing schedules, making payments, and tracking each child's progression without creating separate accounts. Family discounts apply automatically based on the number of enrolled children. Billing consolidates all children onto one invoice with clear itemization. Scheduling shows all children's classes in one calendar view, making it easy to coordinate drop-offs and pickups.
+          </p>
+        </div>
+
+        <div class="panel copy p-7 md:p-9">
+          <h2>Multi-Location Management</h2>
+          <p>
+            Schools with multiple locations need centralized management while maintaining site-specific operations. Quality platforms support multi-location operations with shared student databases, consolidated reporting across all sites, cross-location class booking, and location-specific schedules and pricing. Students can train at any location based on their membership tier. Instructors may teach at multiple locations with unified scheduling. Owners get consolidated financial reporting while maintaining visibility into each location's performance.
+          </p>
+        </div>
+
+        <div class="panel copy p-7 md:p-9">
+          <h2>Integration Capabilities</h2>
+          <p>
+            No software operates in isolation. Integration capabilities extend functionality through connections with websites and landing pages for lead capture and class booking, email marketing platforms (Mailchimp, Constant Contact) for advanced campaigns, accounting software (QuickBooks, Xero) for financial reconciliation, calendar applications (Google Calendar, iCal) for personal schedule syncing, Zapier and automation platforms for custom workflows, and social media platforms for community engagement.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <FeaturedAnswer question="What is martial arts software?">
-    Martial arts software is a specialized management platform for dojos and combat sports gyms. It handles student databases, belt progression tracking with curriculum mapping, class scheduling, automated recurring billing, attendance tracking, family accounts, communication (email and app push), parent portals, mobile apps, and reporting.
-  </FeaturedAnswer>
+  <FeatureBand tone="white">
+    <h2>Implementation and Onboarding</h2>
+    <p>
+      Successful software implementation requires planning beyond simply signing up and logging in. A structured approach minimizes disruption and maximizes adoption. Pre-implementation planning includes auditing current processes to identify pain points, cleaning and organizing existing student data for import, documenting current pricing structures and membership types, mapping belt curricula and progression requirements, and identifying staff who will require training.
+    </p>
+    <p>
+      With BeltManager the setup is self-serve: add your belts and classes, add or import your students, put them into their groups and take attendance at your first class. If you move billing across too, allow time to check every member's amount before US card billing, which is coming in 2027.
+    </p>
 
-  <section class="section bg-white">
+    <h2>Cost Considerations and ROI</h2>
+    <p>
+      Martial arts software is usually priced in one of a few ways: per-student charges, tiered plans with fixed monthly fees based on feature sets and student limits, or flat rate pricing with a single monthly fee regardless of student count. BeltManager is free for up to 25 students, with Club at $29, School at $49 and Academy at $79 a month, every feature on every plan, no setup fee and no contract (see <a href="/pricing/">pricing</a>).
+    </p>
+    <p>
+      Additional costs to consider include payment processing fees, SMS credits for text messaging, additional user accounts for staff, premium features or add-ons, implementation and training fees, and data migration assistance.
+    </p>
+    <p>
+      Software ROI comes from multiple sources: administrative time savings (less manual work on attendance, scheduling and records), reduced payment failures (once card billing is available to you, failed payment recovery follows up on missed payments), improved retention (better communication and engagement tracking help you spot students who are drifting away), and reduced missed revenue (automated belt test notifications and equipment sales capture revenue otherwise lost to oversight).
+    </p>
+
+    <Fragment slot="visual">
+      <div class="grid grid-cols-2 gap-4">
+        {planTiles.map((tile) => <StatTile {...tile} />)}
+      </div>
+      <p class="text-sm text-muted">Every feature on every plan. No setup fee, no contract.</p>
+    </Fragment>
+  </FeatureBand>
+
+  <section class="section band-canvas">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
-        <h2>What Is Martial Arts Software?</h2>
-        <p>
-          Martial arts software is a specialized management platform designed exclusively for dojos, academies, and combat sports gyms. Unlike generic gym software or retail point-of-sale systems, martial arts platforms incorporate industry-specific functionality that addresses the unique operational requirements of martial arts instruction.
-        </p>
-        <p>
-          Running a martial arts school involves far more than teaching techniques. Between tracking student progress through belt ranks, managing class schedules, processing membership payments, and communicating with families, administrative tasks can consume hours every week that should be spent on the mats. Modern martial arts software consolidates these scattered responsibilities into a single, purpose-built platform.
-        </p>
+      <div class="mx-auto max-w-3xl">
+        <div class="panel copy border-l-4 border-l-tatami p-7 md:p-10">
+          <h2>What BeltManager Does Today, and What It Doesn't Yet</h2>
+          <p>
+            This guide describes the whole category, so not everything above is in BeltManager. Today BeltManager covers belt and rank tracking with testing eligibility, belt tests and printable certificates, a recurring schedule with term dates and closures, attendance on your phone, one-tap RSVPs and email and app reminders, family accounts with a parent portal and a free iPhone app, messages to a family, class or the whole school, leads and retention lists, attendance and insurance compliance reports, and e-signed waivers.
+          </p>
+          <p>
+            US card billing is coming in 2027; until then you record payments by hand. BeltManager doesn't offer open class booking, private lessons, text messages, direct debit, point of sale, automatic follow-up emails to inquirers, or integrations with accounting or email-marketing tools.
+          </p>
+        </div>
 
-        <AppScreenshot src="/images/app/dojo-dashboard.webp" width={1600} height={1220} caption="The BeltManager dashboard: active and trial students, who is ready for their next belt, and attendance over the last 30 days, filterable by venue" />
-
-        <h2>The Problem It Solves</h2>
-        <p>
-          Consider the daily operations of a typical martial arts school without dedicated software: student records scattered across paper files and spreadsheets, belt progression tracked manually with testing dates easily forgotten, payments processed through generic systems that don't understand membership models, class attendance recorded on clipboards and rarely analyzed, and parent communication handled through personal email and text messages.
-        </p>
-        <p>
-          Each of these friction points creates operational overhead and increases the likelihood of errors that damage student experience and retention. A parent who misses a belt test notification, a billing error that creates awkward conversations, or a scheduling mistake that wastes a family's time—these accumulated small failures erode trust and eventually cost you students.
-        </p>
-
-        <h2>Who Needs Martial Arts Management Software?</h2>
-        <p>
-          The inflection point for most schools occurs somewhere between 50 and 100 active students. Below this threshold, manual systems remain manageable, though inefficient. Above it, the administrative burden without software becomes unsustainable without either hiring dedicated administrative staff or accepting operational chaos.
-        </p>
-        <p>
-          Martial arts software becomes essential for single-location schools with 75+ active students, multi-location academies requiring centralized management, schools offering diverse programs (kids, adults, competition teams), instructors who want to focus on teaching rather than administration, owners seeking data to make informed business decisions, and schools with belt progression systems requiring systematic tracking.
-        </p>
-
-        <AppScreenshot src="/images/app/dojo-belt-progression.webp" width={840} height={1560} caption="A student's training record: readiness for the next belt (days at belt, sessions and techniques), the technique checklist and promotion history" />
-
-        <h2>Essential Feature: Belt and Rank Progression Tracking</h2>
-        <p>
-          Belt progression tracking represents the most martial arts-specific functionality in any management platform. Generic gym software simply cannot replicate this capability because it addresses a need unique to martial arts instruction. Comprehensive belt tracking includes visual curriculum maps showing requirements for each rank, individual student progress against curriculum requirements, stripe and incremental achievement tracking, testing eligibility determination based on attendance and time-in-rank, automated notifications when students become eligible for testing, testing event management with scheduling and results recording, certificate generation for promotions, and belt test payment processing.
-        </p>
-        <p>
-          Advanced platforms support multiple martial arts disciplines simultaneously. A school teaching both Brazilian Jiu-Jitsu and Muay Thai needs separate progression tracks with different belt systems, testing requirements, and curriculum structures. Each discipline maintains its own progression logic while sharing the same student database and billing system.
-        </p>
-
-        <h2>Scheduling and Attendance</h2>
-        <p>
-          Class scheduling must accommodate the recurring nature of martial arts training while handling exceptions that inevitably arise. Effective scheduling systems provide recurring class templates with day/time/instructor assignments, capacity limits per class with waitlist management, instructor availability tracking and substitute assignment, room and mat space allocation for multi-room facilities, private lesson scheduling with instructor-specific calendars, special event management (seminars, belt tests, competitions), and public-facing schedules that sync with student calendars.
-        </p>
-        <p>
-          Attendance data serves multiple purposes: verifying membership usage, determining testing eligibility, identifying at-risk students showing declining engagement, and providing instructors with class rosters. Modern check-in options include kiosk mode for tablet-based self check-in, barcode or RFID scanning for rapid processing, mobile check-in through student apps, instructor-side attendance marking, and family check-in allowing parents to check in multiple children simultaneously.
-        </p>
-
-        <AppScreenshot src="/images/app/billing-overdue.webp" width={1600} height={769} caption="Overdue invoices: card payments retry automatically, failed cards are flagged, and an optional late fee can be switched on. US card billing is coming in 2027" />
-
-        <h2>Automated Billing and Payment Processing</h2>
-        <p>
-          Martial arts billing models differ significantly from standard gym memberships. Most schools offer multiple program types, family discounts, contract terms, and promotional pricing that require flexible billing configuration. Essential billing capabilities include recurring membership billing with automatic processing, multiple payment methods (card, bank transfer, cash tracking), family and sibling discount automation, promotional pricing and introductory offers, contract management with term tracking, failed payment handling with automatic retry and notifications, pro-rata billing for mid-cycle enrollments, equipment and merchandise sales, belt test fee processing, and drop-in class and punch card options.
-        </p>
-        <p>
-          Integrated payment processing eliminates the reconciliation headaches of managing payments through external systems. Look for platforms offering PCI-compliant card storage for recurring billing, multiple gateway options (Stripe, GoCardless), direct debit/ACH support for reduced processing fees, in-person payment processing for point-of-sale, automatic receipt generation and delivery, payment history and transaction reporting, and refund and credit processing.
-        </p>
-
-        <AppScreenshot src="/images/app/karate-parent-portal.webp" width={1200} height={1700} caption="The parent portal: each child's belt and their classes for the next two weeks, with one-tap attending or not attending" />
-
-        <h2>Student and Parent Portals</h2>
-        <p>
-          Self-service portals reduce administrative inquiries while improving member experience. Portal functionality should include profile and contact information management, payment method updates and billing history, class schedule viewing and booking, belt progression and curriculum visibility, attendance history, document access (contracts, policies, certificates), and communication preferences.
-        </p>
-        <p>
-          Mobile accessibility has become expected rather than optional. Student and parent apps provide class schedule and booking, check-in functionality, belt progression viewing, payment management, and push notification receipt. Instructor apps offer class roster and attendance, student progress notes, schedule viewing, and student contact access—all from their phone while on the mat.
-        </p>
-
-        <h2>Communication Tools</h2>
-        <p>
-          Effective communication keeps students and families engaged while reducing administrative burden. Comprehensive communication features include email marketing with segmentation and automation, SMS notifications for time-sensitive messages, push notifications through mobile apps, automated reminders (class, payment, testing), announcement broadcasting to specific groups, two-way messaging for individual conversations, and template libraries for common communications.
-        </p>
-        <p>
-          Automated communication sequences handle routine touchpoints without staff intervention: welcome sequences for new students, reminder sequences before belt testing, re-engagement campaigns for students with declining attendance, and win-back sequences for canceled members. These automated flows keep students engaged while freeing staff to handle high-value personal interactions.
-        </p>
-
-        <h2>Lead Management and Trial Tracking</h2>
-        <p>
-          Converting inquiries to enrolled students requires systematic follow-up. Lead management features include lead capture forms for website integration, trial class scheduling and tracking, automated follow-up sequences, lead source tracking for marketing attribution, and conversion funnel reporting.
-        </p>
-        <p>
-          The trial-to-member conversion process is critical for growth. Software tracks each lead from initial inquiry through trial class attendance and enrollment decision. Automated reminders ensure trials don't forget their scheduled class. Follow-up sequences nurture fence-sitters with social proof, testimonials, and limited-time offers. Conversion reports identify which lead sources drive the highest-quality students.
-        </p>
-
-        <h2>Reporting and Analytics</h2>
-        <p>
-          Data-driven decision making requires accessible reporting. Essential reports include revenue and financial summaries, membership statistics and trends, attendance patterns and utilization, retention and churn analysis, belt testing and progression metrics, lead and trial conversion tracking, instructor performance metrics, class capacity and utilization, and marketing campaign effectiveness.
-        </p>
-        <p>
-          Advanced analytics identify at-risk students before they cancel. Declining attendance patterns, approaching contract end dates, or missed payments trigger alerts for staff intervention. Retention reports segment students by program, belt rank, tenure, and other factors to understand what drives long-term commitment.
-        </p>
-
-        <h2>Family Account Management</h2>
-        <p>
-          Family account functionality proves particularly valuable for schools with significant youth programs. Parents manage multiple children from a single login, viewing schedules, making payments, and tracking each child's progression without creating separate accounts. Family discounts apply automatically based on the number of enrolled children. Billing consolidates all children onto one invoice with clear itemization. Scheduling shows all children's classes in one calendar view, making it easy to coordinate drop-offs and pickups.
-        </p>
-
-        <h2>Multi-Location Management</h2>
-        <p>
-          Schools with multiple locations need centralized management while maintaining site-specific operations. Quality platforms support multi-location operations with shared student databases, consolidated reporting across all sites, cross-location class booking, and location-specific schedules and pricing. Students can train at any location based on their membership tier. Instructors may teach at multiple locations with unified scheduling. Owners get consolidated financial reporting while maintaining visibility into each location's performance.
-        </p>
-
-        <h2>Integration Capabilities</h2>
-        <p>
-          No software operates in isolation. Integration capabilities extend functionality through connections with websites and landing pages for lead capture and class booking, email marketing platforms (Mailchimp, Constant Contact) for advanced campaigns, accounting software (QuickBooks, Xero) for financial reconciliation, calendar applications (Google Calendar, iCal) for personal schedule syncing, Zapier and automation platforms for custom workflows, and social media platforms for community engagement.
-        </p>
-
-        <h2>Implementation and Onboarding</h2>
-        <p>
-          Successful software implementation requires planning beyond simply signing up and logging in. A structured approach minimizes disruption and maximizes adoption. Pre-implementation planning includes auditing current processes to identify pain points, cleaning and organizing existing student data for import, documenting current pricing structures and membership types, mapping belt curricula and progression requirements, and identifying staff who will require training.
-        </p>
-        <p>
-          With BeltManager the setup is self-serve: add your belts and classes, add or import your students, put them into their groups and take attendance at your first class. If you move billing across too, allow time to check every member's amount before US card billing, which is coming in 2027.
-        </p>
-
-        <h2>Cost Considerations and ROI</h2>
-        <p>
-          Martial arts software is usually priced in one of a few ways: per-student charges, tiered plans with fixed monthly fees based on feature sets and student limits, or flat rate pricing with a single monthly fee regardless of student count. BeltManager is free for up to 25 students, with Club at $29, School at $49 and Academy at $79 a month, every feature on every plan, no setup fee and no contract (see <a href="/pricing/">pricing</a>).
-        </p>
-        <p>
-          Additional costs to consider include payment processing fees, SMS credits for text messaging, additional user accounts for staff, premium features or add-ons, implementation and training fees, and data migration assistance.
-        </p>
-        <p>
-          Software ROI comes from multiple sources: administrative time savings (less manual work on attendance, scheduling and records), reduced payment failures (once card billing is available to you, failed payment recovery follows up on missed payments), improved retention (better communication and engagement tracking help you spot students who are drifting away), and reduced missed revenue (automated belt test notifications and equipment sales capture revenue otherwise lost to oversight).
-        </p>
-
-        <h2>What BeltManager Does Today, and What It Doesn't Yet</h2>
-        <p>
-          This guide describes the whole category, so not everything above is in BeltManager. Today BeltManager covers belt and rank tracking with testing eligibility, belt tests and printable certificates, a recurring schedule with term dates and closures, attendance on your phone, one-tap RSVPs and email and app reminders, family accounts with a parent portal and a free iPhone app, messages to a family, class or the whole school, leads and retention lists, attendance and insurance compliance reports, and e-signed waivers.
-        </p>
-        <p>
-          US card billing is coming in 2027; until then you record payments by hand. BeltManager doesn't offer open class booking, private lessons, text messages, direct debit, point of sale, automatic follow-up emails to inquirers, or integrations with accounting or email-marketing tools.
-        </p>
-
-        <h2>Choosing the Right Platform</h2>
-        <p>
-          When evaluating martial arts software, prioritize platforms that understand martial arts terminology and workflows, not just generic gym operations. Belt progression tracking should be comprehensive and flexible. Billing must support complex membership structures, family discounts, and contract terms. Scheduling needs to handle both recurring classes and special events. Communication tools should include automated sequences and segmentation. Reporting must provide actionable insights, not just raw data exports.
-        </p>
-        <p>
-          Trial the platform with real data before committing. Import a subset of students, configure your actual pricing and schedule, and have staff test daily workflows. The best software feels intuitive because it matches how martial arts schools actually operate, not how a generic gym functions.
-        </p>
+        <div class="copy mt-14">
+          <h2>Choosing the Right Platform</h2>
+          <p>
+            When evaluating martial arts software, prioritize platforms that understand martial arts terminology and workflows, not just generic gym operations. Belt progression tracking should be comprehensive and flexible. Billing must support complex membership structures, family discounts, and contract terms. Scheduling needs to handle both recurring classes and special events. Communication tools should include automated sequences and segmentation. Reporting must provide actionable insights, not just raw data exports.
+          </p>
+          <p>
+            Trial the platform with real data before committing. Import a subset of students, configure your actual pricing and schedule, and have staff test daily workflows. The best software feels intuitive because it matches how martial arts schools actually operate, not how a generic gym functions.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Related Guides -->
-  <section class="section bg-white">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-2xl font-bold text-navy mb-6">Related Guides</h2>
-        <div class="grid md:grid-cols-3 gap-4">
-          <a href="/blog/best-martial-arts-software/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Best Martial Arts Software 2026</h3>
-            <p class="text-sm text-gray-600">Six platforms compared on published pricing and rank tracking</p>
-          </a>
-          <a href="/free-martial-arts-software/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Free Martial Arts Software</h3>
-            <p class="text-sm text-gray-600">Which options are genuinely free, and where the free tiers stop</p>
-          </a>
-          <a href="/blog/gym-management-software-comparison/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Martial Arts Gym Management Software</h3>
-            <p class="text-sm text-gray-600">Dojo-specific vs general gym software: the category decision</p>
-          </a>
-          <a href="/blog/types-of-martial-arts/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Types of Martial Arts</h3>
-            <p class="text-sm text-gray-600">Choosing which disciplines to offer at your school</p>
-          </a>
+      <div class="mx-auto max-w-5xl">
+        <h2 class="title-display-md mb-8">Related Guides</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {relatedGuides.map((guide) => (
+            <a href={guide.href} class="panel panel-hover group block p-6">
+              <h3 class="mb-1 font-semibold text-ink group-hover:text-brand-700">{guide.title}</h3>
+              <p class="text-sm text-muted">{guide.text}</p>
+            </a>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <ComparisonTable
-    title="Martial Arts Software vs Generic Gym Software vs Manual Management"
-    headers={['BeltManager (Martial Arts-Specific)', 'Generic Gym Software', 'Manual Management']}
-    rows={comparisonData}
-  />
-
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/martial-arts-software/"
-    title="Frequently Asked Questions About Martial Arts Software"
-    faqs={faqItems}
-  />
-
-  <section class="section bg-navy text-white">
+  <section class="section band-canvas">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">
-          Ready to Transform Your Dojo Operations?
-        </h2>
-        <p class="text-xl mb-8 text-gray-300">
-          Belt tracking, belt tests, attendance and a free parent app, free for up to 25 students, with paid plans from $29 a month. Get started free today.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary">Get started free</a>
-          <a href="/pricing/" class="btn-secondary bg-white text-navy hover:bg-gray-100">View Pricing</a>
-        </div>
+      <div class="mx-auto max-w-5xl">
+        <ComparisonTable
+          title="Martial Arts Software vs Generic Gym Software vs Manual Management"
+          headers={['BeltManager (Martial Arts-Specific)', 'Generic Gym Software', 'Manual Management']}
+          rows={comparisonData}
+        />
       </div>
     </div>
   </section>
+
+  <section class="band-white py-8 md:py-12">
+    <div class="container-custom">
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/martial-arts-software/"
+          title="Frequently Asked Questions About Martial Arts Software"
+          faqs={faqItems}
+        />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Ready to Transform Your Dojo Operations?"
+    text="Belt tracking, belt tests, attendance and a free parent app, free for up to 25 students, with paid plans from $29 a month. Get started free today."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+  />
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  @media (min-width: 768px) {
-    .section {
-      padding: 6rem 0;
-    }
-  }
-
-  .prose {
-    color: #14161F;
-  }
-
-  .prose h2 {
-    color: #14161F;
-    font-weight: 700;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.25rem;
-    line-height: 1.75;
-  }
-
-  .prose a {
-    color: #C0420B;
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-</style>

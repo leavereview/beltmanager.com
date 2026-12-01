@@ -132,6 +132,142 @@
     @apply text-brand-600 hover:text-brand-700 transition-colors duration-200;
   }
   
+  /*
+   * Visual refresh (option B, Dec 2026) — the app's section language.
+   * .title-display: Archivo 900 in capitals, like the app's DASHBOARD header. The capitals come
+   * from CSS, so the heading text in the HTML (and what search engines read) is unchanged.
+   */
+  .title-display {
+    @apply font-display font-black uppercase text-ink;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+  }
+  /* Sizes are written out rather than @apply'd from text-3xl etc.: @apply would also copy the
+     h2.text-3xl::after belt underline, and these titles have the eyebrow's belt band instead. */
+  .title-display-xl {
+    @apply title-display;
+    font-size: 2.5rem;
+  }
+  .title-display-lg {
+    @apply title-display;
+    font-size: 1.95rem;
+  }
+  .title-display-md {
+    @apply title-display;
+    font-size: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .title-display-xl { font-size: 3rem; }
+  }
+  @media (min-width: 768px) {
+    .title-display-lg { font-size: 2.4rem; }
+    .title-display-md { font-size: 1.875rem; }
+  }
+  @media (min-width: 1024px) {
+    .title-display-xl { font-size: 3.75rem; }
+    .title-display-lg { font-size: 3rem; }
+  }
+
+  /* The small label above a section title. Replaces the pill; a short belt band leads it. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-700;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-1 w-8 flex-shrink-0 rounded-full bg-belt;
+  }
+  .eyebrow-on-dark {
+    @apply text-brand;
+  }
+
+  /* Section grounds: grey canvas with white cards, white, and ink. */
+  .band-canvas {
+    @apply bg-canvas;
+  }
+  .band-white {
+    @apply bg-white;
+  }
+  .band-ink {
+    @apply bg-ink text-white;
+  }
+
+  /* A white card on the canvas, as in the app. */
+  .panel {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .panel-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift;
+  }
+
+  /* Long-form copy in the reworked pages: comfortable measure, app ink and muted. */
+  .copy {
+    @apply text-lg leading-relaxed text-muted;
+  }
+  .copy > * + * {
+    @apply mt-5;
+  }
+  .copy h2 {
+    @apply font-display text-[1.6rem] md:text-[2rem] font-black uppercase leading-[1.02] text-ink mt-14 first:mt-0;
+    letter-spacing: -0.005em;
+  }
+  .copy h3 {
+    @apply text-xl font-bold text-ink mt-8;
+  }
+  .copy ul,
+  .copy ol {
+    @apply space-y-2 pl-6;
+  }
+  .copy ul {
+    @apply list-disc;
+  }
+  .copy ol {
+    @apply list-decimal;
+  }
+  .copy li::marker {
+    @apply text-brand;
+  }
+  .copy a {
+    @apply font-medium text-brand-600 underline decoration-brand/40 underline-offset-2 hover:text-brand-700 hover:decoration-brand-700;
+  }
+  .copy strong {
+    @apply font-semibold text-ink;
+  }
+
+  /* A list of related links as white cards. The anchors and their text stay as they were. */
+  .copy ul.link-cards,
+  ul.link-cards {
+    @apply grid list-none gap-3 space-y-0 pl-0 sm:grid-cols-2;
+  }
+  ul.link-cards li {
+    @apply m-0 rounded-xl border border-line bg-white p-5 text-base text-muted shadow-card;
+  }
+  .copy ul.link-cards a,
+  ul.link-cards a {
+    @apply font-semibold text-ink no-underline hover:text-brand-700;
+  }
+
+  /* Feature lists in white panels (H3 + list), two or more to a row. */
+  .feature-panel {
+    @apply panel p-7;
+  }
+  .feature-panel h3 {
+    @apply mb-4 mt-0 text-lg font-bold text-ink;
+  }
+  .feature-panel ul {
+    @apply space-y-2.5 pl-0 text-base text-muted;
+  }
+  .feature-panel li {
+    @apply relative list-none pl-7;
+  }
+  .feature-panel li::before {
+    content: '';
+    @apply absolute left-0 top-[0.35em] h-4 w-4 rounded-full bg-tatami/10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231E6B4F'%3E%3Cpath fill-rule='evenodd' d='M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-size: 0.7rem;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
   /* Badge */
   .badge {
     @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;

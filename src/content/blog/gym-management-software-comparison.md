@@ -1,8 +1,8 @@
 ---
 title: "Martial Arts Gym Management Software Comparison (2026)"
 description: "Should a dojo run general gym software or a martial-arts-specific platform? Six options compared on belt testing support, published pricing and lock-in. Verified December 2026."
-image: /images/blog-dojo-interior.jpg
-imageAlt: "Interior of a martial arts dojo showing training space and equipment"
+image: "/images/hero-contact.jpg"
+imageAlt: "A phone and a laptop on a desk"
 date: "2026-02-06"
 updatedDate: "2026-07-29"
 tags: ["Software"]

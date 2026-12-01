@@ -1,0 +1,106 @@
+---
+/**
+ * A browser window or a phone around a real BeltManager screen (a screenshot or a LoopVideo).
+ * Screens come from the app with demo data, so every alt text says so.
+ *
+ *   <AppFrame src="/images/app/us/dashboard.webp" width={2000} height={1250} alt="The dashboard" />
+ *   <AppFrame device="phone"><LoopVideo name="attendance-phone" ... /></AppFrame>
+ */
+interface Props {
+  device?: 'browser' | 'phone';
+  /** A screenshot. Leave out to put a LoopVideo (or anything else) in the slot. */
+  src?: string;
+  width?: number;
+  height?: number;
+  alt?: string;
+  /** Shown in the browser's address bar. */
+  url?: string;
+  /** Crop the screen to this aspect ratio (CSS value, e.g. '16 / 10'), anchored at the top. */
+  aspect?: string;
+  /** Above the fold: load eagerly with high priority (it may be the LCP image). */
+  priority?: boolean;
+  /** Phone width on screen, in px. */
+  phoneWidth?: number;
+  class?: string;
+}
+
+const {
+  device = 'browser',
+  src,
+  width,
+  height,
+  alt = '',
+  url = 'app.beltmanager.com',
+  aspect,
+  priority = false,
+  phoneWidth = 300,
+  class: className = '',
+} = Astro.props;
+
+const imgAlt = alt ? `${alt} (BeltManager screenshot, demo data)` : '';
+const screenStyle = aspect ? `aspect-ratio: ${aspect};` : '';
+// A phone screenshot keeps its own shape (no side crop); a loop in the slot gets the phone's.
+const phoneAspect = aspect ?? (src && width && height ? `${width} / ${height}` : '390 / 844');
+---
+
+{device === 'browser' ? (
+  <div class:list={['app-frame overflow-hidden rounded-xl border border-line bg-white shadow-frame', className]}>
+    <div class="flex h-8 items-center gap-1.5 border-b border-line bg-[#EEF0F5] px-3.5 sm:h-9" aria-hidden="true">
+      <span class="h-2.5 w-2.5 rounded-full bg-[#D3D6DF]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[#D3D6DF]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[#D3D6DF]"></span>
+      <span class="ml-3 hidden h-5 w-56 items-center gap-1.5 rounded-md bg-white px-2 text-[11px] text-muted sm:flex">
+        <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm2 6V6a2 2 0 10-4 0v2h4z" clip-rule="evenodd" /></svg>
+        {url}
+      </span>
+    </div>
+    <div class="relative overflow-hidden bg-canvas" style={screenStyle}>
+      {src ? (
+        <img
+          src={src}
+          width={width}
+          height={height}
+          alt={imgAlt}
+          class:list={['block w-full', aspect ? 'absolute inset-0 h-full object-cover object-left-top' : 'h-auto']}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : 'auto'}
+          decoding="async"
+        />
+      ) : (
+        <slot />
+      )}
+    </div>
+  </div>
+) : (
+  <div
+    class:list={['app-frame app-frame--phone relative mx-auto w-full rounded-[2.6rem] bg-ink p-[10px] shadow-frame ring-1 ring-black/10', className]}
+    style={`max-width: ${phoneWidth}px`}
+  >
+    <div class="overflow-hidden rounded-[2rem] bg-white">
+      <div class="relative flex h-7 items-center justify-between bg-white px-6 text-[10px] font-semibold text-ink" aria-hidden="true">
+        <span>9:41</span>
+        <span class="absolute left-1/2 top-1.5 h-[18px] w-20 -translate-x-1/2 rounded-full bg-ink"></span>
+        <span class="flex items-center gap-1">
+          <span class="h-2 w-3 rounded-[2px] bg-ink/80"></span>
+          <span class="h-2 w-4 rounded-[3px] border border-ink/70"></span>
+        </span>
+      </div>
+      <div class="relative overflow-hidden bg-white" style={`aspect-ratio: ${phoneAspect};`}>
+        {src ? (
+          <img
+            src={src}
+            width={width}
+            height={height}
+            alt={imgAlt}
+            class="absolute inset-0 h-full w-full object-cover object-top"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchpriority={priority ? 'high' : 'auto'}
+            decoding="async"
+          />
+        ) : (
+          <slot />
+        )}
+      </div>
+    </div>
+  </div>
+)}

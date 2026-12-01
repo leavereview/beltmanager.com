@@ -1,0 +1,43 @@
+---
+/**
+ * A belt ladder card: a style's ranks from first belt to black, as the app's ranks settings list
+ * them. Illustrative: every school sets its own belts, names and colours.
+ */
+import BeltChip from './BeltChip.astro';
+import type { Belt } from './belts';
+
+interface Rung {
+  belt: Belt;
+  /** The rank's name, e.g. "10th kyu". */
+  rank: string;
+  /** Belt label; defaults to the colour name. */
+  label?: string;
+  stripes?: number;
+}
+
+interface Props {
+  title: string;
+  rungs: Rung[];
+  note?: string;
+  class?: string;
+}
+
+const { title, rungs, note = 'Every school sets its own belts, names and colors.', class: className = '' } = Astro.props;
+---
+
+<figure class:list={['panel overflow-hidden', className]}>
+  <div class="flex items-center justify-between border-b border-line px-5 py-3.5">
+    <span class="font-display text-sm font-black uppercase tracking-wide text-ink">{title}</span>
+    <span class="h-1 w-10 rounded-full bg-belt" aria-hidden="true"></span>
+  </div>
+  <ol class="divide-y divide-line">
+    {rungs.map((rung, index) => (
+      <li class="flex items-center gap-4 px-5 py-2.5">
+        <span class="w-5 text-right font-display text-xs font-black text-muted/70" aria-hidden="true">{index + 1}</span>
+        <BeltChip belt={rung.belt} label={rung.label} stripes={rung.stripes} size="md" class="flex-1" />
+        <span class="text-sm text-muted">{rung.rank}</span>
+      </li>
+    ))}
+  </ol>
+  {note && <figcaption class="border-t border-line bg-canvas/60 px-5 py-2 text-[11px] text-muted">{note}</figcaption>}
+</figure>
