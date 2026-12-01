@@ -158,10 +158,10 @@ const faqItems = [
     <p slot="lead">
       Complete management software for karate dojos. Kyu-dan belt tracking, kata progression, automated testing eligibility, and family account management built specifically for traditional karate instruction.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.curriculum} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
-        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.curriculum} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
       </div>
       <BeltChip pill belt="brown" label="Brown · 2nd kyu" class="absolute -top-4 right-4 hidden sm:inline-flex" />
     </div>
@@ -228,7 +228,7 @@ const faqItems = [
 
     <Fragment slot="visual">
       <BeltLadder title="A karate kyu ladder" rungs={KARATE_LADDER} />
-      <AppScreenshot {...SCREENS.dashboard} caption="The dashboard: tonight's classes, students ready to test, and recent attendance" class="!my-0" />
+      <AppScreenshot {...SCREENS.dashboard} caption="The dashboard: students ready to test, who's in today and attendance over the last 30 days" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -310,7 +310,7 @@ const faqItems = [
           </figure>
         </div>
         <div class="lg:col-span-4">
-          <AppScreenshot {...SCREENS.parentRsvp} caption="The parent portal: each child's belt and their upcoming classes, with Coming or Can't make it in one tap" class="!my-0" />
+          <AppScreenshot {...SCREENS.parentApp} caption="The parent portal: a child's belt and the techniques they're working on for their next one" class="!my-0" />
         </div>
       </div>
     </div>

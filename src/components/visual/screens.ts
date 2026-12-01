@@ -1,6 +1,11 @@
 // The US-worded app screens and loops used across the reworked pages, in one place so sizes and
 // alt texts stay in step. Captured from the app with a fictional US demo school (Dec 2026):
 // no real students or families. Files are 2x.
+//
+// Not captured yet: the students list, the weekly schedule and the parent portal's RSVP screen
+// (and its loop). The app still shows US schools day-first dates and 24-hour times, so those
+// screens wait until it doesn't. The curriculum and parent-app screens name Karate: on other
+// style pages, caption them as the demo school's karate syllabus or use another screen.
 
 export interface Screen {
   src: string;
@@ -21,78 +26,64 @@ export const SCREENS = {
   dashboard: {
     src: '/images/app/us/dashboard.webp',
     width: 2000,
-    height: 1250,
-    alt: 'The BeltManager dashboard: active students, who is ready for their next belt and recent attendance',
-    device: 'browser',
-  },
-  students: {
-    src: '/images/app/us/students.webp',
-    width: 2000,
-    height: 1250,
-    alt: 'The students list, with each student’s belt, program group and family',
+    height: 744,
+    alt: 'The BeltManager dashboard: active and trial students, students ready for their next belt, who is in today and attendance over the last 30 days',
     device: 'browser',
   },
   studentProfile: {
     src: '/images/app/us/student-profile.webp',
-    width: 2000,
-    height: 1250,
-    alt: 'A student’s record: current belt, readiness for the next belt and promotion history',
+    width: 820,
+    height: 450,
+    alt: 'A student’s readiness for their next belt: days at their belt, classes since their last promotion and techniques ready',
     device: 'browser',
   },
   beltTest: {
     src: '/images/app/us/belt-test.webp',
     width: 2000,
-    height: 1250,
-    alt: 'A belt test: the students taking part, each with their current and next belt',
-    device: 'browser',
-  },
-  schedule: {
-    src: '/images/app/us/schedule.webp',
-    width: 2000,
-    height: 1250,
-    alt: 'The weekly class schedule',
+    height: 1528,
+    alt: 'A belt test: the students taking part, each with their current and next belt and a pass or not-passed button',
     device: 'browser',
   },
   familyAccount: {
     src: '/images/app/us/family-account.webp',
-    width: 2000,
+    width: 1660,
     height: 1250,
-    alt: 'A family account: brothers and sisters together under their parents',
+    alt: 'A family account: the parent, the children who train and the family’s sibling discount',
     device: 'browser',
   },
   curriculum: {
     src: '/images/app/us/curriculum.webp',
-    width: 2000,
-    height: 1250,
-    alt: 'The curriculum: the techniques and forms for each belt',
+    width: 1660,
+    height: 1956,
+    alt: 'Rank setup for the demo school’s karate syllabus: each belt in order, with the time and classes needed and the techniques to learn',
     device: 'browser',
   },
   memberships: {
     src: '/images/app/us/memberships.webp',
     width: 2000,
     height: 1250,
-    alt: 'Membership plans',
+    alt: 'Membership plans, each with its monthly price in US dollars and the groups it covers',
+    device: 'browser',
+  },
+  billingRevenue: {
+    src: '/images/app/us/billing-revenue.webp',
+    width: 1074,
+    height: 676,
+    alt: 'The revenue report: what was collected each month, in US dollars',
     device: 'browser',
   },
   attendancePhone: {
     src: '/images/app/us/attendance-phone.webp',
     width: 780,
-    height: 1688,
-    alt: 'Taking attendance for a class on a phone',
+    height: 1358,
+    alt: 'Taking attendance on a phone: the class’s regulars are already listed, with each family’s RSVP',
     device: 'phone',
   },
   parentApp: {
     src: '/images/app/us/parent-app.webp',
     width: 780,
-    height: 1688,
-    alt: 'The parent portal on a phone: a child’s belt and upcoming classes',
-    device: 'phone',
-  },
-  parentRsvp: {
-    src: '/images/app/us/parent-rsvp.webp',
-    width: 780,
-    height: 1688,
-    alt: 'The parent portal on a phone: answering Coming for the next class',
+    height: 1100,
+    alt: 'The parent portal on a phone: a child’s belt and the techniques they are working on for their next one',
     device: 'phone',
   },
 } satisfies Record<string, Screen>;
@@ -101,19 +92,13 @@ export const LOOPS = {
   attendance: {
     name: 'attendance-phone',
     width: 780,
-    height: 1688,
+    height: 1358,
     label: 'An instructor taking attendance on a phone, tapping each student who is there',
-  },
-  rsvp: {
-    name: 'parent-rsvp',
-    width: 780,
-    height: 1688,
-    label: 'A parent tapping Coming for their child’s next class in the parent portal',
   },
   beltTest: {
     name: 'belt-test',
-    width: 2560,
-    height: 1600,
-    label: 'Students being added to an upcoming belt test, one by one',
+    width: 1600,
+    height: 1000,
+    label: 'Students who are ready for their next belt being added to an upcoming belt test',
   },
 } satisfies Record<string, Loop>;

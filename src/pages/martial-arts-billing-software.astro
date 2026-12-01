@@ -206,7 +206,7 @@ const relatedGuides = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot src="/images/app/billing-revenue.webp" width={1600} height={1108} caption="The revenue report: what was collected by month and by membership, with CSV export (comes with US card billing, which is coming in 2027)" class="!my-0" />
+      <AppScreenshot {...SCREENS.billingRevenue} caption="The revenue report: what was collected each month, in US dollars" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -244,9 +244,7 @@ const relatedGuides = [
       Nothing in that process stops a child from training. It escalates the conversation, never access. If you want, you can switch on a late fee as a percentage of the invoice; the reminder email names it before it is ever applied.
     </p>
 
-    <Fragment slot="visual">
-      <AppScreenshot src="/images/app/billing-overdue.webp" width={1600} height={769} caption="Overdue invoices: automatic card retries, a failed-card alert and an optional late fee (comes with US card billing, which is coming in 2027)" class="!my-0" />
-    </Fragment>
+    {/* No visual: the overdue screen was only captured with UK pounds and dates. */}
   </FeatureBand>
 
   <FeatureBand tone="canvas" reverse>
@@ -265,9 +263,7 @@ const relatedGuides = [
       Some families will always pay cash or by bank transfer. Record those payments against the invoice so your records stay complete. This works today, before US card billing, which is coming in 2027.
     </p>
 
-    <Fragment slot="visual">
-      <AppScreenshot src="/images/app/billing-family-invoice.webp" width={820} height={832} caption="A family invoice: three siblings on one invoice with the 10% sibling discount itemized" class="!my-0" />
-    </Fragment>
+    {/* No visual: the family invoice was only captured in UK pounds. */}
   </FeatureBand>
 
   <FeatureBand tone="white">

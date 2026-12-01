@@ -158,10 +158,10 @@ const heroFacts = [
     <p slot="lead">
       Management software for mixed martial arts gyms. A multi-discipline schedule, progression in every art, attendance on your phone and flexible membership options for MMA facilities.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.dashboard} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
-        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
       </div>
     </div>
   </PageHero>
@@ -221,9 +221,7 @@ const heroFacts = [
       In BeltManager, both sit in one student database. A competition team can be its own group with its own sessions and messages. BeltManager doesn't include fight records, sparring logs, weight-cut tracking or fight camp planning.
     </p>
 
-    <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.schedule} caption="The weekly schedule for one venue: every discipline's classes with their expected regulars" class="!my-0" />
-    </Fragment>
+    {/* No visual until the weekly schedule is captured (see screens.ts). */}
   </FeatureBand>
 
   <!-- Comparison Table -->
@@ -294,7 +292,7 @@ const heroFacts = [
       </div>
 
       <div class="mx-auto mt-14 max-w-4xl">
-        <AppScreenshot {...SCREENS.memberships} caption="Memberships: an all-access plan covering every adult discipline alongside single-discipline plans" class="!my-0" />
+        <AppScreenshot {...SCREENS.memberships} caption="Membership plans: each one sets the monthly price and the groups it covers, from a kids' program to an unlimited adult plan" class="!my-0" />
       </div>
     </div>
   </section>

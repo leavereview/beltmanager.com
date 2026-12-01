@@ -172,9 +172,9 @@ const heroFacts = [
     <p slot="lead">
       Students join a group once and every class knows who's coming. Families RSVP in one tap, reminders and closure notices go out automatically, and you take attendance on your phone.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.schedule} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
         <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
       </div>
     </div>
@@ -225,14 +225,7 @@ const heroFacts = [
       You can also switch on class-day reminders, sent by email and as a push notification in the parent app a few hours before the class starts. BeltManager doesn't send text messages.
     </p>
 
-    <Fragment slot="visual">
-      <figure>
-        <AppFrame device="phone" phoneWidth={290}>
-          <LoopVideo {...LOOPS.rsvp} />
-        </AppFrame>
-        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">The parent portal: Coming or Can't make it in one tap.</figcaption>
-      </figure>
-    </Fragment>
+    {/* No visual until the parent portal's RSVP screen is captured (see screens.ts). */}
   </FeatureBand>
 
   <FeatureBand tone="white">
@@ -289,10 +282,6 @@ const heroFacts = [
     <p>
       Sign up, add your classes, venues and term dates, add your students (or send us your list and we'll help import it) and put them in their groups. Your first attendance sheet is ready as soon as the first class comes round.
     </p>
-
-    <Fragment slot="visual">
-      <AppFrame {...SCREENS.dashboard} />
-    </Fragment>
   </FeatureBand>
 
   <section class="band-canvas py-8 md:py-12">

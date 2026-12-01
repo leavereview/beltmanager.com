@@ -131,16 +131,16 @@ const howItWorks = [
   {
     title: 'Add your students once',
     text: "Put each student in a program group, like Kids Karate. From then on they're a regular, expected at every class that group runs.",
-    screen: SCREENS.students,
-    alt: 'The students list, showing each student\'s belt, groups and guardian',
-    caption: 'Students, their belts and the groups they train in.'
+    screen: SCREENS.familyAccount,
+    alt: 'A family account: the parent and the children who train, with the family\'s sibling discount',
+    caption: 'Each student is added once, with their family.'
   },
   {
     title: 'Families tell you who\'s coming',
     text: "Before class, parents answer Coming or Can't make it in one tap. You open attendance on your phone, already filled in, and tap who's there.",
-    screen: SCREENS.parentRsvp,
-    alt: 'The parent portal: a child\'s upcoming classes with Coming and Can\'t make it buttons',
-    caption: "The parent's view: one tap per class."
+    screen: SCREENS.attendancePhone,
+    alt: 'Taking attendance on a phone: the regulars are already listed, with one family still to reply',
+    caption: "Attendance on your phone, with each family's answer."
   },
   {
     title: 'See who\'s ready to test',
@@ -307,10 +307,8 @@ const faqs = [
             <figcaption class="mt-3 text-center text-xs text-muted">Attendance, already filled in</figcaption>
           </figure>
           <figure class="mt-16 w-1/2">
-            <AppFrame device="phone" phoneWidth={250}>
-              <LoopVideo {...LOOPS.rsvp} />
-            </AppFrame>
-            <figcaption class="mt-3 text-center text-xs text-muted">A parent answers in one tap</figcaption>
+            <AppFrame {...SCREENS.parentApp} phoneWidth={250} />
+            <figcaption class="mt-3 text-center text-xs text-muted">A parent sees each child's belt and progress</figcaption>
           </figure>
         </div>
         <div class="space-y-6">

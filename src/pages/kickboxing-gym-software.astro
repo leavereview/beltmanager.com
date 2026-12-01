@@ -124,10 +124,10 @@ const planTiles = [
     <p slot="lead">
       One schedule for fitness kickboxing, technical classes, sparring and fight team. Attendance for every session, levels if you use them, and no belts if you don't.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.dashboard} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
-        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
       </div>
     </div>
   </PageHero>
@@ -151,9 +151,7 @@ const planTiles = [
       BeltManager is <a href="/martial-arts-software/">martial arts software</a>, so it starts from the school side and handles the schedule and attendance that both groups need. If your gym also teaches grappling or runs a full MMA program, see the <a href="/mma-gym-software/">MMA gym software</a> page.
     </p>
 
-    <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.students} caption="One member list for fitness members and the fight team alike" class="!my-0" />
-    </Fragment>
+    {/* No visual until the students list is captured (see screens.ts). */}
   </FeatureBand>
 
   <FeatureBand tone="canvas" reverse>
@@ -177,7 +175,7 @@ const planTiles = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.studentProfile} caption="A member's record: readiness for the next level, the technique checklist and promotion history, for gyms that use levels" class="!my-0" />
+      <AppScreenshot {...SCREENS.studentProfile} caption="Readiness for the next level, for gyms that use them: days since the last promotion, classes attended and techniques ready" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -203,9 +201,7 @@ const planTiles = [
       The <a href="/martial-arts-scheduling-software/">scheduling software</a> page covers the schedule in more detail.
     </p>
 
-    <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.schedule} caption="The weekly schedule for one venue: every class with its expected regulars" class="!my-0" />
-    </Fragment>
+    {/* No visual until the weekly schedule is captured (see screens.ts). */}
   </FeatureBand>
 
   <section class="section band-canvas">
@@ -281,7 +277,7 @@ const planTiles = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.memberships} caption="Memberships: an all-access plan covering every adult discipline alongside single-discipline plans" class="!my-0" />
+      <AppScreenshot {...SCREENS.memberships} caption="Membership plans: each one sets the monthly price and the groups it covers, from a kids' program to an unlimited adult plan" class="!my-0" />
     </Fragment>
   </FeatureBand>
 

@@ -121,10 +121,10 @@ const faqItems = [
     <p slot="lead">
       Keep your judo club's members, kyu and dan ranks, practices and promotions in one place, with a ready-for-promotion list built from attendance and a free app for parents.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.studentProfile} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
-        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
       </div>
       <BeltChip pill belt="blue" label="Blue · 2nd kyu" class="absolute -top-4 right-4 hidden sm:inline-flex" />
     </div>
@@ -150,7 +150,7 @@ const faqItems = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.dashboard} caption="The dashboard: active students, who is ready for their next belt, and recent attendance" class="!my-0" />
+      <AppScreenshot {...SCREENS.studentProfile} caption="Readiness for the next belt: days at the current belt, classes since the last promotion and techniques ready" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -192,7 +192,7 @@ const faqItems = [
     </ul>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.curriculum} caption="The curriculum: the techniques for each belt" class="!my-0" />
+      <AppScreenshot {...SCREENS.curriculum} caption="Ranks and what each one needs, shown with the demo school's karate syllabus. You set up your own belts, techniques and requirements." class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -207,8 +207,8 @@ const faqItems = [
       For dan ranks, your national body sets the rules. As an example, USA Judo publishes these guidelines for the first three dan ranks. Applications go through your state organization's promotion committee.
     </p>
 
-    <div class="w-0 min-w-full overflow-x-auto rounded-xl border border-line bg-white shadow-card">
-      <table class="w-full border-collapse text-left text-base [&_th]:border-b [&_th]:border-line [&_th]:bg-canvas [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold [&_th]:text-ink [&_td]:border-b [&_td]:border-line [&_td]:px-4 [&_td]:py-3 [&_tr:last-child_td]:border-b-0">
+    <div class="table-card">
+      <table>
         <thead>
           <tr><th>Rank</th><th>Minimum age</th><th>Time in grade, non-competitor</th><th>Time in grade, competitor with 20 points</th><th>USA Judo fee</th></tr>
         </thead>
@@ -298,7 +298,7 @@ const faqItems = [
     <p>Children's own email addresses are never used. Messages go to their guardians.</p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.parentRsvp} caption="The parent portal: each child's belt and their upcoming classes, with one-tap attending or not attending" class="!my-0" />
+      <AppScreenshot {...SCREENS.parentApp} caption="The parent portal: a child's belt and the techniques they're working on for their next one, shown with the demo school's karate syllabus" class="!my-0" />
     </Fragment>
   </FeatureBand>
 

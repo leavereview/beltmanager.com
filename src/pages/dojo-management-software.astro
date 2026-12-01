@@ -182,8 +182,8 @@ const faqItems = [
       Complete dojo software for traditional martial arts schools. Handle scheduling, belt tracking, billing, and student management while respecting dojo culture and terminology. It is free for up to 25 students: see our <a href="/free-martial-arts-software/" class="text-brand-red hover:underline">free martial arts software</a> page or the <a href="/pricing/" class="text-brand-red hover:underline">pricing</a>.
     </p>
     <div slot="visual" class="relative pb-14 lg:pb-6 lg:pl-10">
-      <AppFrame {...SCREENS.beltTest} priority />
-      <div class="absolute bottom-0 left-0 w-[72%] max-w-[360px] lg:-left-4">
+      <AppFrame {...SCREENS.beltTest} aspect="16 / 10" priority />
+      <div class="absolute bottom-0 left-0 w-[88%] max-w-[460px] lg:-left-4">
         <BeltProgression title="Ready for their next kyu" rows={kyuRows} note="" />
       </div>
     </div>
@@ -308,8 +308,8 @@ const faqItems = [
       </div>
 
       <div class="mt-14 grid items-start gap-10 lg:grid-cols-2">
-        <AppScreenshot {...SCREENS.beltTest} caption="A belt test: each student's current and next belt, with a one-tap pass or not-passed result" class="!my-0" />
-        <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters in one household with their parents, and one invoice for the family" class="!my-0" />
+        <AppScreenshot {...SCREENS.curriculum} caption="The curriculum: each belt in order, the time and classes needed before the next test, and the techniques to learn" class="!my-0" />
+        <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters together with their parent, and a sibling discount on each invoice" class="!my-0" />
       </div>
     </div>
   </section>

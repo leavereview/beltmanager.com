@@ -123,7 +123,7 @@ const heroFacts = [
   { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
   { value: '$29', label: 'a month: paid plans start here' },
   { value: '6', label: 'pipeline stages: New, Contacted, Trial booked, Attended, Converted or Lost' },
-  { value: '3', label: 'missed classes in a row puts a member on the at-risk list by default' },
+  { value: '3', label: 'missed group classes in a row put a member on the at-risk list (you can change it)' },
 ];
 
 ---
@@ -149,9 +149,9 @@ const heroFacts = [
     <p slot="lead">
       Lead management and student retention tools for martial arts schools. Track every inquiry to a trial and a new student, and spot members drifting away before they quit.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.students} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
         <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
       </div>
     </div>
@@ -281,7 +281,7 @@ const heroFacts = [
 
       <div class="mt-14 grid items-start gap-10 lg:grid-cols-2">
         <AppFrame {...SCREENS.studentProfile} />
-        <AppFrame {...SCREENS.dashboard} />
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={280} />
       </div>
     </div>
   </section>

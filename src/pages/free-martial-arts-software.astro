@@ -84,9 +84,9 @@ const planTiles = [
       you won't check. Here's exactly where each one stops, verified against vendor
       pricing pages in July 2026.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.dashboard} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
         <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
       </div>
     </div>

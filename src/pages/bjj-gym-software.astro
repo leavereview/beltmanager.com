@@ -128,10 +128,10 @@ const comparisonData = [
       Management software for Brazilian Jiu-Jitsu academies. IBJJF belt tracking, stripe management,
       belt tests, attendance and member management built specifically for BJJ schools.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.dashboard} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
-        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
       </div>
       <BeltChip pill belt="blue" stripes={2} class="absolute -top-4 right-4 hidden sm:inline-flex" />
     </div>
@@ -170,7 +170,7 @@ const comparisonData = [
 
     <Fragment slot="visual">
       <BeltProgression title="Ready for their next belt" rows={READY_BJJ} />
-      <AppScreenshot {...SCREENS.studentProfile} caption="A student's record: current belt, readiness for the next belt and promotion history" class="!my-0" />
+      <AppScreenshot {...SCREENS.studentProfile} caption="Readiness for the next belt: days at the current belt, classes since the last promotion and techniques ready" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -320,7 +320,6 @@ const comparisonData = [
     </ul>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.schedule} caption="The weekly class schedule: each class type is its own group" class="!my-0" />
       <figure>
         <AppFrame aspect="16 / 10">
           <LoopVideo {...LOOPS.beltTest} />

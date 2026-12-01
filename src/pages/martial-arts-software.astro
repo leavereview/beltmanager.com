@@ -196,10 +196,10 @@ const breadcrumbItems = [
     <p slot="lead">
       The management platform for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing coming in 2027.
     </p>
-    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
-      <AppFrame {...SCREENS.dashboard} priority />
-      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
-        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
       </div>
       <BeltChip pill belt="blue" stripes={2} class="absolute -top-4 right-4 hidden sm:inline-flex" />
     </div>
@@ -243,7 +243,7 @@ const breadcrumbItems = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.students} caption="Every student with their belt, their program group and their family, in one list" class="!my-0" />
+      <AppScreenshot {...SCREENS.memberships} caption="Separate programs for kids, little ones and adults, each with its own plan and groups" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -258,7 +258,7 @@ const breadcrumbItems = [
 
     <Fragment slot="visual">
       <BeltProgression rows={readyRows} />
-      <AppScreenshot {...SCREENS.studentProfile} caption="A student's record: readiness for the next belt (time at belt and classes), the technique checklist and promotion history" class="!my-0" />
+      <AppScreenshot {...SCREENS.studentProfile} caption="Readiness for the next belt: days at the current belt, classes since the last promotion and techniques ready" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -291,7 +291,7 @@ const breadcrumbItems = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters under one family, so parents get one invoice. US card billing is coming in 2027" class="!my-0" />
+      <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters under one family, with the sibling discount applied to each invoice. US card billing is coming in 2027" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -306,10 +306,8 @@ const breadcrumbItems = [
 
     <Fragment slot="visual">
       <figure>
-        <AppFrame device="phone" phoneWidth={290}>
-          <LoopVideo {...LOOPS.rsvp} />
-        </AppFrame>
-        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">The parent portal: each child's belt and classes, with Coming or Can't make it in one tap.</figcaption>
+        <AppFrame {...SCREENS.parentApp} phoneWidth={290} />
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">The parent portal: each child's belt and the techniques they're working on for their next one.</figcaption>
       </figure>
     </Fragment>
   </FeatureBand>

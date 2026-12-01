@@ -233,6 +233,24 @@
     @apply font-semibold text-ink;
   }
 
+  /* Data tables in long-form copy: a white card that scrolls sideways on narrow screens.
+     <div class="table-card"><table>…</table></div> */
+  .table-card {
+    @apply w-full overflow-x-auto rounded-xl border border-line bg-white shadow-card;
+  }
+  .table-card table {
+    @apply w-full border-collapse text-left text-base;
+  }
+  .table-card th {
+    @apply border-b border-line bg-canvas px-4 py-3 font-semibold text-ink;
+  }
+  .table-card td {
+    @apply border-b border-line px-4 py-3 align-top;
+  }
+  .table-card tr:last-child td {
+    @apply border-b-0;
+  }
+
   /* A list of related links as white cards. The anchors and their text stay as they were. */
   .copy ul.link-cards,
   ul.link-cards {
