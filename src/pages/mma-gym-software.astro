@@ -6,6 +6,13 @@ import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import AppScreenshot from '../components/AppScreenshot.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
 
 const comparisonData = [
   {
@@ -121,96 +128,108 @@ const faqItems = [
     ]
   }
 ];
+
+// Product facts only (prices and limits the page already states).
+const heroFacts = [
+  { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
+  { value: '$29', label: 'a month: paid plans start here' },
+  { value: 'All', label: 'features on every plan, no contract' },
+];
 ---
 
 <BaseLayout
   title="MMA Gym Software (2026)"
   description="Run your MMA gym with a multi-discipline schedule, a belt ladder per discipline and flexible memberships. Free for up to 25 students. Paid from $29 a month."
 >
-  <!-- Breadcrumbs -->
-  <BreadcrumbsEnhanced
-    site="beltmanager"
-    items={[
-      { label: 'Home', href: '/' },
-      { label: 'MMA Gym Software', href: '/mma-gym-software/' }
-    ]}
-  />
+  <PageHero
+    eyebrow="Complete Guide"
+    title="MMA Gym Software"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+  >
+    <BreadcrumbsEnhanced
+      slot="breadcrumbs"
+      site="beltmanager"
+      contained={false}
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'MMA Gym Software', href: '/mma-gym-software/' }
+      ]}
+    />
+    <p slot="lead">
+      Management software for mixed martial arts gyms. A multi-discipline schedule, progression in every art, attendance on your phone and flexible membership options for MMA facilities.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
+      <AppFrame {...SCREENS.dashboard} priority />
+      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+      </div>
+    </div>
+  </PageHero>
 
-  <!-- Hero Section -->
-  <section class="section bg-white">
+  <section class="band-white pt-10 md:pt-14">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block px-4 py-2 mb-4 text-sm font-semibold text-brand-red bg-brand-red-light rounded-full">Complete Guide</span>
-        <h1 class="text-4xl md:text-5xl font-bold text-brand-navy mb-4">MMA Gym Software</h1>
-        <p class="text-xl text-gray-600">
-          Management software for mixed martial arts gyms. A multi-discipline schedule, progression in every art, attendance on your phone and flexible membership options for MMA facilities.
-        </p>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {heroFacts.map((fact) => <StatTile {...fact} />)}
       </div>
     </div>
   </section>
 
-  <!-- Featured Answer -->
-  <FeaturedAnswer question="What is MMA gym software?">
-    MMA gym software is a management platform for mixed martial arts facilities. It handles a schedule across several disciplines (BJJ, Muay Thai, wrestling, boxing, MMA), progression in each art, memberships, attendance and communication for gyms serving both recreational members and competitors.
-  </FeaturedAnswer>
+  <FeatureBand tone="white" class="!pt-10 md:!pt-14">
+    <FeaturedAnswer question="What is MMA gym software?" contained={false} className="!mt-0">
+      MMA gym software is a management platform for mixed martial arts facilities. It handles a schedule across several disciplines (BJJ, Muay Thai, wrestling, boxing, MMA), progression in each art, memberships, attendance and communication for gyms serving both recreational members and competitors.
+    </FeaturedAnswer>
 
-  <!-- Main Content -->
-  <section class="section bg-white">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+    <h2>Management Solutions for Mixed Martial Arts Academies</h2>
 
-        <h2>Management Solutions for Mixed Martial Arts Academies</h2>
+    <p>
+      Mixed martial arts gyms operate at the intersection of multiple combat disciplines: striking, wrestling, and submission grappling converge in training programs that prepare fighters for competition while serving recreational practitioners seeking comprehensive martial arts education.
+    </p>
 
-        <p>
-          Mixed martial arts gyms operate at the intersection of multiple combat disciplines: striking, wrestling, and submission grappling converge in training programs that prepare fighters for competition while serving recreational practitioners seeking comprehensive martial arts education.
-        </p>
+    <p>
+      This dual mission—developing competitive athletes alongside recreational members—creates operational complexity that single-discipline schools rarely encounter. MMA gym software addresses these challenges with a schedule, progression tracking and memberships designed for multi-discipline environments.
+    </p>
 
-        <p>
-          This dual mission—developing competitive athletes alongside recreational members—creates operational complexity that single-discipline schools rarely encounter. MMA gym software addresses these challenges with a schedule, progression tracking and memberships designed for multi-discipline environments.
-        </p>
+    <h3>Multi-Discipline Training Structure</h3>
 
-        <AppScreenshot src="/images/app/mma-timetable.webp" width={1600} height={1000} caption="The weekly schedule for one venue: Muay Thai, Wrestling, MMA, BJJ and karate classes with their expected regulars" />
+    <p>A typical MMA gym offers instruction across several combat disciplines:</p>
 
-        <h3>Multi-Discipline Training Structure</h3>
+    <ul>
+      <li><strong>Brazilian Jiu-Jitsu:</strong> Gi and no-gi sessions with belt progression</li>
+      <li><strong>Muay Thai or Kickboxing:</strong> Striking fundamentals through advanced techniques</li>
+      <li><strong>Wrestling or Grappling:</strong> Takedowns, control, and ground positioning</li>
+      <li><strong>Boxing:</strong> Footwork, head movement, and punching combinations</li>
+      <li><strong>MMA-Specific Classes:</strong> Integrated training combining all disciplines</li>
+    </ul>
 
-        <p>A typical MMA gym offers instruction across several combat disciplines:</p>
+    <p>
+      Each discipline may have its own progression system. BJJ follows belt ranks from white through black. Striking arts may use different advancement structures. Wrestling typically lacks formal ranking altogether. Software must accommodate these parallel systems while maintaining unified student records.
+    </p>
 
-        <ul>
-          <li><strong>Brazilian Jiu-Jitsu:</strong> Gi and no-gi sessions with belt progression</li>
-          <li><strong>Muay Thai or Kickboxing:</strong> Striking fundamentals through advanced techniques</li>
-          <li><strong>Wrestling or Grappling:</strong> Takedowns, control, and ground positioning</li>
-          <li><strong>Boxing:</strong> Footwork, head movement, and punching combinations</li>
-          <li><strong>MMA-Specific Classes:</strong> Integrated training combining all disciplines</li>
-        </ul>
+    <h3>Recreational vs Competition Focus</h3>
 
-        <p>
-          Each discipline may have its own progression system. BJJ follows belt ranks from white through black. Striking arts may use different advancement structures. Wrestling typically lacks formal ranking altogether. Software must accommodate these parallel systems while maintaining unified student records.
-        </p>
+    <p>MMA gyms serve two distinct populations with different needs:</p>
 
-        <h3>Recreational vs Competition Focus</h3>
+    <p>
+      <strong>Recreational Members</strong> want fitness, self-defense skills, and community without competition aspirations. They attend regular classes, progress through curricula, and value the training experience itself.
+    </p>
 
-        <p>MMA gyms serve two distinct populations with different needs:</p>
+    <p>
+      <strong>Competition Fighters</strong> train more often, often across several disciplines, and need their own sessions. Their membership patterns differ significantly from recreational members.
+    </p>
 
-        <p>
-          <strong>Recreational Members</strong> want fitness, self-defense skills, and community without competition aspirations. They attend regular classes, progress through curricula, and value the training experience itself.
-        </p>
+    <p>
+      In BeltManager, both sit in one student database. A competition team can be its own group with its own sessions and messages. BeltManager doesn't include fight records, sparring logs, weight-cut tracking or fight camp planning.
+    </p>
 
-        <p>
-          <strong>Competition Fighters</strong> train more often, often across several disciplines, and need their own sessions. Their membership patterns differ significantly from recreational members.
-        </p>
-
-        <p>
-          In BeltManager, both sit in one student database. A competition team can be its own group with its own sessions and messages. BeltManager doesn't include fight records, sparring logs, weight-cut tracking or fight camp planning.
-        </p>
-
-      </div>
-    </div>
-  </section>
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.schedule} caption="The weekly schedule for one venue: every discipline's classes with their expected regulars" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
 
   <!-- Comparison Table -->
-  <section class="section bg-gray-50">
+  <section class="section band-canvas">
     <div class="container-custom">
-      <div class="max-w-5xl mx-auto">
+      <div class="mx-auto max-w-5xl">
         <ComparisonTable
           title="MMA Software vs Single-Discipline vs Manual Tracking"
           headers={['BeltManager (MMA-Specific)', 'BJJ-Only Software', 'Spreadsheets']}
@@ -221,202 +240,131 @@ const faqItems = [
   </section>
 
   <!-- Features Section -->
-  <section class="section bg-white">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+      <h2 class="title-display-lg mb-10 max-w-3xl">Essential MMA Gym Software Features</h2>
 
-        <h2>Essential MMA Gym Software Features</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="feature-panel">
+          <h3>1. Multi-Discipline Class Management</h3>
+          <ul>
+            <li>Separate class groups by discipline (BJJ, striking, wrestling, MMA)</li>
+            <li>Belt and age ranges per group</li>
+            <li>One weekly schedule across every discipline, per venue</li>
+            <li>Open mat and sparring sessions as regular groups</li>
+            <li>Expected regulars shown on every class</li>
+            <li>Instructor-to-student ratio warnings</li>
+          </ul>
+        </div>
 
-        <h3>1. Multi-Discipline Class Management</h3>
-        <ul>
-          <li>Separate class groups by discipline (BJJ, striking, wrestling, MMA)</li>
-          <li>Belt and age ranges per group</li>
-          <li>One weekly schedule across every discipline, per venue</li>
-          <li>Open mat and sparring sessions as regular groups</li>
-          <li>Expected regulars shown on every class</li>
-          <li>Instructor-to-student ratio warnings</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>2. Competitors</h3>
+          <ul>
+            <li>Competition team as its own class group</li>
+            <li>Competition results recorded as achievements and patches</li>
+            <li>Tournaments and seminars listed as events</li>
+            <li>Per-student notes after each session</li>
+            <li>Technique lists with video links</li>
+          </ul>
+        </div>
 
-        <AppScreenshot src="/images/app/mma-memberships.webp" width={1600} height={1000} caption="Memberships: an all-access plan covering every adult discipline alongside single-discipline plans" />
+        <div class="feature-panel">
+          <h3>3. Multiple Progression Systems</h3>
+          <ul>
+            <li>BJJ belt progression (white, blue, purple, brown, black)</li>
+            <li>Stripe tracking for interim BJJ achievements</li>
+            <li>Striking grades (for example beginner, intermediate, advanced)</li>
+            <li>Kids program ranks across disciplines</li>
+            <li>Ready-to-test list from attendance and time at belt</li>
+            <li>Custom progression tracks per discipline</li>
+          </ul>
+        </div>
 
-        <h3>2. Competitors</h3>
-        <ul>
-          <li>Competition team as its own class group</li>
-          <li>Competition results recorded as achievements and patches</li>
-          <li>Tournaments and seminars listed as events</li>
-          <li>Per-student notes after each session</li>
-          <li>Technique lists with video links</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>4. Membership Flexibility</h3>
+          <ul>
+            <li>All-access memberships covering every discipline</li>
+            <li>Single-discipline memberships (BJJ only, striking only)</li>
+            <li>Competition team memberships</li>
+            <li>Family memberships with sibling discounts</li>
+            <li>Membership freezes for injuries</li>
+            <li>US card billing is coming in 2027; record payments by hand until then</li>
+          </ul>
+        </div>
+      </div>
 
-        <h3>3. Multiple Progression Systems</h3>
-        <ul>
-          <li>BJJ belt progression (white, blue, purple, brown, black)</li>
-          <li>Stripe tracking for interim BJJ achievements</li>
-          <li>Striking grades (for example beginner, intermediate, advanced)</li>
-          <li>Kids program ranks across disciplines</li>
-          <li>Ready-to-test list from attendance and time at belt</li>
-          <li>Custom progression tracks per discipline</li>
-        </ul>
+      <div class="mx-auto mt-14 max-w-4xl">
+        <AppScreenshot {...SCREENS.memberships} caption="Memberships: an all-access plan covering every adult discipline alongside single-discipline plans" class="!my-0" />
+      </div>
+    </div>
+  </section>
 
-        <h3>4. Membership Flexibility</h3>
-        <ul>
-          <li>All-access memberships covering every discipline</li>
-          <li>Single-discipline memberships (BJJ only, striking only)</li>
-          <li>Competition team memberships</li>
-          <li>Family memberships with sibling discounts</li>
-          <li>Membership freezes for injuries</li>
-          <li>US card billing is coming in 2027; record payments by hand until then</li>
-        </ul>
+  <FeatureBand tone="canvas" reverse>
+    <h2>Operational Considerations</h2>
 
-        <h2>Operational Considerations</h2>
+    <h3>Check-In and Attendance</h3>
+    <p>MMA facilities need flexible check-in accommodating various training patterns:</p>
+    <ul>
+      <li>Attendance for every session, so members training twice a day are counted twice</li>
+      <li>Walk-ins added to the attendance list on the spot</li>
+      <li>Tablet kiosk mode with a PIN</li>
+      <li>Trial class tracking for prospects</li>
+    </ul>
 
-        <h3>Check-In and Attendance</h3>
-        <p>MMA facilities need flexible check-in accommodating various training patterns:</p>
-        <ul>
-          <li>Attendance for every session, so members training twice a day are counted twice</li>
-          <li>Walk-ins added to the attendance list on the spot</li>
-          <li>Tablet kiosk mode with a PIN</li>
-          <li>Trial class tracking for prospects</li>
-        </ul>
+    <h3>Communication Segmentation</h3>
+    <p>Different member segments need targeted communications:</p>
+    <ul>
+      <li>Messages to the competition team group only</li>
+      <li>Automatic notices when a class is cancelled, moved or closed</li>
+      <li>Discipline-specific news (BJJ seminars, striking workshops) sent to those classes</li>
+      <li>Whole-gym announcements by email and app push</li>
+    </ul>
 
-        <h3>Communication Segmentation</h3>
-        <p>Different member segments need targeted communications:</p>
-        <ul>
-          <li>Messages to the competition team group only</li>
-          <li>Automatic notices when a class is cancelled, moved or closed</li>
-          <li>Discipline-specific news (BJJ seminars, striking workshops) sent to those classes</li>
-          <li>Whole-gym announcements by email and app push</li>
-        </ul>
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.attendance} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">Attendance on your phone: the class list is already filled in, so you tap who's there.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
 
+  <section class="section band-white">
+    <div class="container-custom">
+      <div class="copy mx-auto max-w-4xl">
         <h2>Related Resources</h2>
 
-        <ul>
+        <ul class="link-cards">
           <li><a href="/martial-arts-software/">Martial Arts Software Overview</a> — Complete platform comparison</li>
           <li><a href="/bjj-gym-software/">BJJ Gym Software</a> — BJJ-specific features</li>
           <li><a href="/blog/types-of-martial-arts/">Types of Martial Arts</a> — Compare different disciplines</li>
           <li><a href="/martial-arts-crm/">Martial Arts CRM</a> — Lead and member management</li>
           <li><a href="/blog/best-martial-arts-software/">Best Martial Arts Software</a> — Detailed comparisons</li>
         </ul>
-
       </div>
     </div>
   </section>
 
   <!-- FAQ Section -->
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/mma-gym-software/"
-    title="Frequently Asked Questions About MMA Gym Software"
-    faqs={faqItems}
-  />
-
-  <!-- CTA Section -->
-  <section class="section bg-brand-red text-white">
+  <section class="band-canvas py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-4">Ready to Streamline Your MMA Gym?</h2>
-        <p class="text-xl mb-8 opacity-95">
-          One schedule across every discipline, a belt ladder for each and flexible membership options. Free for up to 25 students. Paid plans from $29 a month.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary-large bg-white text-brand-red hover:bg-gray-100">Get started free</a>
-          <a href="/pricing/" class="btn-secondary-large border-white text-white hover:bg-white hover:bg-opacity-10">View Pricing</a>
-        </div>
-        <p class="mt-6 text-sm opacity-90">Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract</p>
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/mma-gym-software/"
+          title="Frequently Asked Questions About MMA Gym Software"
+          faqs={faqItems}
+        />
       </div>
     </div>
   </section>
 
+  <CtaBand
+    title="Ready to Streamline Your MMA Gym?"
+    text="One schedule across every discipline, a belt ladder for each and flexible membership options. Free for up to 25 students. Paid plans from $29 a month."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract"
+  />
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  .prose {
-    max-width: none;
-  }
-
-  .prose h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .prose h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.5rem;
-    color: #475569;
-    line-height: 1.7;
-  }
-
-  .prose ul {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .prose li {
-    margin-bottom: 0.5rem;
-    color: #475569;
-  }
-
-  .prose strong {
-    color: var(--brand-navy);
-    font-weight: 600;
-  }
-
-  .prose a {
-    color: var(--brand-red);
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-
-  .btn-primary-large,
-  .btn-secondary-large {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 8px;
-    font-size: 1.125rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .btn-primary-large:hover,
-  .btn-secondary-large:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary-large {
-    border: 2px solid;
-  }
-
-  @media (max-width: 768px) {
-    .section {
-      padding: 3rem 0;
-    }
-
-    .prose h2 {
-      font-size: 1.5rem;
-    }
-
-    .prose h3 {
-      font-size: 1.25rem;
-    }
-  }
-</style>

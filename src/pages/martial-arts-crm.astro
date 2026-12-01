@@ -5,6 +5,12 @@ import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
 import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS } from '../components/visual/screens';
 
 const comparisonData = [
   {
@@ -111,83 +117,98 @@ const faqItems = [
     ]
   }
 ];
+
+// Product facts only (prices and limits from /pricing/, the pipeline from this page).
+const heroFacts = [
+  { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
+  { value: '$29', label: 'a month: paid plans start here' },
+  { value: '6', label: 'pipeline stages: New, Contacted, Trial booked, Attended, Converted or Lost' },
+  { value: '3', label: 'missed classes in a row puts a member on the at-risk list by default' },
+];
+
 ---
 
 <BaseLayout
   title="CRM for Martial Arts Schools: Leads & Retention"
   description="Free for up to 25 students. Track inquiries from first contact to trial and joining, and spot at-risk students before they quit. Built for martial arts schools."
 >
-  <!-- Breadcrumbs -->
-  <BreadcrumbsEnhanced
-    site="beltmanager"
-    items={[
-      { label: 'Home', href: '/' },
-      { label: 'Martial Arts CRM', href: '/martial-arts-crm/' }
-    ]}
-  />
+  <PageHero
+    eyebrow="Complete Guide"
+    title="Martial Arts CRM"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+  >
+    <BreadcrumbsEnhanced
+      slot="breadcrumbs"
+      site="beltmanager"
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Martial Arts CRM', href: '/martial-arts-crm/' }
+      ]}
+      contained={false}
+    />
+    <p slot="lead">
+      Lead management and student retention tools for martial arts schools. Track every inquiry to a trial and a new student, and spot members drifting away before they quit.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pl-10">
+      <AppFrame {...SCREENS.students} priority />
+      <div class="absolute bottom-0 left-0 w-[38%] max-w-[200px] lg:-left-2">
+        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+      </div>
+    </div>
+  </PageHero>
 
-  <!-- Hero Section -->
-  <section class="section bg-white">
+  <section class="band-white pt-10 md:pt-14">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block px-4 py-2 mb-4 text-sm font-semibold text-brand-red bg-brand-red-light rounded-full">Complete Guide</span>
-        <h1 class="text-4xl md:text-5xl font-bold text-brand-navy mb-4">Martial Arts CRM</h1>
-        <p class="text-xl text-gray-600">
-          Lead management and student retention tools for martial arts schools. Track every inquiry to a trial and a new student, and spot members drifting away before they quit.
-        </p>
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {heroFacts.map((fact) => <StatTile {...fact} />)}
       </div>
     </div>
   </section>
 
-  <!-- Featured Answer -->
-  <FeaturedAnswer question="What is a martial arts CRM?">
-    A martial arts CRM (Customer Relationship Management) system tracks prospects and students through their journey: inquiry, trial class, joining and ongoing training. It manages trial classes, records follow-ups, identifies students at risk of leaving and understands belt progression and family relationships, unlike a generic sales CRM.
-  </FeaturedAnswer>
+  <FeatureBand tone="white">
+    <FeaturedAnswer question="What is a martial arts CRM?" contained={false} className="!mt-0">
+      A martial arts CRM (Customer Relationship Management) system tracks prospects and students through their journey: inquiry, trial class, joining and ongoing training. It manages trial classes, records follow-ups, identifies students at risk of leaving and understands belt progression and family relationships, unlike a generic sales CRM.
+    </FeaturedAnswer>
 
-  <!-- Main Content -->
-  <section class="section bg-white">
+    <h2>Lead Management and Student Relationship Tools</h2>
+
+    <p>
+      Every martial arts school faces the same fundamental challenge: converting interested prospects into enrolled students, then nurturing those students into long-term members. A martial arts CRM system provides the infrastructure to manage both sides of this equation systematically.
+    </p>
+
+    <p>
+      Unlike generic CRM platforms designed for sales teams or retail businesses, martial arts CRM functionality addresses the specific journey from initial inquiry through trial class, enrollment, and ongoing retention. These tools recognize that a martial arts student relationship spans years rather than single transactions.
+    </p>
+
+    <aside class="panel border-l-4 border-l-tatami p-6 md:p-7">
+      <p class="mb-2 font-semibold text-ink">How BeltManager handles inquiries</p>
+      <p class="text-muted">Inquiries from your school's online join form, or added by hand after a phone call, land in Leads. Each one moves through New, Contacted, Trial booked, Attended and then Converted or Lost, with a separate cold, warm or hot rating, a follow-up date and a log of every contact. Converting an inquiry creates the student record, so nothing is typed twice.</p>
+    </aside>
+
+    <h3>CRM Functions in Martial Arts</h3>
+
+    <p><strong>Lead Management:</strong></p>
+    <p>
+      Handles the pre-enrollment phase—capturing inquiries, nurturing prospects, scheduling trials, and converting interested parties into paying students. This front-end function directly impacts school growth.
+    </p>
+
+    <p><strong>Student Relationship Management:</strong></p>
+    <p>
+      Addresses the post-enrollment phase—tracking engagement, identifying retention risks, managing communications, and building the long-term relationships that create lifetime students.
+    </p>
+
+    <p>
+      Effective martial arts CRM integrates both functions, creating continuity from first contact through years of training.
+    </p>
+
+    <Fragment slot="visual">
+      <AppFrame {...SCREENS.familyAccount} />
+    </Fragment>
+  </FeatureBand>
+
+  <section class="band-canvas py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
-
-        <h2>Lead Management and Student Relationship Tools</h2>
-
-        <p>
-          Every martial arts school faces the same fundamental challenge: converting interested prospects into enrolled students, then nurturing those students into long-term members. A martial arts CRM system provides the infrastructure to manage both sides of this equation systematically.
-        </p>
-
-        <p>
-          Unlike generic CRM platforms designed for sales teams or retail businesses, martial arts CRM functionality addresses the specific journey from initial inquiry through trial class, enrollment, and ongoing retention. These tools recognize that a martial arts student relationship spans years rather than single transactions.
-        </p>
-
-        <aside class="not-prose my-8 rounded-lg border border-gray-200 bg-gray-50 p-6">
-          <p class="font-semibold text-brand-navy mb-2">How BeltManager handles inquiries</p>
-          <p class="text-gray-700">Inquiries from your school's online join form, or added by hand after a phone call, land in Leads. Each one moves through New, Contacted, Trial booked, Attended and then Converted or Lost, with a separate cold, warm or hot rating, a follow-up date and a log of every contact. Converting an inquiry creates the student record, so nothing is typed twice.</p>
-        </aside>
-
-        <h3>CRM Functions in Martial Arts</h3>
-
-        <p><strong>Lead Management:</strong></p>
-        <p>
-          Handles the pre-enrollment phase—capturing inquiries, nurturing prospects, scheduling trials, and converting interested parties into paying students. This front-end function directly impacts school growth.
-        </p>
-
-        <p><strong>Student Relationship Management:</strong></p>
-        <p>
-          Addresses the post-enrollment phase—tracking engagement, identifying retention risks, managing communications, and building the long-term relationships that create lifetime students.
-        </p>
-
-        <p>
-          Effective martial arts CRM integrates both functions, creating continuity from first contact through years of training.
-        </p>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparison Table -->
-  <section class="section bg-gray-50">
-    <div class="container-custom">
-      <div class="max-w-5xl mx-auto">
+      <div class="mx-auto max-w-5xl">
         <ComparisonTable
           title="Martial Arts CRM vs Generic CRM vs Manual Tracking"
           headers={['BeltManager (Martial Arts CRM)', 'Generic CRM', 'Spreadsheets/Email']}
@@ -197,187 +218,108 @@ const faqItems = [
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section class="section bg-white">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+      <h2 class="title-display-lg mb-10 max-w-3xl">CRM Features in BeltManager</h2>
 
-        <h2>CRM Features in BeltManager</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="feature-panel">
+          <h3>1. Lead Management</h3>
+          <ul>
+            <li>Online join form for your website and social media</li>
+            <li>Add phone and walk-in inquiries by hand</li>
+            <li>Pipeline stages: New, Contacted, Trial booked, Attended, Converted or Lost</li>
+            <li>Cold, warm or hot rating and a follow-up date on every inquiry</li>
+            <li>A log of every contact</li>
+            <li>Where each inquiry came from</li>
+          </ul>
+        </div>
 
-        <h3>1. Lead Management</h3>
-        <ul>
-          <li>Online join form for your website and social media</li>
-          <li>Add phone and walk-in inquiries by hand</li>
-          <li>Pipeline stages: New, Contacted, Trial booked, Attended, Converted or Lost</li>
-          <li>Cold, warm or hot rating and a follow-up date on every inquiry</li>
-          <li>A log of every contact</li>
-          <li>Where each inquiry came from</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>2. Trial Classes</h3>
+          <ul>
+            <li>Families can pick a trial class on the join form</li>
+            <li>Record whether the trial was attended</li>
+            <li>Convert an inquiry into a student without retyping anything</li>
+          </ul>
+        </div>
 
-        <h3>2. Trial Classes</h3>
-        <ul>
-          <li>Families can pick a trial class on the join form</li>
-          <li>Record whether the trial was attended</li>
-          <li>Convert an inquiry into a student without retyping anything</li>
-        </ul>
-
-        <aside class="not-prose my-8 rounded-lg border border-gray-200 bg-gray-50 p-6">
-          <p class="font-semibold text-brand-navy mb-2">How BeltManager spots students drifting away</p>
-          <p class="text-gray-700">The Retention screen lists members at risk: anyone who has missed the last few classes their group held (three by default, and you can change it) or whose family has stopped paying. A second list shows members who have left and the date they last trained, so you can have the conversation before they are gone for good.</p>
+        <aside class="panel md:col-span-2 border-l-4 border-l-tatami p-6 md:p-7">
+          <p class="mb-2 font-semibold text-ink">How BeltManager spots students drifting away</p>
+          <p class="text-muted">The Retention screen lists members at risk: anyone who has missed the last few classes their group held (three by default, and you can change it) or whose family has stopped paying. A second list shows members who have left and the date they last trained, so you can have the conversation before they are gone for good.</p>
         </aside>
 
-        <h3>3. Student Engagement</h3>
-        <ul>
-          <li>At-risk list built from attendance</li>
-          <li>Leavers list with the date each person last trained</li>
-          <li>Attendance report by class and student, with CSV export</li>
-          <li>Belt history, achievements and testing readiness per student</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>3. Student Engagement</h3>
+          <ul>
+            <li>At-risk list built from attendance</li>
+            <li>Leavers list with the date each person last trained</li>
+            <li>Attendance report by class and student, with CSV export</li>
+            <li>Belt history, achievements and testing readiness per student</li>
+          </ul>
+        </div>
 
-        <h3>4. Communication</h3>
-        <ul>
-          <li>Message one family, one or more classes, or the whole school</li>
-          <li>Email, plus push notifications in the free parent app</li>
-          <li>Delivery status for each family</li>
-          <li>Messages logged on the student and household pages</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>4. Communication</h3>
+          <ul>
+            <li>Message one family, one or more classes, or the whole school</li>
+            <li>Email, plus push notifications in the free parent app</li>
+            <li>Delivery status for each family</li>
+            <li>Messages logged on the student and household pages</li>
+          </ul>
+        </div>
 
-        <h3>Not Available Yet</h3>
-        <ul>
-          <li>Automatic replies and follow-up emails to inquirers</li>
-          <li>Text messages (SMS)</li>
-          <li>Lead-source and marketing ROI reports</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>Not Available Yet</h3>
+          <ul>
+            <li>Automatic replies and follow-up emails to inquirers</li>
+            <li>Text messages (SMS)</li>
+            <li>Lead-source and marketing ROI reports</li>
+          </ul>
+        </div>
+      </div>
 
+      <div class="mt-14 grid items-start gap-10 lg:grid-cols-2">
+        <AppFrame {...SCREENS.studentProfile} />
+        <AppFrame {...SCREENS.dashboard} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-canvas">
+    <div class="container-custom">
+      <div class="copy">
         <h2>Related Resources</h2>
 
-        <ul>
+        <ul class="link-cards">
           <li><a href="/martial-arts-software/">Martial Arts Software Overview</a> — Complete platform features</li>
           <li><a href="/blog/martial-arts-marketing-tips/">Marketing Tips</a> — Lead generation strategies</li>
           <li><a href="/blog/member-retention-strategies/">Retention Strategies</a> — Keep students training longer</li>
           <li><a href="/blog/lead-generation-mma-gyms/">Lead Generation Guide</a> — MMA gym marketing</li>
           <li><a href="/martial-arts-billing-software/">Billing Software</a> — Payment processing integration</li>
         </ul>
-
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/martial-arts-crm/"
-    title="Frequently Asked Questions About Martial Arts CRM"
-    faqs={faqItems}
-  />
-
-  <!-- CTA Section -->
-  <section class="section bg-brand-red text-white">
+  <section class="band-white py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-4">Ready to Improve Your Lead Conversion?</h2>
-        <p class="text-xl mb-8 opacity-95">
-          Track every inquiry from first contact to new student, and see who is drifting away before they leave.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary-large bg-white text-brand-red hover:bg-gray-100">Get started free</a>
-          <a href="/pricing/" class="btn-secondary-large border-white text-white hover:bg-white hover:bg-opacity-10">View Pricing</a>
-        </div>
-        <p class="mt-6 text-sm opacity-90">Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract</p>
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/martial-arts-crm/"
+          title="Frequently Asked Questions About Martial Arts CRM"
+          faqs={faqItems}
+        />
       </div>
     </div>
   </section>
 
+  <CtaBand
+    title="Ready to Improve Your Lead Conversion?"
+    text="Track every inquiry from first contact to new student, and see who is drifting away before they leave."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract"
+  />
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  .prose {
-    max-width: none;
-  }
-
-  .prose h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .prose h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.5rem;
-    color: #475569;
-    line-height: 1.7;
-  }
-
-  .prose ul {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .prose li {
-    margin-bottom: 0.5rem;
-    color: #475569;
-  }
-
-  .prose strong {
-    color: var(--brand-navy);
-    font-weight: 600;
-  }
-
-  .prose a {
-    color: var(--brand-red);
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-
-  .btn-primary-large,
-  .btn-secondary-large {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 8px;
-    font-size: 1.125rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .btn-primary-large:hover,
-  .btn-secondary-large:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary-large {
-    border: 2px solid;
-  }
-
-  @media (max-width: 768px) {
-    .section {
-      padding: 3rem 0;
-    }
-
-    .prose h2 {
-      font-size: 1.5rem;
-    }
-
-    .prose h3 {
-      font-size: 1.25rem;
-    }
-  }
-</style>
