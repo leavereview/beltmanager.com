@@ -21,11 +21,29 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
+const faqs = post.data.faqs ?? [];
+
+// Google's FAQ rules: FAQPage schema must match questions a reader can see on the page.
+// A post's FAQs are shown under the article, unless its body already asks every one of them.
+const normalise = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ');
+const bodyText = normalise(post.body ?? '');
+const faqsInBody = faqs.length > 0 && faqs.every((faq) => bodyText.includes(normalise(faq.question)));
+
+// These posts changed on 21–22 Nov 2026 and stay untouched until the Mon 21 Dec 2026 batch
+// (SEO plan freeze). On 21 Dec, delete this set so their FAQs show too.
+const FAQS_HELD_UNTIL_21_DEC = new Set([
+  'belt-testing-how-often-what-to-charge',
+  'martial-arts-instructor-pay',
+  'martial-arts-insurance',
+  'martial-arts-pricing',
+]);
+const showFaqs = faqs.length > 0 && !faqsInBody && !FAQS_HELD_UNTIL_21_DEC.has(post.id);
+
 // Generate FAQPage schema if post has FAQs
-const faqSchema = post.data.faqs && post.data.faqs.length > 0 ? {
+const faqSchema = faqs.length > 0 ? {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": post.data.faqs.map(faq => ({
+  "mainEntity": faqs.map(faq => ({
     "@type": "Question",
     "name": faq.question,
     "acceptedAnswer": {
@@ -120,6 +138,17 @@ const relatedPosts = allPosts
         <div class="lg:col-span-3">
           <div class="prose prose-md max-w-none">
             <AppLinks><Content /></AppLinks>
+            {showFaqs && (
+              <section aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently asked questions</h2>
+                {faqs.map((faq) => (
+                  <>
+                    <h3>{faq.question}</h3>
+                    <p>{faq.answer}</p>
+                  </>
+                ))}
+              </section>
+            )}
           </div>
 
           <!-- Share / Actions -->
@@ -162,7 +191,7 @@ const relatedPosts = allPosts
           <div class="sticky top-24">
             <!-- CTA Card -->
             <div class="bg-brand-red-light rounded-xl p-6 mb-6">
-              <h3 class="text-lg font-bold text-brand-navy mb-2">BeltManager is free</h3>
+              <h3 class="text-lg font-bold text-brand-navy mb-2">Free for up to 25 students</h3>
               <p class="text-sm text-gray-600 mb-4">
                 The complete martial arts management platform for your school.
               </p>

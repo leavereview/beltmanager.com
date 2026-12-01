@@ -9,7 +9,7 @@ tags: ["Software"]
 author: "BeltManager Team"
 faqs:
   - question: "What is the best martial arts software for a small dojo?"
-    answer: "For schools under 25 students, Kicksite ($49/month) and Martialytics ($69/month for up to 50) are the cheapest purpose-built options with full feature access. If budget is the binding constraint, Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free for up to 25 students (paid plans £29 / £49 / £79 a month). Verified July 2026."
+    answer: "For schools under 25 students, Kicksite ($49/month) and Martialytics ($69/month for up to 50) are the cheapest purpose-built options with full feature access. If budget is the binding constraint, Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free for up to 25 students (paid plans $29 / $49 / $79 a month). Verified July 2026."
   - question: "Is there free martial arts software?"
     answer: "Yes, but with limits. Clubworx offers a free plan for up to 20 active members including online booking, payments, attendance and a check-in kiosk. BeltManager is free for up to 25 students, with every feature included. Most other platforms offer 15-30 day trials rather than a free tier."
   - question: "How much does martial arts software cost per month?"
@@ -48,7 +48,7 @@ Published monthly prices, verified July 2026. Currencies are as the vendor lists
 | **[Zen Planner](/compare/zen-planner/)** | $99/mo (Studio) | Flat-rate tiers | No | None listed |
 | **Clubworx** | A$0 (≤20 members) | Tiered by members | **Yes, ≤20 members** | 15 days on paid plans |
 | **Spark Membership** | ~$249/mo | Flat rate, unlimited students | No | Promotional offers |
-| **BeltManager** | Free up to 25 students; £29 / £49 / £79 | Tiered by active students, every feature on every plan | **Yes, ≤25 students** | n/a — free plan |
+| **BeltManager** | Free up to 25 students; $29 / $49 / $79 | Tiered by active students, every feature on every plan | **Yes, ≤25 students** | n/a — free plan |
 
 Full published bands:
 
@@ -116,7 +116,7 @@ Reported add-ons include SMS credit packages and a done-for-you marketing module
 
 ### BeltManager — free up to 25 students
 
-BeltManager is **free for up to 25 students**, then £29 a month (up to 75), £49 (up to 150) or £79 (unlimited), or $29 / $49 / $79 in the US and elsewhere, with every feature on every plan and no setup fee. It's purpose-built for martial arts, so belt and rank progression, grading and attendance are core concepts rather than custom fields.
+BeltManager is **free for up to 25 students**, then $29 a month (up to 75), $49 (up to 150) or $79 (unlimited), with every feature on every plan and no setup fee. It's purpose-built for martial arts, so belt and rank progression, grading and attendance are core concepts rather than custom fields.
 
 The honest positioning: it is newer than everything else on this page and the ecosystem around it is smaller. If you need a deep third-party integration library or a decade of community documentation, the established platforms have that and we don't yet. If you want martial-arts-native rank tracking and a plan that is free at your size or priced by student count, that's the trade on offer.
 
@@ -143,7 +143,7 @@ Two genuinely free options exist, and they are free in different ways.
 
 **Clubworx free plan** caps at 20 active members but is a permanent free tier from an established vendor. When you pass 20 members you move to A$109/month, and grading events cost $10/month extra on top.
 
-**BeltManager** has a free-forever plan for up to 25 students with every feature included. Past that, paid plans start at £29 a month.
+**BeltManager** has a free-forever plan for up to 25 students with every feature included. Past that, paid plans start at $29 a month.
 
 Everything else on this page offers a trial, not a free tier: 30 days on Kicksite, Martialytics and Gymdesk, 15 days on Clubworx's paid plans, and nothing listed for Zen Planner.
 
@@ -185,7 +185,7 @@ Prices change. Every figure here was verified against the vendor's published pri
 
 ## Try BeltManager
 
-BeltManager is free for up to 25 students, with paid plans from £29 a month and no card required to start. If rank tracking built for martial arts is what you're missing, [take a look at what it does](/martial-arts-software/).
+BeltManager is free for up to 25 students, with paid plans from $29 a month and no card required to start. If rank tracking built for martial arts is what you're missing, [take a look at what it does](/martial-arts-software/).
 
 ## Related Articles
 
