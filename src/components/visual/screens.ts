@@ -2,10 +2,13 @@
 // alt texts stay in step. Captured from the app with a fictional US demo school (Dec 2026):
 // no real students or families. Files are 2x.
 //
-// Not captured yet: the students list, the weekly schedule and the parent portal's RSVP screen
-// (and its loop). The app still shows US schools day-first dates and 24-hour times, so those
-// screens wait until it doesn't. The curriculum and parent-app screens name Karate: on other
-// style pages, caption them as the demo school's karate syllabus or use another screen.
+// The dashboard, student profile, belt test and attendance screens and both loops were
+// recaptured on 2 Dec 2026 with the app's US dates fix (leavereview/beltmanager#610): "Ready to
+// test", "Belt test readiness" (a Green → Blue student, so it reads the right way beside the
+// TKD, judo and BJJ ladders), "10:00 AM", "Saved 7:24 AM". That fix also unblocks the students
+// list, the weekly schedule and the parent portal's RSVP screen, not captured yet. The curriculum
+// and parent-app screens name Karate: on other style pages, caption them as the demo school's
+// karate syllabus or use another screen.
 
 export interface Screen {
   src: string;
@@ -26,7 +29,7 @@ export const SCREENS = {
   dashboard: {
     src: '/images/app/us/dashboard.webp',
     width: 2000,
-    height: 744,
+    height: 764,
     alt: 'The BeltManager dashboard: active and trial students, students ready for their next belt, who is in today and attendance over the last 30 days',
     device: 'browser',
   },
