@@ -5,10 +5,11 @@
 // The dashboard, student profile, belt test and attendance screens and both loops were
 // recaptured on 2 Dec 2026 with the app's US dates fix (leavereview/beltmanager#610): "Ready to
 // test", "Belt test readiness" (a Green → Blue student, so it reads the right way beside the
-// TKD, judo and BJJ ladders), "10:00 AM", "Saved 7:24 AM". That fix also unblocks the students
-// list, the weekly schedule and the parent portal's RSVP screen, not captured yet. The curriculum
-// and parent-app screens name Karate: on other style pages, caption them as the demo school's
-// karate syllabus or use another screen.
+// TKD, judo and BJJ ladders), "10:00 AM", "Saved 7:24 AM". The students list, the weekly
+// schedule (next week's, so every class shows its regulars) and the parent portal's RSVP card and
+// loop followed on 3 Dec 2026 (Ethan's card again reads Green → Blue). The curriculum, parent-app,
+// students-list and schedule screens name the demo school's karate groups: on other style pages,
+// caption them as the demo school's or use another screen.
 
 export interface Screen {
   src: string;
@@ -82,6 +83,27 @@ export const SCREENS = {
     alt: 'Taking attendance on a phone: the class’s regulars are already listed, with each family’s RSVP',
     device: 'phone',
   },
+  studentsList: {
+    src: '/images/app/us/students-list.webp',
+    width: 2000,
+    height: 1475,
+    alt: 'The students list: each student’s belt, groups, date of birth, parent or guardian, whether tuition is paid up and who is ready to test',
+    device: 'browser',
+  },
+  weeklySchedule: {
+    src: '/images/app/us/weekly-schedule.webp',
+    width: 2000,
+    height: 1850,
+    alt: 'The weekly schedule: each day’s classes with their times, venue and how many regulars are expected',
+    device: 'browser',
+  },
+  parentRsvp: {
+    src: '/images/app/us/parent-rsvp.webp',
+    width: 780,
+    height: 1688,
+    alt: 'The parent portal on a phone: a child’s upcoming classes, each answered Attending or Not attending',
+    device: 'phone',
+  },
   parentApp: {
     src: '/images/app/us/parent-app.webp',
     width: 780,
@@ -103,5 +125,11 @@ export const LOOPS = {
     width: 1600,
     height: 1000,
     label: 'Students who are ready for their next belt being added to an upcoming belt test',
+  },
+  rsvp: {
+    name: 'rsvp-phone',
+    width: 780,
+    height: 1688,
+    label: 'A parent answering Attending for two classes, then Not attending for a third with the reason Unwell or injured',
   },
 } satisfies Record<string, Loop>;

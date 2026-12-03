@@ -18,10 +18,12 @@ interface Props {
   secondary?: Cta;
   /** Small print under the buttons. */
   note?: string;
+  /** 'lg' for a long H1 (more than about five words), so it doesn't run to six lines. */
+  titleSize?: 'xl' | 'lg';
   class?: string;
 }
 
-const { eyebrow, title, primary, secondary, note, class: className = '' } = Astro.props;
+const { eyebrow, title, primary, secondary, note, titleSize = 'xl', class: className = '' } = Astro.props;
 ---
 
 <section class:list={['page-hero relative overflow-hidden band-canvas', className]}>
@@ -32,7 +34,7 @@ const { eyebrow, title, primary, secondary, note, class: className = '' } = Astr
     <div class="mt-4 grid items-center gap-12 md:mt-8 lg:grid-cols-12 lg:gap-10">
       <div class="min-w-0 lg:col-span-5">
         {eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
-        <h1 class="title-display-xl mb-6">{title}</h1>
+        <h1 class:list={[titleSize === 'lg' ? 'title-display-lg' : 'title-display-xl', 'mb-6']}>{title}</h1>
         <div class="text-lg leading-relaxed text-muted md:text-xl [&_a]:font-medium [&_a]:text-brand-600 [&_a]:underline [&_a]:decoration-brand/40 [&_a]:underline-offset-2 hover:[&_a]:text-brand-700">
           <slot name="lead" />
         </div>

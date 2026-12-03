@@ -6,10 +6,18 @@
 //   firmer date), so tuition is recorded by hand. No online sign-up for belt tests.
 // - No testimonials, user counts or competitor claims. Screenshots are demo data.
 // - Prices: Free up to 25 active students; $29 / $49 / $79. Keep in step with pricing.astro.
+// Restyled to the visual system on 3 Dec 2026: copy, headings, links and FAQs unchanged.
 import { appLink } from '../utils/appLink';
 import AppScreenshot from '../components/AppScreenshot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
 
 const path = Astro.url.pathname;
 
@@ -59,6 +67,14 @@ const faqs = [
     links: [{ text: 'Switching guides', url: '/switch/' }],
   },
 ];
+
+// Product facts only (prices and limits from /pricing/), never results or user counts.
+const heroFacts = [
+  { value: '$0', label: 'Free for up to 25 active students', tone: 'tatami' as const },
+  { value: '$29', label: 'a month: paid plans start here' },
+  { value: '1 tap', label: 'to record pass or not passed at a belt test' },
+  { value: 'Free', label: 'import from any spreadsheet' },
+];
 ---
 
 <BaseLayout
@@ -66,67 +82,108 @@ const faqs = [
   description="Martial arts school software for US schools: belt testing from attendance, family accounts, a free parent app and tuition records. Free for up to 25 students."
   lang="en-US"
 >
-  <section class="bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white">
-    <div class="container-custom py-16 md:py-24 max-w-4xl">
-      <span class="badge-primary mb-6">Free for up to 25 students</span>
-      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
-        Martial arts school software for <span class="text-brand-red">belt testing, students and parents</span>
-      </h1>
-      <p class="text-xl text-gray-300 mb-8 leading-relaxed">
-        Run your school from one place: who's ready to test, who's coming to class, and which families have paid tuition. Free import from any spreadsheet.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4">
-        <a href={appLink(path, 'hero')} class="btn-primary text-lg px-8 py-4">Get started free</a>
-        <a href="/pricing/" class="btn-secondary text-lg px-8 py-4">See pricing</a>
+  <PageHero
+    eyebrow="Free for up to 25 students"
+    title="Martial arts school software for belt testing, students and parents"
+    primary={{ href: appLink(path, 'hero'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'See pricing' }}
+    note="Paid plans from $29 a month. No credit card."
+    titleSize="lg"
+  >
+    <p slot="lead">
+      Run your school from one place: who's ready to test, who's coming to class, and which families have paid tuition. Free import from any spreadsheet.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.studentsList} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.parentRsvp} phoneWidth={200} aspect="390 / 700" />
       </div>
-      <p class="mt-6 text-sm text-gray-400">Paid plans from $29 a month. No credit card.</p>
     </div>
-  </section>
+  </PageHero>
 
-  <section class="section bg-white">
+  <section class="band-white pt-10 md:pt-14">
     <div class="container-custom">
-      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-8 text-center">What a school owner gets</h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        {sections.map((s) => (
-          <div class="card">
-            <h3 class="text-xl font-bold text-brand-navy mb-2">{s.title}</h3>
-            <p class="text-gray-600">{s.text}</p>
-          </div>
-        ))}
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {heroFacts.map((fact) => <StatTile {...fact} />)}
       </div>
     </div>
   </section>
 
-  <section class="section bg-gray-50">
-    <div class="container-custom max-w-3xl">
-      <AppScreenshot
-        src="/images/app/karate-parent-portal.webp"
-        width={1200}
-        height={1700}
-        caption="The parent app: each child's belt and upcoming classes, with one-tap Attending or Not attending (demo data)"
-      />
-      <div class="text-center mt-10">
-        <a href={appLink(path, 'mid-page')} class="btn-primary">Get started free</a>
-      </div>
-    </div>
-  </section>
+  <FeatureBand tone="white">
+    <h2>What a school owner gets</h2>
+    <h3>{sections[0].title}</h3>
+    <p>{sections[0].text}</p>
 
-  <section class="section bg-white">
-    <div class="container-custom max-w-3xl">
-      <h2 class="text-3xl font-bold text-brand-navy mb-4">Made for your style</h2>
-      <p class="text-lg text-gray-600">
-        Belt systems, program groups and class types are set up your way, whether you teach karate, taekwondo, BJJ or MMA. See the pages for <a href="/karate-school-software/" class="text-brand-red hover:underline">karate schools</a>, <a href="/taekwondo-school-software/" class="text-brand-red hover:underline">taekwondo schools</a> and <a href="/bjj-gym-software/" class="text-brand-red hover:underline">BJJ academies</a>, or see <a href="/martial-arts-software/" class="text-brand-red hover:underline">every feature</a>. Moving from another system? Read the <a href="/switch/" class="text-brand-red hover:underline">switching guides</a>.
-      </p>
-    </div>
-  </section>
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame aspect="16 / 10">
+          <LoopVideo {...LOOPS.beltTest} />
+        </AppFrame>
+        <figcaption class="mt-3 text-center text-sm text-muted">Students who are ready for their next belt go straight onto the belt test.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
 
-  <FAQEnhanced faqs={faqs} title="Questions from US schools" site="beltmanager" pageUrl="https://beltmanager.com/martial-arts-school-software/" />
+  <FeatureBand tone="canvas" reverse>
+    <h3>{sections[1].title}</h3>
+    <p>{sections[1].text}</p>
 
-  <section class="section bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-center">
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.attendance} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">Attendance on your phone, already filled in from the group: tap who's there.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="white">
+    <h3>{sections[2].title}</h3>
+    <p>{sections[2].text}</p>
+
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.rsvp} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">A parent answers Attending or Not attending for each class, with a reason if their child can't make it.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="canvas" reverse>
+    <h3>{sections[3].title}</h3>
+    <p>{sections[3].text}</p>
+    <p><a href={appLink(path, 'mid-page')} class="btn-primary !text-white !no-underline">Get started free</a></p>
+
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.familyAccount} caption="A family account: the parent, the children who train and the family's sibling discount" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="white">
+    <h2>Made for your style</h2>
+    <p>
+      Belt systems, program groups and class types are set up your way, whether you teach karate, taekwondo, BJJ or MMA. See the pages for <a href="/karate-school-software/">karate schools</a>, <a href="/taekwondo-school-software/">taekwondo schools</a> and <a href="/bjj-gym-software/">BJJ academies</a>, or see <a href="/martial-arts-software/">every feature</a>. Moving from another system? Read the <a href="/switch/">switching guides</a>.
+    </p>
+
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.weeklySchedule} caption="The demo school's week: each program group's classes, with the regulars expected at each" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <section class="band-canvas py-8 md:py-12">
     <div class="container-custom">
-      <h2 class="text-3xl font-bold mb-4">Try it with your own students</h2>
-      <p class="text-lg mb-8">Free for up to 25 students. No credit card.</p>
-      <a href={appLink(path, 'footer-cta')} class="btn-secondary bg-white text-brand-red">Get started free</a>
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced faqs={faqs} title="Questions from US schools" site="beltmanager" pageUrl="https://beltmanager.com/martial-arts-school-software/" />
+      </div>
     </div>
   </section>
+
+  <CtaBand
+    title="Try it with your own students"
+    text="Free for up to 25 students. No credit card."
+    primary={{ href: appLink(path, 'footer-cta'), label: 'Get started free' }}
+  />
 </BaseLayout>
