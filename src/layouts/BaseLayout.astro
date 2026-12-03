@@ -112,11 +112,10 @@ const schemaOrg = {
         "@id": "https://beltmanager.com/#website"
       },
       ...((resolvedSchemaType === 'Article' || resolvedSchemaType === 'BlogPosting') && {
-        "author": {
-          "@type": "Person",
-          "name": author,
-          "url": "https://beltmanager.com/about/"
-        },
+        // A team byline is the company, not a person (schema.org Person is for one named individual).
+        "author": /\bteam\b/i.test(author)
+          ? { "@id": "https://beltmanager.com/#organization" }
+          : { "@type": "Person", "name": author, "url": "https://beltmanager.com/about/" },
         "publisher": {
           "@id": "https://beltmanager.com/#organization"
         }
