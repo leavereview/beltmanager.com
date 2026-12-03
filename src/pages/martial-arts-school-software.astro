@@ -1,0 +1,132 @@
+---
+// US landing page (issue #67): the page for a US school owner searching "martial arts school
+// software", "belt testing" or "tuition". US English only: school, belt testing, tuition,
+// students and parents. Rules, same as the home page:
+// - Only features that are built. US card billing is NOT available yet (coming in 2027, no
+//   firmer date), so tuition is recorded by hand. No online sign-up for belt tests.
+// - No testimonials, user counts or competitor claims. Screenshots are demo data.
+// - Prices: Free up to 25 active students; $29 / $49 / $79. Keep in step with pricing.astro.
+import { appLink } from '../utils/appLink';
+import AppScreenshot from '../components/AppScreenshot.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+
+const path = Astro.url.pathname;
+
+const sections = [
+  {
+    title: 'Belt testing that picks itself',
+    text: "Set a minimum time at each belt and a minimum number of classes. BeltManager uses attendance to show which students are ready to test. Add them to a belt test session, record pass or not passed with one tap, and a pass updates the student's belt. Families are told by email and in the parent app, and you can print a rank certificate.",
+  },
+  {
+    title: 'Attendance that fills itself',
+    text: "Put each student in a program group, like Kids Karate, once. From then on they're expected at every class that group runs. Parents answer Coming or Can't make it, and you open attendance on your phone already filled in.",
+  },
+  {
+    title: 'Students and parents in one family',
+    text: "Siblings sit under one family with their parents or guardians, so a parent with three kids signs in once and sees all three. Parents get class reminders and closure notices, and can sign waivers, in a free app for iPhone and Android.",
+  },
+  {
+    title: 'Tuition, kept straightforward',
+    text: "Each family's tuition is recorded against their account, so you can see who has paid and who is behind. US card billing is coming in 2027, with no firmer date yet. Until then, keep collecting tuition the way you do now and record payments by hand.",
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is martial arts school software?',
+    answer: "It's software that runs the daily work of a martial arts school: your student list, class schedule, attendance, belt testing and communication with parents. BeltManager is built for schools that teach karate, taekwondo, BJJ, judo, kickboxing and MMA.",
+    links: [{ text: 'All features', url: '/martial-arts-software/' }],
+  },
+  {
+    question: 'How does belt testing work in BeltManager?',
+    answer: "You set the minimum time and classes for each belt. BeltManager lists the students who meet them. You add them to a belt test session, record pass or not passed, and a pass updates their belt. Families are told by email and in the parent app. Belt test fees can be raised as a one-off invoice; online sign-up for belt tests isn't available yet.",
+    links: [{ text: 'Belt testing guide', url: '/blog/belt-testing-how-often-what-to-charge/' }],
+  },
+  {
+    question: 'Can BeltManager collect tuition by card?',
+    answer: 'Not yet for US schools. US card billing is coming in 2027, with no firmer date. Until then you record tuition payments by hand and keep your current payment method.',
+    links: [{ text: 'Pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'How much does it cost?',
+    answer: 'Free for up to 25 active students, with every feature included. Larger schools pay $29 a month (up to 75 active students), $49 (up to 150) or $79 (unlimited). Schools that join on or before March 31, 2027 are free until then, then get 50% off a paid plan for 12 months.',
+    links: [{ text: 'Pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Can I bring my students from my current software?',
+    answer: 'Yes. BeltManager imports any CSV file with names, dates of birth, parents or guardians, program group and current belt, at no cost.',
+    links: [{ text: 'Switching guides', url: '/switch/' }],
+  },
+];
+---
+
+<BaseLayout
+  title="Martial Arts School Software: Belt Testing, Tuition and Parents | BeltManager"
+  description="Martial arts school software for US schools: belt testing from attendance, family accounts, a free parent app and tuition records. Free for up to 25 students."
+  lang="en-US"
+>
+  <section class="bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white">
+    <div class="container-custom py-16 md:py-24 max-w-4xl">
+      <span class="badge-primary mb-6">Free for up to 25 students</span>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+        Martial arts school software for <span class="text-brand-red">belt testing, students and parents</span>
+      </h1>
+      <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+        Run your school from one place: who's ready to test, who's coming to class, and which families have paid tuition. Free import from any spreadsheet.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href={appLink(path, 'hero')} class="btn-primary text-lg px-8 py-4">Get started free</a>
+        <a href="/pricing/" class="btn-secondary text-lg px-8 py-4">See pricing</a>
+      </div>
+      <p class="mt-6 text-sm text-gray-400">Paid plans from $29 a month. No credit card.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-8 text-center">What a school owner gets</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        {sections.map((s) => (
+          <div class="card">
+            <h3 class="text-xl font-bold text-brand-navy mb-2">{s.title}</h3>
+            <p class="text-gray-600">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50">
+    <div class="container-custom max-w-3xl">
+      <AppScreenshot
+        src="/images/app/karate-parent-portal.webp"
+        width={1200}
+        height={1700}
+        caption="The parent app: each child's belt and upcoming classes, with one-tap Attending or Not attending (demo data)"
+      />
+      <div class="text-center mt-10">
+        <a href={appLink(path, 'mid-page')} class="btn-primary">Get started free</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-3xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-4">Made for your style</h2>
+      <p class="text-lg text-gray-600">
+        Belt systems, program groups and class types are set up your way, whether you teach karate, taekwondo, BJJ or MMA. See the pages for <a href="/karate-school-software/" class="text-brand-red hover:underline">karate schools</a>, <a href="/taekwondo-school-software/" class="text-brand-red hover:underline">taekwondo schools</a> and <a href="/bjj-gym-software/" class="text-brand-red hover:underline">BJJ academies</a>, or see <a href="/martial-arts-software/" class="text-brand-red hover:underline">every feature</a>. Moving from another system? Read the <a href="/switch/" class="text-brand-red hover:underline">switching guides</a>.
+      </p>
+    </div>
+  </section>
+
+  <FAQEnhanced faqs={faqs} title="Questions from US schools" site="beltmanager" pageUrl="https://beltmanager.com/martial-arts-school-software/" />
+
+  <section class="section bg-gradient-to-r from-brand-red to-brand-red-dark text-white text-center">
+    <div class="container-custom">
+      <h2 class="text-3xl font-bold mb-4">Try it with your own students</h2>
+      <p class="text-lg mb-8">Free for up to 25 students. No credit card.</p>
+      <a href={appLink(path, 'footer-cta')} class="btn-secondary bg-white text-brand-red">Get started free</a>
+    </div>
+  </section>
+</BaseLayout>
