@@ -152,7 +152,9 @@ const planTiles = [
       BeltManager is <a href="/martial-arts-software/">martial arts software</a>, so it starts from the school side and handles the schedule and attendance that both groups need. If your gym also teaches grappling or runs a full MMA program, see the <a href="/mma-gym-software/">MMA gym software</a> page.
     </p>
 
-    {/* No visual until the students list is captured (see screens.ts). */}
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.studentsList} caption="Everyone in one list, with their level, groups, parent or guardian and who is ready to test (the demo school's students)" class="!my-0" />
+    </Fragment>
   </FeatureBand>
 
   <PhotoBand name="kickboxing-padwork" alt="A kickboxer throws a roundhouse kick into Thai pads held by a coach" position="50% 50%" />
@@ -204,7 +206,9 @@ const planTiles = [
       The <a href="/martial-arts-scheduling-software/">scheduling software</a> page covers the schedule in more detail.
     </p>
 
-    {/* No visual until the weekly schedule is captured (see screens.ts). */}
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.weeklySchedule} caption="A week of classes with the regulars expected at each, sparring and open mat included (the demo school's schedule)" class="!my-0" />
+    </Fragment>
   </FeatureBand>
 
   <section class="section band-canvas">

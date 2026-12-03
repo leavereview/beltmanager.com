@@ -7,6 +7,7 @@ import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import PageHero from '../components/visual/PageHero.astro';
 import AppFrame from '../components/visual/AppFrame.astro';
+import AppScreenshot from '../components/AppScreenshot.astro';
 import LoopVideo from '../components/visual/LoopVideo.astro';
 import StatTile from '../components/visual/StatTile.astro';
 import FeatureBand from '../components/visual/FeatureBand.astro';
@@ -225,7 +226,14 @@ const heroFacts = [
       You can also switch on class-day reminders, sent by email and as a push notification in the parent app a few hours before the class starts. BeltManager doesn't send text messages.
     </p>
 
-    {/* No visual until the parent portal's RSVP screen is captured (see screens.ts). */}
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.rsvp} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">A parent answers for each class. Can't make it? They pick a reason, and you see it on the class.</figcaption>
+      </figure>
+    </Fragment>
   </FeatureBand>
 
   <FeatureBand tone="white">
@@ -248,6 +256,10 @@ const heroFacts = [
     <p>
       Your insurer cares how many students each instructor is responsible for, and how many of your students are insured. BeltManager warns you when a class goes over your instructor-to-student ratio, and the compliance report shows both figures. Staff can have their own sign-in as head instructor, assistant or front desk.
     </p>
+
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.weeklySchedule} caption="A week of classes, each showing how many regulars are expected before anyone has to book" class="!my-0" />
+    </Fragment>
   </FeatureBand>
 
   <FeatureBand tone="canvas" reverse>
