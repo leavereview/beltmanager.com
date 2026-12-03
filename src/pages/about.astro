@@ -1,5 +1,5 @@
 ---
-// About page — the company and team, with a short founder section (no employment history beyond the company's own products)
+// About page — the company and team, with a short founder section (no employment history beyond the company's own products, no personal LinkedIn)
 import { appLink } from '../utils/appLink';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -13,7 +13,7 @@ const founderSchema = {
   "url": "https://beltmanager.com/about/",
   "image": "https://beltmanager.com/images/about-founder-480.jpg",
   "sameAs": [
-    "https://www.linkedin.com/in/johnpowellpm/"
+    "https://find-and-update.company-information.service.gov.uk/officers/hQdVgD6EdhOag0tKPBRO9dImZBI/appointments"
   ],
   "alumniOf": {
     "@type": "CollegeOrUniversity",
@@ -125,14 +125,6 @@ const organizationSchema = {
               </p>
               <p>
                 Before BeltManager, John built and sold RevelationPets, and he also runs PetCare.Software. BeltManager applies what those years taught him about small service businesses to martial arts schools.
-              </p>
-              <p>
-                <a
-                  href="https://www.linkedin.com/in/johnpowellpm/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-brand-red hover:text-brand-red-dark font-medium"
-                >John on LinkedIn</a>
               </p>
             </div>
           </div>
