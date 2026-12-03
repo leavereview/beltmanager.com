@@ -1,8 +1,41 @@
 ---
-// About page — company/team focused (no individual bio)
+// About page — the company and team, with a short founder section (no employment history beyond the company's own products)
 import { appLink } from '../utils/appLink';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const founderSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://beltmanager.com/about/#founder",
+  "name": "John Powell",
+  "jobTitle": "Founder",
+  "url": "https://beltmanager.com/about/",
+  "image": "https://beltmanager.com/images/about-founder-480.jpg",
+  "sameAs": [
+    "https://www.linkedin.com/in/johnpowellpm/"
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Winchester"
+  },
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "First Class Honours Degree in Software Engineering",
+    "credentialCategory": "degree"
+  },
+  "worksFor": {
+    "@type": "Organization",
+    "name": "JOHN POWELL LTD",
+    "url": "https://beltmanager.com"
+  },
+  "knowsAbout": [
+    "Martial arts school management software",
+    "SaaS development",
+    "Software engineering",
+    "Service business operations"
+  ]
+};
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -20,6 +53,7 @@ const organizationSchema = {
     "postalCode": "EC1V 2NX",
     "addressCountry": "GB"
   },
+  "founder": { "@id": "https://beltmanager.com/about/#founder" },
   "sameAs": [
     "https://find-and-update.company-information.service.gov.uk/company/05408918"
   ]
@@ -28,9 +62,10 @@ const organizationSchema = {
 
 <BaseLayout
   title="About BeltManager"
-  description="BeltManager is built by the UK software team behind RevelationPets. Learn who we are, what we build for martial arts schools and how to reach us."
+  description="Built by founder John Powell and the UK team behind RevelationPets. Meet the team, see what we build for martial arts schools and how to reach us."
 >
   <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} is:inline />
+  <script type="application/ld+json" set:html={JSON.stringify(founderSchema)} is:inline />
 
   <div class="bg-gray-100 py-3">
     <div class="container-custom">
@@ -68,6 +103,38 @@ const organizationSchema = {
             <p>
               Over that time we learned what small service businesses actually need from software: simple scheduling, reminders that cut no-shows, records that are easy to find, and a supplier that answers when you ask for something. We are applying the same approach to martial arts.
             </p>
+          </div>
+        </div>
+
+        <!-- Founder -->
+        <div id="founder" class="mb-16">
+          <h2 class="text-3xl font-bold text-brand-navy mb-6">Who's behind BeltManager</h2>
+          <div class="flex flex-col sm:flex-row gap-8 items-start">
+            <img
+              src="/images/about-founder-480.jpg"
+              alt="John Powell, founder of BeltManager"
+              width="467"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="w-40 h-40 rounded-2xl object-cover shadow-md flex-shrink-0"
+            />
+            <div class="space-y-4 text-gray-600 text-lg leading-relaxed">
+              <p>
+                <strong class="text-brand-navy">John Powell</strong> founded BeltManager. He has a First Class Honours degree in Software Engineering from the University of Winchester, and his company, JOHN POWELL LTD, has been building software since 2005.
+              </p>
+              <p>
+                Before BeltManager, John built and sold RevelationPets, and he also runs PetCare.Software. BeltManager applies what those years taught him about small service businesses to martial arts schools.
+              </p>
+              <p>
+                <a
+                  href="https://www.linkedin.com/in/johnpowellpm/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-brand-red hover:text-brand-red-dark font-medium"
+                >John on LinkedIn</a>
+              </p>
+            </div>
           </div>
         </div>
 
