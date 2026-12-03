@@ -21,7 +21,7 @@ const comparisonRows = [
   { label: 'Automated recurring billing', values: ['US card billing coming in 2027', true] },
   { label: 'Attendance tracking', values: [true, true] },
   { label: 'Member / parent portal', values: [true, true] },
-  { label: 'Retail & point of sale', values: [false, true] },
+  { label: 'Retail & point of sale', values: ['Simple shop, no stock tracking', true] },
   { label: 'Workout / WOD tracking', values: [false, true] },
   { label: 'Prices in USD and GBP', values: [true, false], highlight: true },
   { label: 'Breadth of platform', values: ['Focused on dojos', 'Very broad'] },
@@ -38,7 +38,7 @@ const faqItems = [
   {
     question: 'Is BeltManager better than Zen Planner?',
     answer:
-      'They are aimed at different schools. Zen Planner is a very broad platform covering gyms, boxes and martial arts academies, with retail, point of sale and workout tracking that BeltManager does not have. It is also long established. BeltManager is narrower on purpose: it does dojo management, and it has a free plan for up to 25 students with self-serve sign-up. If you need retail and POS in the same system, Zen Planner wins outright. If you want dojo software rather than gym software, we think we fit better.',
+      'They are aimed at different schools. Zen Planner is a very broad platform covering gyms, boxes and martial arts academies, with full retail (including stock), point of sale and workout tracking that BeltManager does not have. It is also long established. BeltManager is narrower on purpose: it does dojo management, and it has a free plan for up to 25 students with self-serve sign-up. If you need full retail and stock control in the same system, Zen Planner wins outright. If you want dojo software rather than gym software, we think we fit better.',
     links: [{ text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }],
   },
   {
@@ -167,7 +167,7 @@ const schemaMarkup = {
 
       <h2 class="text-3xl font-bold text-brand-navy mb-6">Where Zen Planner genuinely wins</h2>
       <p class="text-gray-700 mb-4">
-        <strong>Retail and point of sale.</strong> If you sell gis, gloves, pads or club merchandise, having stock and sales in the same system as memberships is real value. BeltManager has none of this and is not building it.
+        <strong>Retail and point of sale.</strong> If you sell gis, gloves, pads or club merchandise, having stock and sales in the same system as memberships is real value. BeltManager has a simple shop that puts each sale on the family's invoice, but it doesn't track stock.
       </p>
       <p class="text-gray-700 mb-4">
         <strong>Workout and WOD tracking.</strong> For academies running conditioning programs alongside martial arts, Zen Planner handles both. BeltManager assumes you are running classes and belt tests.

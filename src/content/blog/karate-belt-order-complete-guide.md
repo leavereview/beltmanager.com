@@ -2,8 +2,8 @@
 title: "Karate Belt Order Guide"
 description: "Karate belt progression explained: color meanings, testing requirements, typical timelines, and style variations. White to black belt in 3-5 years."
 date: "2026-01-06"
-image: "/images/black-white-portrait-athlete-participating-olympic-championship-sports.jpg"
-imageAlt: "Karate athlete in traditional white gi demonstrating martial arts stance during competition, representing progression through belt ranks"
+image: "/images/photos/belt-rack.jpg"
+imageAlt: "Martial arts belts hanging on a wooden rack in order: white, yellow, orange, green, blue, purple, brown and black"
 tags: ["Karate", "Belts"]
 author: "BeltManager Team"
 faqs:

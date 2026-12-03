@@ -1,0 +1,30 @@
+---
+/**
+ * A section title in the app's style: an eyebrow with a short belt band, the H2 in Archivo 900
+ * capitals (CSS only, the HTML text is unchanged) and an optional intro. Replaces the old
+ * pill + centred heading + underline block.
+ */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  align?: 'left' | 'center';
+  size?: 'lg' | 'md';
+  /** On ink backgrounds. */
+  dark?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { title, eyebrow, align = 'left', size = 'lg', dark = false, id, class: className = '' } = Astro.props;
+const hasIntro = Astro.slots.has('default');
+---
+
+<div class:list={['mb-10 md:mb-12', align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl', className]}>
+  {eyebrow && <p class:list={['eyebrow mb-4', dark && 'eyebrow-on-dark', align === 'center' && 'justify-center']}>{eyebrow}</p>}
+  <h2 id={id} class:list={[size === 'lg' ? 'title-display-lg' : 'title-display-md', dark && '!text-white']}>{title}</h2>
+  {hasIntro && (
+    <div class:list={['mt-5 text-lg leading-relaxed', dark ? 'text-gray-300' : 'text-muted']}>
+      <slot />
+    </div>
+  )}
+</div>

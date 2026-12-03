@@ -5,6 +5,13 @@ import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
 import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
 
 const comparisonData = [
   {
@@ -80,7 +87,7 @@ const faqItems = [
   },
   {
     question: "Can students book their own classes?",
-    answer: "Not as open booking. Families see their child's classes for the next two weeks in the parent portal or the free iPhone app, answer whether they're coming and can add the classes to their phone's calendar.",
+    answer: "Not as open booking. Families see their child's classes for the next two weeks in the parent portal or the free iPhone and Android app, answer whether they're coming and can add the classes to their phone's calendar.",
     links: [
       { text: 'Dojo management', url: '/dojo-management-software/' },
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }
@@ -140,174 +147,172 @@ const breadcrumbItems = [
   { label: 'Home', url: 'https://beltmanager.com/' },
   { label: 'Scheduling Software', url: 'https://beltmanager.com/martial-arts-scheduling-software/' }
 ];
+
+// Product facts only (prices and limits from /pricing/), never results or user counts.
+const heroFacts = [
+  { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
+  { value: '$29', label: 'a month: paid plans start here' },
+  { value: 'Once', label: 'students join a group once and are expected at every class' },
+  { value: '1 tap', label: 'for families to say Coming or Can’t make it' },
+];
+
 ---
 
 <BaseLayout
   title="Martial Arts Class Scheduling Software"
   description="A weekly schedule where students join a group once, families RSVP in one tap and reminders go automatically. Free for up to 25 students. Paid from $29 a month."
 >
-  <BreadcrumbsEnhanced site="beltmanager" items={breadcrumbItems} />
+  <PageHero
+    eyebrow="Complete Guide to Scheduling Software"
+    title="Martial Arts Scheduling Software"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+  >
+    <BreadcrumbsEnhanced slot="breadcrumbs" site="beltmanager" items={breadcrumbItems} contained={false} />
+    <p slot="lead">
+      Students join a group once and every class knows who's coming. Families RSVP in one tap, reminders and closure notices go out automatically, and you take attendance on your phone.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.parentApp} phoneWidth={200} />
+      </div>
+    </div>
+  </PageHero>
 
-  <section class="section bg-white">
+  <section class="band-white pt-10 md:pt-14">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block bg-brand-50 text-brand-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-          Complete Guide to Scheduling Software
-        </span>
-        <h1 class="text-4xl md:text-5xl font-bold text-navy mb-6">
-          Martial Arts Scheduling Software
-        </h1>
-        <p class="text-xl text-gray-600 mb-8">
-          Students join a group once and every class knows who's coming. Families RSVP in one tap, reminders and closure notices go out automatically, and you take attendance on your phone.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary">Get started free</a>
-          <a href="/pricing/" class="btn-secondary">View Pricing</a>
-        </div>
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {heroFacts.map((fact) => <StatTile {...fact} />)}
       </div>
     </div>
   </section>
 
-  <FeaturedAnswer question="What is martial arts scheduling software?">
-    Martial arts scheduling software runs a school's weekly schedule: recurring classes, who belongs in each group, term dates and closures, reminders to families and attendance. In BeltManager, students join a group once and are expected at every class, families answer Coming or Can't make it in one tap, and reminders go out by email and app push.
-  </FeaturedAnswer>
+  <FeatureBand tone="white">
+    <FeaturedAnswer question="What is martial arts scheduling software?" contained={false} className="!mt-0">
+      Martial arts scheduling software runs a school's weekly schedule: recurring classes, who belongs in each group, term dates and closures, reminders to families and attendance. In BeltManager, students join a group once and are expected at every class, families answer Coming or Can't make it in one tap, and reminders go out by email and app push.
+    </FeaturedAnswer>
 
-  <section class="section bg-white">
+    <h2>Why Martial Arts Schools Need Specialized Scheduling</h2>
+    <p>
+      A martial arts schedule isn't a gym's open booking calendar. Most of your students train in the same group every week: the Monday and Wednesday kids' class, the adult beginners, the squad. What you need to know before each class is simple: who should be here, who isn't coming, and whether you have enough instructors on the mat for the numbers.
+    </p>
+    <p>
+      Paper attendance sheets and group chats answer those questions badly. Names get missed, parents message at the last minute, and you only find out who was absent when you count heads. BeltManager is built around the way dojos already run.
+    </p>
+
+    <h2>Join a Group Once, Expected at Every Class</h2>
+    <p>
+      Add a student to a group once and they are a regular. Every class of that group already knows who is coming, so attendance fills itself. You open the class on your phone and tap who's there. Walk-ins can be added on the spot, and attendance keeps working if the hall's signal drops.
+    </p>
+
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame device="phone" phoneWidth={290}>
+          <LoopVideo {...LOOPS.attendance} />
+        </AppFrame>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-muted">Attendance on your phone: the class list is already filled in from the group, so you tap who's there.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="canvas" reverse>
+    <h2>One-Tap RSVP and Reminders</h2>
+    <p>
+      The evening before class, BeltManager can ask families whether their child is coming. They answer Coming or Can't make it in one tap from the email, the parent portal or the free iPhone and Android app, and give a reason if they can't make it. You see the answers on the class before you arrive.
+    </p>
+    <p>
+      You can also switch on class-day reminders, sent by email and as a push notification in the parent app a few hours before the class starts. BeltManager doesn't send text messages.
+    </p>
+
+    {/* No visual until the parent portal's RSVP screen is captured (see screens.ts). */}
+  </FeatureBand>
+
+  <FeatureBand tone="white">
+    <h2>Recurring Schedule, Venues and Rooms</h2>
+    <p>
+      Set each class to run on the same days and time every week, at a venue and room. BeltManager creates each week's classes for you. Run as many venues and rooms as you like at no extra cost, and filter the dashboard by venue.
+    </p>
+
+    <h2>Term Dates, Closures and Automatic Notices</h2>
+    <p>
+      Add your term dates and closed periods once, and classes in those weeks don't run. When you cancel or move a class, or close for a public holiday, the families affected get a notice automatically by email and in the parent app.
+    </p>
+
+    <h2>Belt and Age Ranges per Group</h2>
+    <p>
+      Give a group an age range and a minimum and maximum belt. When you add a student who sits outside the range, BeltManager names them and their belt and asks you to confirm. It's a warning rather than a lock, so you can still move a strong student up early.
+    </p>
+
+    <h2>Instructor Ratios and Insurance</h2>
+    <p>
+      Your insurer cares how many students each instructor is responsible for, and how many of your students are insured. BeltManager warns you when a class goes over your instructor-to-student ratio, and the compliance report shows both figures. Staff can have their own sign-in as head instructor, assistant or front desk.
+    </p>
+  </FeatureBand>
+
+  <FeatureBand tone="canvas" reverse>
+    <h2>Families: Every Child in One Place</h2>
+    <p>
+      Parents sign in once and see each child's belt and their classes for the next two weeks, with one-tap attending or not attending. They can subscribe to a calendar feed so classes appear in their phone's calendar, and the free iPhone and Android app sends push notifications for reminders and notices.
+    </p>
+
+    <h2>Belt Tests and Events</h2>
+    <p>
+      Belt tests, tournaments, seminars and socials sit alongside the weekly schedule. Attendance feeds testing eligibility, so BeltManager can show who is ready to test based on time at their belt and sessions attended.
+    </p>
+
+    <Fragment slot="visual">
+      <AppFrame {...SCREENS.familyAccount} />
+      <AppFrame {...SCREENS.beltTest} />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="white">
+    <h2>Attendance Reporting</h2>
+    <p>
+      The attendance report shows attendance by class and by student, and exports to CSV. A retention list flags students who have missed their recent group classes (the last three, by default), so you can get in touch before they drift away. Lesson plans and per-student notes can be kept against each class.
+    </p>
+
+    <h2>What BeltManager Doesn't Do Yet</h2>
+    <p>
+      We'd rather you know before you sign up. BeltManager doesn't offer open class booking, private lessons or lesson packages, instructor availability calendars, or text-message reminders.
+    </p>
+
+    <h2>Getting Started with BeltManager Scheduling</h2>
+    <p>
+      Sign up, add your classes, venues and term dates, add your students (or send us your list and we'll help import it) and put them in their groups. Your first attendance sheet is ready as soon as the first class comes round.
+    </p>
+  </FeatureBand>
+
+  <section class="band-canvas py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
-        <h2>Why Martial Arts Schools Need Specialized Scheduling</h2>
-        <p>
-          A martial arts schedule isn't a gym's open booking calendar. Most of your students train in the same group every week: the Monday and Wednesday kids' class, the adult beginners, the squad. What you need to know before each class is simple: who should be here, who isn't coming, and whether you have enough instructors on the mat for the numbers.
-        </p>
-        <p>
-          Paper attendance sheets and group chats answer those questions badly. Names get missed, parents message at the last minute, and you only find out who was absent when you count heads. BeltManager is built around the way dojos already run.
-        </p>
-
-        <h2>Join a Group Once, Expected at Every Class</h2>
-        <p>
-          Add a student to a group once and they are a regular. Every class of that group already knows who is coming, so attendance fills itself. You open the class on your phone and tap who's there. Walk-ins can be added on the spot, and attendance keeps working if the hall's signal drops.
-        </p>
-
-        <h2>One-Tap RSVP and Reminders</h2>
-        <p>
-          The evening before class, BeltManager can ask families whether their child is coming. They answer Coming or Can't make it in one tap from the email, the parent portal or the free iPhone app, and give a reason if they can't make it. You see the answers on the class before you arrive.
-        </p>
-        <p>
-          You can also switch on class-day reminders, sent by email and as a push notification in the parent app a few hours before the class starts. BeltManager doesn't send text messages.
-        </p>
-
-        <h2>Recurring Schedule, Venues and Rooms</h2>
-        <p>
-          Set each class to run on the same days and time every week, at a venue and room. BeltManager creates each week's classes for you. Run as many venues and rooms as you like at no extra cost, and filter the dashboard by venue.
-        </p>
-
-        <h2>Term Dates, Closures and Automatic Notices</h2>
-        <p>
-          Add your term dates and closed periods once, and classes in those weeks don't run. When you cancel or move a class, or close for a public holiday, the families affected get a notice automatically by email and in the parent app.
-        </p>
-
-        <h2>Belt and Age Ranges per Group</h2>
-        <p>
-          Give a group an age range and a minimum and maximum belt. When you add a student who sits outside the range, BeltManager names them and their belt and asks you to confirm. It's a warning rather than a lock, so you can still move a strong student up early.
-        </p>
-
-        <h2>Instructor Ratios and Insurance</h2>
-        <p>
-          Your insurer cares how many students each instructor is responsible for, and how many of your students are insured. BeltManager warns you when a class goes over your instructor-to-student ratio, and the compliance report shows both figures. Staff can have their own sign-in as head instructor, assistant or front desk.
-        </p>
-
-        <h2>Families: Every Child in One Place</h2>
-        <p>
-          Parents sign in once and see each child's belt and their classes for the next two weeks, with one-tap attending or not attending. They can subscribe to a calendar feed so classes appear in their phone's calendar, and the free iPhone app sends push notifications for reminders and notices.
-        </p>
-
-        <h2>Belt Tests and Events</h2>
-        <p>
-          Belt tests, tournaments, seminars and socials sit alongside the weekly schedule. Attendance feeds testing eligibility, so BeltManager can show who is ready to test based on time at their belt and sessions attended.
-        </p>
-
-        <h2>Attendance Reporting</h2>
-        <p>
-          The attendance report shows attendance by class and by student, and exports to CSV. A retention list flags students who have missed their recent group classes (the last three, by default), so you can get in touch before they drift away. Lesson plans and per-student notes can be kept against each class.
-        </p>
-
-        <h2>What BeltManager Doesn't Do Yet</h2>
-        <p>
-          We'd rather you know before you sign up. BeltManager doesn't offer open class booking, private lessons or lesson packages, instructor availability calendars, or text-message reminders.
-        </p>
-
-        <h2>Getting Started with BeltManager Scheduling</h2>
-        <p>
-          Sign up, add your classes, venues and term dates, add your students (or send us your list and we'll help import it) and put them in their groups. Your first attendance sheet is ready as soon as the first class comes round.
-        </p>
+      <div class="mx-auto max-w-5xl">
+        <ComparisonTable
+          title="Martial Arts Scheduling vs General Booking vs Manual Tracking"
+          headers={['BeltManager (Martial Arts-Specific)', 'Generic Booking Tools', 'Spreadsheets/Paper']}
+          rows={comparisonData}
+        />
       </div>
     </div>
   </section>
 
-  <ComparisonTable
-    title="Martial Arts Scheduling vs General Booking vs Manual Tracking"
-    headers={['BeltManager (Martial Arts-Specific)', 'Generic Booking Tools', 'Spreadsheets/Paper']}
-    rows={comparisonData}
+  <section class="band-white py-8 md:py-12">
+    <div class="container-custom">
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/martial-arts-scheduling-software/"
+          title="Frequently Asked Questions About Martial Arts Scheduling Software"
+          faqs={faqItems}
+        />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Ready to Stop Chasing Who's Coming?"
+    text="Attendance that fills itself, one-tap RSVPs and automatic closure notices. Free for up to 25 students. Paid plans from $29 a month. Get started free today."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
   />
-
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/martial-arts-scheduling-software/"
-    title="Frequently Asked Questions About Martial Arts Scheduling Software"
-    faqs={faqItems}
-  />
-
-  <section class="section bg-navy text-white">
-    <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">
-          Ready to Stop Chasing Who's Coming?
-        </h2>
-        <p class="text-xl mb-8 text-gray-300">
-          Attendance that fills itself, one-tap RSVPs and automatic closure notices. Free for up to 25 students. Paid plans from $29 a month. Get started free today.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary">Get started free</a>
-          <a href="/pricing/" class="btn-secondary bg-white text-navy hover:bg-gray-100">View Pricing</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  @media (min-width: 768px) {
-    .section {
-      padding: 6rem 0;
-    }
-  }
-
-  .prose {
-    color: #14161F;
-  }
-
-  .prose h2 {
-    color: #14161F;
-    font-weight: 700;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.25rem;
-    line-height: 1.75;
-  }
-
-  .prose a {
-    color: #C0420B;
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-</style>

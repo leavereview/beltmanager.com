@@ -5,6 +5,19 @@ import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
+import AppScreenshot from '../components/AppScreenshot.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import LoopVideo from '../components/visual/LoopVideo.astro';
+import BeltProgression from '../components/visual/BeltProgression.astro';
+import BeltChip from '../components/visual/BeltChip.astro';
+import BeltLadder from '../components/visual/BeltLadder.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import PhotoBand from '../components/visual/PhotoBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS, LOOPS } from '../components/visual/screens';
+import { BJJ_LADDER, READY_BJJ } from '../components/visual/ladders';
 
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -64,7 +77,7 @@ const faqItems = [
   },
   {
     question: 'Can families follow progress from their phones?',
-    answer: 'Yes. Parents use the parent portal or the free iPhone app to see each child\'s belt and upcoming classes, answer whether they are coming, and get push notifications for reminders, promotions and achievements.',
+    answer: 'Yes. Parents use the parent portal or the free iPhone and Android app to see each child\'s belt and upcoming classes, answer whether they are coming, and get push notifications for reminders, promotions and achievements.',
     links: [
       { text: 'Member portal features', url: '/martial-arts-software/' }
     ]
@@ -105,234 +118,286 @@ const comparisonData = [
   title="BJJ Gym Software"
   description="BJJ academy software with IBJJF belt and stripe tracking, belt tests, attendance and a free parent app. Free for up to 25 students. Paid plans from $29 a month."
 >
-  <div class="container-custom">
-    <BreadcrumbsEnhanced items={breadcrumbs} site="beltmanager" />
-  </div>
-
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="container-custom">
-      <span class="badge-primary">Complete Guide</span>
-      <h1 class="hero-title">BJJ Gym Software</h1>
-      <p class="hero-description">
-        Management software for Brazilian Jiu-Jitsu academies. IBJJF belt tracking, stripe management,
-        belt tests, attendance and member management built specifically for BJJ schools.
-      </p>
+  <PageHero
+    eyebrow="Complete Guide"
+    title="BJJ Gym Software"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card"
+  >
+    <BreadcrumbsEnhanced slot="breadcrumbs" items={breadcrumbs} site="beltmanager" contained={false} />
+    <p slot="lead">
+      Management software for Brazilian Jiu-Jitsu academies. IBJJF belt tracking, stripe management,
+      belt tests, attendance and member management built specifically for BJJ schools.
+    </p>
+    <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
+      <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
+      <div class="absolute bottom-0 right-0 w-[34%] max-w-[190px] lg:-right-2">
+        <AppFrame {...SCREENS.attendancePhone} phoneWidth={200} />
+      </div>
+      <BeltChip pill belt="blue" stripes={2} class="absolute -top-4 right-4 hidden sm:inline-flex" />
     </div>
-  </section>
+  </PageHero>
 
-  <!-- Main Content -->
-  <article class="content-section">
+  <FeatureBand tone="white" class="!pt-10 md:!pt-14">
+    <FeaturedAnswer question="What is BJJ gym software?" contained={false} className="!mt-0">
+      BJJ gym software is a specialized management platform designed for Brazilian Jiu-Jitsu academies.
+      It handles student databases with IBJJF belt tracking, stripe management, class scheduling,
+      competition achievements, belt tests and attendance, specifically tailored for BJJ instruction
+      rather than generic gym management.
+    </FeaturedAnswer>
+
+    <h2>The Complete Management Platform for BJJ Academies</h2>
+
+    <p>
+      Running a Brazilian Jiu-Jitsu academy involves unique challenges that generic gym software simply cannot address.
+      From tracking stripe promotions through the intricate IBJJF belt system to
+      running open mat alongside structured classes—BJJ schools need purpose-built technology.
+    </p>
+
+    <p>
+      This comprehensive guide examines everything you need to know about BJJ gym management software: the essential
+      features for BJJ-specific operations, how belt progression tracking works, pricing considerations, and how to
+      choose the right platform for your academy.
+    </p>
+
+    <p><strong>Why BJJ-Specific Software Matters:</strong></p>
+
+    <ul>
+      <li>Generic gym software doesn't understand gi vs. no-gi class distinctions</li>
+      <li>Standard systems can't show who is ready for their next stripe</li>
+      <li>Standard systems can't track IBJJF stripe promotions</li>
+      <li>General platforms don't handle multiple class types (fundamentals, advanced, drilling, competition)</li>
+    </ul>
+
+    <Fragment slot="visual">
+      <BeltProgression title="Ready for their next belt" rows={READY_BJJ} />
+      <AppScreenshot {...SCREENS.studentProfile} caption="Readiness for the next belt: days at the current belt, classes since the last promotion and techniques ready" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <PhotoBand name="bjj-adults-rolling" alt="Two adults in blue and white gis training at a jiu-jitsu academy" position="50% 55%" />
+
+  <FeatureBand tone="canvas">
+    <h2>Essential Features for BJJ Academies</h2>
+
+    <h3>1. IBJJF-Compliant Belt System</h3>
+
+    <p>
+      The International Brazilian Jiu-Jitsu Federation (IBJJF) defines specific progression paths for adults and children.
+      Your software must support:
+    </p>
+
+    <p><strong>Adult Belt Progression:</strong></p>
+    <ul>
+      <li>White → Blue → Purple → Brown → Black</li>
+      <li>4 stripes per belt (except black belt)</li>
+      <li>Minimum time-in-rank requirements</li>
+      <li>Age restrictions for certain promotions</li>
+    </ul>
+
+    <p><strong>Children's Belt System:</strong></p>
+    <ul>
+      <li>White → Gray → Yellow → Orange → Green</li>
+      <li>Transition to adult system at age 16</li>
+      <li>Different stripe requirements</li>
+    </ul>
+
+    <h3>2. Stripe Management</h3>
+
+    <p>Unlike other martial arts, BJJ uses stripes to mark incremental progress between belt colors:</p>
+
+    <ul>
+      <li>Track individual stripe awards with dates</li>
+      <li>A ready-to-test list when students meet your minimums</li>
+      <li>Visual stripe displays on the belt badge</li>
+      <li>Notes on each promotion</li>
+      <li>Promotion notices to families by email and app push</li>
+    </ul>
+
+    <h3>3. Class Type Management</h3>
+
+    <p>BJJ academies typically offer multiple class formats:</p>
+
+    <ul>
+      <li><strong>Fundamentals Classes:</strong> Basic techniques for white/blue belts</li>
+      <li><strong>Advanced Classes:</strong> Complex techniques for purple+ belts</li>
+      <li><strong>Competition Training:</strong> Intense sparring and strategy</li>
+      <li><strong>Open Mat:</strong> Unstructured training time</li>
+      <li><strong>Drilling Sessions:</strong> Technique repetition focus</li>
+      <li><strong>No-Gi Classes:</strong> Training without traditional gi</li>
+      <li><strong>Kids Classes:</strong> Age-specific programs</li>
+    </ul>
+
+    <p>In BeltManager:</p>
+    <ul>
+      <li>Each class type is its own group with a weekly schedule</li>
+      <li>Each group can have a belt range and an age range (BeltManager warns you before adding a student outside it)</li>
+      <li>Gi and no-gi classes are separate groups</li>
+      <li>Students join a group once and are expected at every session</li>
+    </ul>
+
+    <h3>4. Competitions and Events</h3>
+
+    <p>For academies with competitive athletes:</p>
+
+    <ul>
+      <li>Run your competition team as its own class group</li>
+      <li>List tournaments and seminars as events</li>
+      <li>Record results such as medals as achievements and patches</li>
+      <li>Families are told about each achievement by email and app push</li>
+    </ul>
+
+    <p>
+      BeltManager does not track weight classes, win/loss records, submissions or IBJJF ranking points, and it does
+      not schedule private lessons or lesson packages yet.
+    </p>
+
+    <Fragment slot="visual">
+      <BeltLadder title="A BJJ belt ladder" rungs={BJJ_LADDER} />
+    </Fragment>
+  </FeatureBand>
+
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="prose">
-        <FeaturedAnswer question="What is BJJ gym software?">
-          BJJ gym software is a specialized management platform designed for Brazilian Jiu-Jitsu academies.
-          It handles student databases with IBJJF belt tracking, stripe management, class scheduling,
-          competition achievements, belt tests and attendance, specifically tailored for BJJ instruction
-          rather than generic gym management.
-        </FeaturedAnswer>
-
-        <h2>The Complete Management Platform for BJJ Academies</h2>
-
-        <p>
-          Running a Brazilian Jiu-Jitsu academy involves unique challenges that generic gym software simply cannot address.
-          From tracking stripe promotions through the intricate IBJJF belt system to
-          running open mat alongside structured classes—BJJ schools need purpose-built technology.
-        </p>
-
-        <p>
-          This comprehensive guide examines everything you need to know about BJJ gym management software: the essential
-          features for BJJ-specific operations, how belt progression tracking works, pricing considerations, and how to
-          choose the right platform for your academy.
-        </p>
-
-        <p><strong>Why BJJ-Specific Software Matters:</strong></p>
-
-        <ul>
-          <li>Generic gym software doesn't understand gi vs. no-gi class distinctions</li>
-          <li>Standard systems can't show who is ready for their next stripe</li>
-          <li>Standard systems can't track IBJJF stripe promotions</li>
-          <li>General platforms don't handle multiple class types (fundamentals, advanced, drilling, competition)</li>
-        </ul>
-
-        <h2>Essential Features for BJJ Academies</h2>
-
-        <h3>1. IBJJF-Compliant Belt System</h3>
-
-        <p>
-          The International Brazilian Jiu-Jitsu Federation (IBJJF) defines specific progression paths for adults and children.
-          Your software must support:
-        </p>
-
-        <p><strong>Adult Belt Progression:</strong></p>
-        <ul>
-          <li>White → Blue → Purple → Brown → Black</li>
-          <li>4 stripes per belt (except black belt)</li>
-          <li>Minimum time-in-rank requirements</li>
-          <li>Age restrictions for certain promotions</li>
-        </ul>
-
-        <p><strong>Children's Belt System:</strong></p>
-        <ul>
-          <li>White → Gray → Yellow → Orange → Green</li>
-          <li>Transition to adult system at age 16</li>
-          <li>Different stripe requirements</li>
-        </ul>
-
-        <h3>2. Stripe Management</h3>
-
-        <p>Unlike other martial arts, BJJ uses stripes to mark incremental progress between belt colors:</p>
-
-        <ul>
-          <li>Track individual stripe awards with dates</li>
-          <li>A ready-to-test list when students meet your minimums</li>
-          <li>Visual stripe displays on the belt badge</li>
-          <li>Notes on each promotion</li>
-          <li>Promotion notices to families by email and app push</li>
-        </ul>
-
-        <h3>3. Class Type Management</h3>
-
-        <p>BJJ academies typically offer multiple class formats:</p>
-
-        <ul>
-          <li><strong>Fundamentals Classes:</strong> Basic techniques for white/blue belts</li>
-          <li><strong>Advanced Classes:</strong> Complex techniques for purple+ belts</li>
-          <li><strong>Competition Training:</strong> Intense sparring and strategy</li>
-          <li><strong>Open Mat:</strong> Unstructured training time</li>
-          <li><strong>Drilling Sessions:</strong> Technique repetition focus</li>
-          <li><strong>No-Gi Classes:</strong> Training without traditional gi</li>
-          <li><strong>Kids Classes:</strong> Age-specific programs</li>
-        </ul>
-
-        <p>In BeltManager:</p>
-        <ul>
-          <li>Each class type is its own group with a weekly schedule</li>
-          <li>Each group can have a belt range and an age range (BeltManager warns you before adding a student outside it)</li>
-          <li>Gi and no-gi classes are separate groups</li>
-          <li>Students join a group once and are expected at every session</li>
-        </ul>
-
-        <h3>4. Competitions and Events</h3>
-
-        <p>For academies with competitive athletes:</p>
-
-        <ul>
-          <li>Run your competition team as its own class group</li>
-          <li>List tournaments and seminars as events</li>
-          <li>Record results such as medals as achievements and patches</li>
-          <li>Families are told about each achievement by email and app push</li>
-        </ul>
-
-        <p>
-          BeltManager does not track weight classes, win/loss records, submissions or IBJJF ranking points, and it does
-          not schedule private lessons or lesson packages yet.
-        </p>
-
-        <ComparisonTable
+      <div class="mx-auto max-w-5xl">
+    <ComparisonTable
           title="BJJ Software Feature Comparison"
           description="Compare key features across leading BJJ management platforms"
           headers={['Feature', 'BeltManager', 'Competitor A', 'Generic Gym Software']}
           rows={comparisonData}
           sortable={true}
         />
+      </div>
+    </div>
+  </section>
 
-        <h2>Implementation for BJJ Academies</h2>
+  <FeatureBand tone="canvas">
+    <h2>Implementation for BJJ Academies</h2>
 
-        <h3>Setting Up Your Belt System</h3>
+    <h3>Setting Up Your Belt System</h3>
 
-        <p><strong>Step 1: Configure Belt Requirements</strong></p>
-        <ul>
-          <li>Set minimum mat time for each belt</li>
-          <li>Define stripe requirements</li>
-        </ul>
+    <p><strong>Step 1: Configure Belt Requirements</strong></p>
+    <ul>
+      <li>Set minimum mat time for each belt</li>
+      <li>Define stripe requirements</li>
+    </ul>
 
-        <p><strong>Step 2: Import Existing Students</strong></p>
-        <ul>
-          <li>Current belt levels</li>
-          <li>Promotion history</li>
-          <li>Stripe dates</li>
-        </ul>
+    <p><strong>Step 2: Import Existing Students</strong></p>
+    <ul>
+      <li>Current belt levels</li>
+      <li>Promotion history</li>
+      <li>Stripe dates</li>
+    </ul>
 
-        <p><strong>Step 3: Establish Testing Process</strong></p>
-        <ul>
-          <li>Testing frequency (quarterly, bi-annual, etc.)</li>
-          <li>Evaluation criteria</li>
-        </ul>
+    <p><strong>Step 3: Establish Testing Process</strong></p>
+    <ul>
+      <li>Testing frequency (quarterly, bi-annual, etc.)</li>
+      <li>Evaluation criteria</li>
+    </ul>
 
-        <p><strong>Step 4: Train Your Instructors</strong></p>
-        <ul>
-          <li>How to award stripes in system</li>
-          <li>Recording promotion criteria</li>
-          <li>Adding technical notes</li>
-          <li>Viewing student readiness</li>
-        </ul>
+    <p><strong>Step 4: Train Your Instructors</strong></p>
+    <ul>
+      <li>How to award stripes in system</li>
+      <li>Recording promotion criteria</li>
+      <li>Adding technical notes</li>
+      <li>Viewing student readiness</li>
+    </ul>
 
-        <h3>Class Structure Setup</h3>
+    <h3>Class Structure Setup</h3>
 
-        <p><strong>Membership Tiers:</strong></p>
-        <ul>
-          <li>Fundamentals Only (white/blue belts)</li>
-          <li>All Classes Access</li>
-          <li>Competition Team Membership</li>
-          <li>No-Gi Specific</li>
-          <li>Unlimited (all programs)</li>
-        </ul>
+    <p><strong>Membership Tiers:</strong></p>
+    <ul>
+      <li>Fundamentals Only (white/blue belts)</li>
+      <li>All Classes Access</li>
+      <li>Competition Team Membership</li>
+      <li>No-Gi Specific</li>
+      <li>Unlimited (all programs)</li>
+    </ul>
 
-        <p><strong>Scheduling Considerations:</strong></p>
-        <ul>
-          <li>Peak times (early morning, lunch, evening)</li>
-          <li>Weekend open mat availability</li>
-          <li>Competition team training windows</li>
-          <li>Kids program hours</li>
-        </ul>
+    <p><strong>Scheduling Considerations:</strong></p>
+    <ul>
+      <li>Peak times (early morning, lunch, evening)</li>
+      <li>Weekend open mat availability</li>
+      <li>Competition team training windows</li>
+      <li>Kids program hours</li>
+    </ul>
 
-        <h2>Pricing Considerations</h2>
+    <Fragment slot="visual">
+      <figure>
+        <AppFrame aspect="16 / 10">
+          <LoopVideo {...LOOPS.beltTest} />
+        </AppFrame>
+        <figcaption class="mt-4 text-center text-sm leading-snug text-muted">A belt test: students who are ready for their next belt are added in a few taps.</figcaption>
+      </figure>
+    </Fragment>
+  </FeatureBand>
 
-        <h3>Common Pricing Models</h3>
+  <FeatureBand tone="white">
+    <h2>Pricing Considerations</h2>
 
-        <p><strong>Per-Student Pricing:</strong></p>
-        <ul>
-          <li>A set price for each active student per month</li>
-          <li>Scales with academy growth</li>
-          <li>Predictable per-member cost</li>
-        </ul>
+    <h3>Common Pricing Models</h3>
 
-        <p><strong>Flat-Rate Pricing:</strong></p>
-        <ul>
-          <li>One monthly price regardless of student count</li>
-          <li>Predictable budgeting</li>
-          <li>Better for larger academies</li>
-        </ul>
+    <p><strong>Per-Student Pricing:</strong></p>
+    <ul>
+      <li>A set price for each active student per month</li>
+      <li>Scales with academy growth</li>
+      <li>Predictable per-member cost</li>
+    </ul>
 
-        <p><strong>Tiered Plans:</strong></p>
-        <ul>
-          <li>Basic: Core features, limited students</li>
-          <li>Professional: Full features, unlimited students</li>
-          <li>Enterprise: Multi-location support</li>
-        </ul>
+    <p><strong>Flat-Rate Pricing:</strong></p>
+    <ul>
+      <li>One monthly price regardless of student count</li>
+      <li>Predictable budgeting</li>
+      <li>Better for larger academies</li>
+    </ul>
 
-        <h3>Hidden Costs to Consider</h3>
+    <p><strong>Tiered Plans:</strong></p>
+    <ul>
+      <li>Basic: Core features, limited students</li>
+      <li>Professional: Full features, unlimited students</li>
+      <li>Enterprise: Multi-location support</li>
+    </ul>
 
-        <ul>
-          <li>Payment processing fees</li>
-          <li>SMS notification credits</li>
-          <li>Additional staff accounts</li>
-          <li>Competition module add-ons</li>
-          <li>Mobile app access</li>
-        </ul>
+    <h3>Hidden Costs to Consider</h3>
 
+    <ul>
+      <li>Payment processing fees</li>
+      <li>SMS notification credits</li>
+      <li>Additional staff accounts</li>
+      <li>Competition module add-ons</li>
+      <li>Mobile app access</li>
+    </ul>
+
+    <Fragment slot="visual">
+      <div class="grid grid-cols-2 gap-4">
+        <StatTile value="Free" label="up to 25 students, every feature included" tone="tatami" />
+        <StatTile value="$29" label="a month, paid plans from" />
+      </div>
+    </Fragment>
+  </FeatureBand>
+
+  <section class="section band-canvas">
+    <div class="container-custom">
+      <div class="copy mx-auto max-w-3xl">
         <h2>Related Resources</h2>
 
         <p>Understanding BJJ progression enhances your software evaluation:</p>
 
-        <ul>
+        <ul class="link-cards">
           <li><a href="/blog/bjj-belts-order-complete-guide/" class="link">BJJ Belt Order Complete Guide</a> — Comprehensive breakdown of IBJJF belt system</li>
           <li><a href="/blog/bjj-blue-belt-guide/" class="link">BJJ Blue Belt Guide</a> — What it takes to achieve blue belt</li>
           <li><a href="/martial-arts-software/" class="link">Martial Arts Software Overview</a> — Compare BJJ vs. other martial arts software needs</li>
           <li><a href="/dojo-management-software/" class="link">Dojo Management Software</a> — Broader management platform comparison</li>
         </ul>
 
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band-white py-8 md:py-12">
+    <div class="container-custom">
+      <div class="mx-auto max-w-5xl">
         <FAQEnhanced
           faqs={faqItems}
           title="Frequently Asked Questions"
@@ -341,219 +406,31 @@ const comparisonData = [
           pageUrl={Astro.url.href}
           initiallyExpanded={0}
         />
-
-        <h2>Transform Your BJJ Academy with Purpose-Built Software</h2>
-
-        <p>
-          Generic gym software forces you to adapt your BJJ academy's unique needs to their inflexible structure.
-          Purpose-built BJJ software adapts to <em>your</em> academy's specific requirements—from IBJJF belt compliance
-          to separate kids' and adult belt ladders.
-        </p>
-
-        <p>
-          <strong>Ready to see the difference?</strong> <a href={appLink(Astro.url.pathname, 'body')} class="link">Get started free</a> and
-          experience software designed specifically for Brazilian Jiu-Jitsu academies. No credit card required. Free for up to 25
-          students, with paid plans from $29 a month.
-        </p>
-      </div>
-    </div>
-  </article>
-
-  <!-- CTA Section -->
-  <section class="cta-section">
-    <div class="container-custom">
-      <div class="cta-card">
-        <h2>Ready to Streamline Your BJJ Academy?</h2>
-        <p>
-          Belts and stripes, a ready-to-test list built from your attendance records and a free parent app.
-          Free for up to 25 students. Paid plans from $29 a month.
-        </p>
-        <div class="cta-buttons">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary-large">Get started free</a>
-          <a href="/pricing/" class="btn-secondary-large">View Pricing</a>
-        </div>
-        <p class="cta-note">Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract</p>
       </div>
     </div>
   </section>
+
+  <FeatureBand tone="canvas">
+    <h2>Transform Your BJJ Academy with Purpose-Built Software</h2>
+
+    <p>
+      Generic gym software forces you to adapt your BJJ academy's unique needs to their inflexible structure.
+      Purpose-built BJJ software adapts to <em>your</em> academy's specific requirements—from IBJJF belt compliance
+      to separate kids' and adult belt ladders.
+    </p>
+
+    <p>
+      <strong>Ready to see the difference?</strong> <a href={appLink(Astro.url.pathname, 'body')} class="link">Get started free</a> and
+      experience software designed specifically for Brazilian Jiu-Jitsu academies. No credit card required. Free for up to 25
+      students, with paid plans from $29 a month.
+    </p>
+  </FeatureBand>
+
+  <CtaBand
+    title="Ready to Streamline Your BJJ Academy?"
+    text="Belts and stripes, a ready-to-test list built from your attendance records and a free parent app. Free for up to 25 students. Paid plans from $29 a month."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract"
+  />
 </BaseLayout>
-
-<style>
-  .hero-section {
-    padding: 3rem 0 2rem;
-  }
-
-  .hero-title {
-    font-size: 3rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin: 1rem 0;
-    line-height: 1.1;
-  }
-
-  .hero-description {
-    font-size: 1.25rem;
-    color: #64748b;
-    max-width: 800px;
-    line-height: 1.7;
-  }
-
-  .content-section {
-    padding: 2rem 0 4rem;
-  }
-
-  .prose {
-    max-width: 900px;
-    line-height: 1.7;
-  }
-
-  .prose h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin: 3rem 0 1.5rem;
-  }
-
-  .prose h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin: 2rem 0 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.5rem;
-    color: #475569;
-  }
-
-  .prose ul, .prose ol {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .prose li {
-    margin-bottom: 0.5rem;
-    color: #475569;
-  }
-
-  .prose strong {
-    color: var(--brand-navy);
-    font-weight: 600;
-  }
-
-  .cta-section {
-    padding: 4rem 0;
-    background: #f8f9fa;
-  }
-
-  .cta-card {
-    background: linear-gradient(135deg, var(--brand-red), #d63851);
-    color: white;
-    border-radius: 16px;
-    padding: 4rem 3rem;
-    text-align: center;
-  }
-
-  .cta-card h2 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
-
-  .cta-card p {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
-    opacity: 0.95;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .cta-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary-large,
-  .btn-secondary-large {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 8px;
-    font-size: 1.125rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .btn-primary-large {
-    background: white;
-    color: var(--brand-red);
-  }
-
-  .btn-primary-large:hover {
-    background: #f8f9fa;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-
-  .btn-secondary-large {
-    background: transparent;
-    color: white;
-    border: 2px solid white;
-  }
-
-  .btn-secondary-large:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
-  }
-
-  .cta-note {
-    margin-top: 1.5rem;
-    font-size: 0.875rem;
-    opacity: 0.9;
-  }
-
-  @media (max-width: 768px) {
-    .hero-title {
-      font-size: 2rem;
-    }
-
-    .hero-description {
-      font-size: 1rem;
-    }
-
-    .prose h2 {
-      font-size: 1.5rem;
-    }
-
-    .prose h3 {
-      font-size: 1.25rem;
-    }
-
-    .cta-card {
-      padding: 3rem 2rem;
-    }
-
-    .cta-card h2 {
-      font-size: 1.75rem;
-    }
-
-    .cta-card p {
-      font-size: 1rem;
-    }
-
-    .cta-buttons {
-      flex-direction: column;
-    }
-
-    .btn-primary-large,
-    .btn-secondary-large {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-</style>

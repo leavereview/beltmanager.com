@@ -1,0 +1,58 @@
+---
+/**
+ * The money pages' hero: copy on the left, a real product visual on the right, on the grey
+ * canvas. The H1 text is passed through untouched; capitals come from CSS (.title-display).
+ *
+ * Slots: breadcrumbs (BreadcrumbsEnhanced with contained={false}), lead (the paragraph under the
+ * H1, links allowed), visual (AppFrames, BeltProgression…), and below (under the CTAs).
+ */
+interface Cta {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  primary?: Cta;
+  secondary?: Cta;
+  /** Small print under the buttons. */
+  note?: string;
+  class?: string;
+}
+
+const { eyebrow, title, primary, secondary, note, class: className = '' } = Astro.props;
+---
+
+<section class:list={['page-hero relative overflow-hidden band-canvas', className]}>
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-belt opacity-90" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand/10 blur-3xl" aria-hidden="true"></div>
+  <div class="container-custom relative pb-14 pt-2 md:pb-20 lg:pb-24">
+    <slot name="breadcrumbs" />
+    <div class="mt-4 grid items-center gap-12 md:mt-8 lg:grid-cols-12 lg:gap-10">
+      <div class="min-w-0 lg:col-span-5">
+        {eyebrow && <p class="eyebrow mb-5">{eyebrow}</p>}
+        <h1 class="title-display-xl mb-6">{title}</h1>
+        <div class="text-lg leading-relaxed text-muted md:text-xl [&_a]:font-medium [&_a]:text-brand-600 [&_a]:underline [&_a]:decoration-brand/40 [&_a]:underline-offset-2 hover:[&_a]:text-brand-700">
+          <slot name="lead" />
+        </div>
+        {(primary || secondary) && (
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            {primary && (
+              <a href={primary.href} class="btn-primary whitespace-nowrap px-7 py-3.5 text-base">
+                {primary.label}
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </a>
+            )}
+            {secondary && <a href={secondary.href} class="btn-secondary whitespace-nowrap px-7 py-3.5 text-base">{secondary.label}</a>}
+          </div>
+        )}
+        {note && <p class="mt-5 text-sm text-muted">{note}</p>}
+        <slot name="below" />
+      </div>
+      <div class="relative min-w-0 lg:col-span-7">
+        <slot name="visual" />
+      </div>
+    </div>
+  </div>
+</section>

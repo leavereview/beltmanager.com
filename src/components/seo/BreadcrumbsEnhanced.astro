@@ -26,12 +26,21 @@ interface Props {
   }>;
   site: 'beltmanager' | 'petcare' | 'driveschool' | 'tattoo';
   separator?: string;
+  /**
+   * Put the trail in the page column (.container-custom). On by default: most pages place the
+   * breadcrumbs straight inside the layout, where they used to sit flush against the window's
+   * left edge. Pass false when the breadcrumbs are already inside a container.
+   */
+  contained?: boolean;
+  class?: string;
 }
 
 const {
   items,
   site,
-  separator = '/'
+  separator = '/',
+  contained = true,
+  class: className = ''
 } = Astro.props;
 
 // Generate breadcrumb schema
@@ -47,7 +56,7 @@ const schemaMarkup = schemaGen.getBreadcrumbSchema(breadcrumbItems);
 
 <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
 
-<nav aria-label="Breadcrumb" class="breadcrumbs">
+<nav aria-label="Breadcrumb" class:list={['breadcrumbs', contained && 'container-custom', className]}>
   <ol class="breadcrumb-list">
     {items.map((item, index) => (
       <li class="breadcrumb-item">

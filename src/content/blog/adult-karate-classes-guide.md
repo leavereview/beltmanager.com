@@ -1,7 +1,8 @@
 ---
 title: "Adult Karate Classes: Getting Started"
 description: "Thinking about starting karate as an adult? This guide covers what to expect, benefits, common concerns, and how to find the right class for you."
-image: /images/blog-instructor.jpg
+image: "/images/og-default.jpg"
+imageAlt: "An adult karate student in a white uniform and black belt practicing a stance outdoors at night"
 date: "2026-01-23"
 tags: ["Karate", "Training"]
 author: "BeltManager Team"

@@ -21,28 +21,50 @@
 interface Props {
   question: string;
   className?: string;
+  /**
+   * Put the box in the page column (.container-custom, max-w-4xl). On by default: most pages
+   * place it straight inside the layout, where it used to sit flush against the window's left
+   * edge. Pass false when it is already inside a container.
+   */
+  contained?: boolean;
 }
 
-const { question, className = '' } = Astro.props;
+const { question, className = '', contained = true } = Astro.props;
 ---
 
-<div class={`featured-answer ${className}`} itemscope itemtype="https://schema.org/Question">
-  <h2 itemprop="name" class="featured-answer__question">{question}</h2>
-  <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-    <div itemprop="text" class="featured-answer__content">
-      <slot />
+{contained ? (
+  <div class="container-custom">
+    <div class="mx-auto max-w-4xl">
+      <div class={`featured-answer ${className}`} itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name" class="featured-answer__question">{question}</h2>
+        <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <div itemprop="text" class="featured-answer__content">
+            <slot />
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+) : (
+  <div class={`featured-answer ${className}`} itemscope itemtype="https://schema.org/Question">
+    <h2 itemprop="name" class="featured-answer__question">{question}</h2>
+    <div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+      <div itemprop="text" class="featured-answer__content">
+        <slot />
+      </div>
+    </div>
+  </div>
+)}
 
 <style>
   .featured-answer {
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-    border-left: 4px solid var(--brand-red, #C0420B);
-    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #E6E8EF;
+    border-left: 4px solid var(--brand, #F0530E);
+    border-radius: 12px;
     padding: 1.5rem 2rem;
     margin: 2rem 0 3rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 1px 2px rgb(20 22 31 / 0.04), 0 6px 16px -8px rgb(20 22 31 / 0.1);
   }
 
   .featured-answer__question {
@@ -55,7 +77,7 @@ const { question, className = '' } = Astro.props;
   .featured-answer__content {
     font-size: 1.125rem;
     line-height: 1.7;
-    color: #2d3748;
+    color: #5B6170;
   }
 
   .featured-answer__content :global(p) {

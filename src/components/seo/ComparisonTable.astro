@@ -61,6 +61,12 @@ function formatValue(value: string | number | boolean): string {
       <caption class="comparison-table-title">{title}</caption>
       <thead>
         <tr>
+          {/* Most pages pass one header per value column and none for the row labels, which
+              shifted every header one column left (BeltManager's name sat over the feature
+              names). Add the missing label column header when that happens. */}
+          {rows.length > 0 && headers.length === rows[0].values.length && (
+            <th scope="col">Feature</th>
+          )}
           {headers.map((header, index) => (
             <th
               scope="col"

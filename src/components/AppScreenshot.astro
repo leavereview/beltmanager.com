@@ -1,27 +1,26 @@
 ---
-// A real BeltManager app screenshot (captured from the app with demo data, beltmanager.com#6).
-// Replaces ScreenshotPlaceholder where the screen exists in the app. Files are 2x, so they
-// display at no more than half their pixel width.
+// A real BeltManager app screenshot (captured from the app with demo data), shown in a browser
+// window or a phone (AppFrame). Files are 2x, so they display at no more than half their pixel
+// width. Phone screenshots (taller than wide) go in a phone frame by default.
+import AppFrame from './visual/AppFrame.astro';
+
 interface Props {
   src: string;
   width: number;
   height: number;
   caption: string;
   alt?: string;
+  device?: 'browser' | 'phone';
+  class?: string;
 }
-const { src, width, height, caption, alt = caption } = Astro.props;
+const { src, width, height, caption, alt = caption, class: className = '' } = Astro.props;
+const device = Astro.props.device ?? (height > width * 1.3 ? 'phone' : 'browser');
+const maxWidth = device === 'phone' ? Math.min(width / 2, 320) : width / 2;
 ---
 
-<figure class="app-screenshot my-8">
-  <img
-    src={src}
-    width={width}
-    height={height}
-    alt={`${alt} (BeltManager screenshot, demo data)`}
-    loading="lazy"
-    decoding="async"
-    class="mx-auto h-auto w-full rounded-lg border border-gray-200 shadow-md"
-    style={`max-width: ${width / 2}px`}
-  />
-  <figcaption class="text-center text-sm text-gray-600 mt-2 italic">{caption}</figcaption>
+<figure class:list={['app-screenshot my-10', className]}>
+  <div class="mx-auto" style={`max-width: ${maxWidth}px`}>
+    <AppFrame device={device} src={src} width={width} height={height} alt={alt} phoneWidth={maxWidth} />
+  </div>
+  <figcaption class="mx-auto mt-4 max-w-2xl text-center text-sm leading-snug text-muted">{caption}</figcaption>
 </figure>

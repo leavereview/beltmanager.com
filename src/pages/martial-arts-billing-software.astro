@@ -6,6 +6,12 @@ import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
 import AppScreenshot from '../components/AppScreenshot.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import StatTile from '../components/visual/StatTile.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS } from '../components/visual/screens';
 
 const comparisonData = [
   {
@@ -46,7 +52,7 @@ const comparisonData = [
   },
   {
     label: 'Revenue Report with CSV Export',
-    values: ['Coming in 2027', 'Basic', 'Manual exports']
+    values: [true, 'Basic', 'Manual exports']
   },
   {
     label: 'Card Details Held by Stripe, Not by You',
@@ -141,211 +147,192 @@ const breadcrumbItems = [
   { label: 'Home', url: 'https://beltmanager.com/' },
   { label: 'Billing Software', url: 'https://beltmanager.com/martial-arts-billing-software/' }
 ];
+
+// Product facts only (prices and limits from /pricing/, billing status from this page).
+const heroFacts = [
+  { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
+  { value: '$29', label: 'a month: paid plans start here' },
+  { value: 'By hand', label: 'record cash, check and bank-transfer payments today' },
+  { value: '2027', label: 'US card billing is coming' },
+];
+
+const relatedGuides = [
+  { href: '/blog/gym-owner-salary-guide/', title: 'How Much Do Gym Owners Make?', text: 'Salary and revenue expectations for martial arts school owners' },
+  { href: '/blog/cost-to-open-gym/', title: 'Cost to Open a Gym', text: 'Full financial breakdown for starting a martial arts school' },
+  { href: '/free-martial-arts-software/', title: 'Free Martial Arts Software', text: 'What the free plan covers, including card payment fees' },
+  { href: '/blog/gym-management-software-comparison/', title: 'Gym Management Software Comparison', text: 'Compare billing features across leading platforms' },
+];
+
 ---
 
 <BaseLayout
   title="Martial Arts & Karate Family Billing Software"
   description="Family billing for karate, tang soo do and martial arts schools: one tuition invoice per family, sibling discounts, payments recorded by hand. Card billing in 2027."
 >
-  <BreadcrumbsEnhanced site="beltmanager" items={breadcrumbItems} />
+  <PageHero
+    eyebrow="Complete Billing Guide"
+    title="Family Billing Software for Martial Arts Schools"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+  >
+    <BreadcrumbsEnhanced slot="breadcrumbs" site="beltmanager" items={breadcrumbItems} contained={false} />
+    <p slot="lead">
+      One invoice per family, sibling discounts, freezes and polite failed-payment follow-up. US card billing is coming in 2027; until then, record payments by hand.
+    </p>
+    <div slot="visual" class="relative lg:pl-10">
+      <AppFrame {...SCREENS.memberships} priority />
+    </div>
+  </PageHero>
 
-  <section class="section bg-white">
+  <section class="band-white pt-10 md:pt-14">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block bg-brand-50 text-brand-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-          Complete Billing Guide
-        </span>
-        <h1 class="text-4xl md:text-5xl font-bold text-navy mb-6">
-          Family Billing Software for Martial Arts Schools
-        </h1>
-        <p class="text-xl text-gray-600 mb-8">
-          One invoice per family, sibling discounts, freezes and polite failed-payment follow-up. US card billing is coming in 2027; until then, record payments by hand.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary">Get started free</a>
-          <a href="/pricing/" class="btn-secondary">View Pricing</a>
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {heroFacts.map((fact) => <StatTile {...fact} />)}
+      </div>
+    </div>
+  </section>
+
+  <FeatureBand tone="white">
+    <FeaturedAnswer question="What is martial arts billing software?" contained={false} className="!mt-0">
+      Martial arts billing software collects tuition and membership payments for a school: recurring charges, one invoice per family, sibling discounts, failed-payment follow-up and revenue reporting. In BeltManager, US card billing through Stripe is coming in 2027; until then, schools record payments by hand.
+    </FeaturedAnswer>
+
+    <h2>Billing in BeltManager: What's Live and What's Coming</h2>
+    <p>
+      BeltManager is free for up to 25 students, with paid plans from $29 a month. US card billing is coming in 2027. When it does, the Free plan pays a 1% platform fee on card payments collected through BeltManager, on top of Stripe's fee; paid plans pay 0%, and cash and bank transfers never carry a fee. Until then you can set up memberships and families and record cash or bank-transfer payments by hand. We'd rather say that plainly than have you sign up expecting to take card payments next week.
+    </p>
+    <p>
+      Martial arts pricing is rarely one flat fee. Families have two or three children training, memberships pause for injuries and exams, and a few people always pay late. BeltManager's billing is built around families and memberships, not single transactions.
+    </p>
+
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.billingRevenue} caption="The revenue report: what was collected each month, in US dollars" class="!my-0" />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="canvas" reverse>
+    <h2>Family Billing for Karate, Tang Soo Do and Other Schools</h2>
+    <p>
+      Billing in a karate, tang soo do or taekwondo school is mostly family billing: two or three children from one household, each in their own class, on one monthly tuition bill. BeltManager bills by household, not by style, so it works the same way whatever you teach.
+    </p>
+    <ul>
+      <li><strong>One invoice per family.</strong> Every child in the household is a line on the same invoice, so parents get one bill for the month's tuition.</li>
+      <li><strong>Sibling discounts.</strong> Set a percentage for the household and it appears line by line on the invoice.</li>
+      <li><strong>Freezes.</strong> Pause a student's membership for an injury or a summer break and billing pauses with it.</li>
+      <li><strong>Cash and checks.</strong> Mark an invoice as paid when a family pays by cash, check or bank transfer. This works today.</li>
+    </ul>
+    <p>
+      What isn't live yet is automated billing: charging a saved card on the due date. US card billing is coming in 2027. Until then, BeltManager keeps your families, memberships and invoices straight, and you record payments as they come in. Plans are free for up to 25 students and from $29 a month after that.
+    </p>
+
+    <Fragment slot="visual">
+      <AppFrame {...SCREENS.familyAccount} />
+    </Fragment>
+  </FeatureBand>
+
+  <FeatureBand tone="white">
+    <h2>Recurring Card Billing</h2>
+    <p>
+      With US card billing, coming in 2027, you save a family's card through Stripe once and BeltManager charges their membership on the due date. Card details are held by Stripe, never by BeltManager or by you.
+    </p>
+
+    <h2>Failed Payments, Handled Politely</h2>
+    <p>
+      When US card billing comes in 2027 and a card fails, BeltManager retries it two days after the due date and again on day five. On day seven the family gets one friendly email. You are only pulled in on day fourteen if it's still unpaid, and the invoice stays on the Overdue tab until it's settled.
+    </p>
+    <p>
+      Nothing in that process stops a child from training. It escalates the conversation, never access. If you want, you can switch on a late fee as a percentage of the invoice; the reminder email names it before it is ever applied.
+    </p>
+
+    {/* No visual: the overdue screen was only captured with UK pounds and dates. */}
+  </FeatureBand>
+
+  <FeatureBand tone="canvas" reverse>
+    <h2>One Invoice per Family, with Sibling Discounts</h2>
+    <p>
+      Every child in a household goes on one family invoice. Set a sibling discount percentage for the household and it's shown line by line, so parents can see exactly what they're paying for each child.
+    </p>
+
+    <h2>Membership Freezes</h2>
+    <p>
+      Injuries, exams and long holidays happen. Freeze a membership and billing pauses until the freeze ends. If a late fee was due, a freeze means the family gets a fresh warning first.
+    </p>
+
+    <h2>Recording Payments by Hand</h2>
+    <p>
+      Some families will always pay cash or by bank transfer. Record those payments against the invoice so your records stay complete. This works today, before US card billing, which is coming in 2027.
+    </p>
+
+    {/* No visual: the family invoice was only captured in UK pounds. */}
+  </FeatureBand>
+
+  <FeatureBand tone="white">
+    <h2>Contracts and Waivers</h2>
+    <p>
+      Families can sign your contract and waiver documents online in the parent portal, and you can see who has signed. BeltManager doesn't track minimum terms, end dates or auto-renewal on memberships.
+    </p>
+
+    <h2>Revenue Reporting</h2>
+    <p>
+      The revenue report shows what was collected by month and by membership, and exports to CSV for your accountant. It counts every invoice you mark as paid by hand, so it works today; card payments join it when US card billing comes in 2027.
+    </p>
+
+    <h2>What BeltManager Billing Doesn't Do Yet</h2>
+    <p>
+      Direct debit isn't available. Belt test fees aren't added to family invoices automatically (you can raise a one-off invoice instead). BeltManager doesn't prorate mid-cycle changes. You can sell uniforms, gear and event tickets in the shop, and each sale goes on the family's invoice, but the shop doesn't track stock.
+    </p>
+
+    <h2>Getting Ready for Card Billing</h2>
+    <p>
+      You don't have to wait for US card billing to get your records straight. Add your families, set up memberships and sibling discounts, and record payments by hand now. When US card billing comes in 2027, you save each family's card and BeltManager takes it from there.
+    </p>
+  </FeatureBand>
+
+  <section class="section band-canvas">
+    <div class="container-custom">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="title-display-md mb-8">Related Guides</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {relatedGuides.map((guide) => (
+            <a href={guide.href} class="panel panel-hover group block p-6">
+              <h3 class="mb-1 font-semibold text-ink group-hover:text-brand-700">{guide.title}</h3>
+              <p class="text-sm text-muted">{guide.text}</p>
+            </a>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <FeaturedAnswer question="What is martial arts billing software?">
-    Martial arts billing software collects tuition and membership payments for a school: recurring charges, one invoice per family, sibling discounts, failed-payment follow-up and revenue reporting. In BeltManager, US card billing through Stripe is coming in 2027; until then, schools record payments by hand.
-  </FeaturedAnswer>
-
-  <section class="section bg-white">
+  <section class="band-white py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
-        <h2>Billing in BeltManager: What's Live and What's Coming</h2>
-        <p>
-          BeltManager is free for up to 25 students, with paid plans from $29 a month. US card billing is coming in 2027. When it does, the Free plan pays a 1% platform fee on card payments collected through BeltManager, on top of Stripe's fee; paid plans pay 0%, and cash and bank transfers never carry a fee. Until then you can set up memberships and families and record cash or bank-transfer payments by hand. We'd rather say that plainly than have you sign up expecting to take card payments next week.
-        </p>
-        <p>
-          Martial arts pricing is rarely one flat fee. Families have two or three children training, memberships pause for injuries and exams, and a few people always pay late. BeltManager's billing is built around families and memberships, not single transactions.
-        </p>
-
-        <AppScreenshot src="/images/app/billing-revenue.webp" width={1600} height={1108} caption="The revenue report: what was collected by month and by membership, with CSV export (comes with US card billing, which is coming in 2027)" />
-
-        <h2>Family Billing for Karate, Tang Soo Do and Other Schools</h2>
-        <p>
-          Billing in a karate, tang soo do or taekwondo school is mostly family billing: two or three children from one household, each in their own class, on one monthly tuition bill. BeltManager bills by household, not by style, so it works the same way whatever you teach.
-        </p>
-        <ul>
-          <li><strong>One invoice per family.</strong> Every child in the household is a line on the same invoice, so parents get one bill for the month's tuition.</li>
-          <li><strong>Sibling discounts.</strong> Set a percentage for the household and it appears line by line on the invoice.</li>
-          <li><strong>Freezes.</strong> Pause a student's membership for an injury or a summer break and billing pauses with it.</li>
-          <li><strong>Cash and checks.</strong> Mark an invoice as paid when a family pays by cash, check or bank transfer. This works today.</li>
-        </ul>
-        <p>
-          What isn't live yet is automated billing: charging a saved card on the due date. US card billing is coming in 2027. Until then, BeltManager keeps your families, memberships and invoices straight, and you record payments as they come in. Plans are free for up to 25 students and from $29 a month after that.
-        </p>
-
-        <h2>Recurring Card Billing</h2>
-        <p>
-          With US card billing, coming in 2027, you save a family's card through Stripe once and BeltManager charges their membership on the due date. Card details are held by Stripe, never by BeltManager or by you.
-        </p>
-
-        <AppScreenshot src="/images/app/billing-overdue.webp" width={1600} height={769} caption="Overdue invoices: automatic card retries, a failed-card alert and an optional late fee (comes with US card billing, which is coming in 2027)" />
-
-        <h2>Failed Payments, Handled Politely</h2>
-        <p>
-          When US card billing comes in 2027 and a card fails, BeltManager retries it two days after the due date and again on day five. On day seven the family gets one friendly email. You are only pulled in on day fourteen if it's still unpaid, and the invoice stays on the Overdue tab until it's settled.
-        </p>
-        <p>
-          Nothing in that process stops a child from training. It escalates the conversation, never access. If you want, you can switch on a late fee as a percentage of the invoice; the reminder email names it before it is ever applied.
-        </p>
-
-        <AppScreenshot src="/images/app/billing-family-invoice.webp" width={820} height={832} caption="A family invoice: three siblings on one invoice with the 10% sibling discount itemized" />
-
-        <h2>One Invoice per Family, with Sibling Discounts</h2>
-        <p>
-          Every child in a household goes on one family invoice. Set a sibling discount percentage for the household and it's shown line by line, so parents can see exactly what they're paying for each child.
-        </p>
-
-        <h2>Membership Freezes</h2>
-        <p>
-          Injuries, exams and long holidays happen. Freeze a membership and billing pauses until the freeze ends. If a late fee was due, a freeze means the family gets a fresh warning first.
-        </p>
-
-        <h2>Recording Payments by Hand</h2>
-        <p>
-          Some families will always pay cash or by bank transfer. Record those payments against the invoice so your records stay complete. This works today, before US card billing, which is coming in 2027.
-        </p>
-
-        <h2>Contracts and Waivers</h2>
-        <p>
-          Families can sign your contract and waiver documents online in the parent portal, and you can see who has signed. BeltManager doesn't track minimum terms, end dates or auto-renewal on memberships.
-        </p>
-
-        <h2>Revenue Reporting</h2>
-        <p>
-          The revenue report shows what was collected by month and by membership, and exports to CSV for your accountant. It fills in once US card billing comes in 2027.
-        </p>
-
-        <h2>What BeltManager Billing Doesn't Do Yet</h2>
-        <p>
-          Direct debit isn't available. Belt test fees aren't added to family invoices automatically (you can raise a one-off invoice instead). BeltManager doesn't prorate mid-cycle changes, and there's no point of sale for uniforms or equipment.
-        </p>
-
-        <h2>Getting Ready for Card Billing</h2>
-        <p>
-          You don't have to wait for US card billing to get your records straight. Add your families, set up memberships and sibling discounts, and record payments by hand now. When US card billing comes in 2027, you save each family's card and BeltManager takes it from there.
-        </p>
+      <div class="mx-auto max-w-5xl">
+        <ComparisonTable
+          title="Martial Arts Billing vs Generic Payment Processing vs Manual Collection"
+          headers={['BeltManager (Martial Arts-Specific)', 'Generic Payment Processor', 'Manual Collection']}
+          rows={comparisonData}
+        />
       </div>
     </div>
   </section>
 
-  <!-- Related Guides -->
-  <section class="section bg-white">
+  <section class="band-canvas py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-2xl font-bold text-navy mb-6">Related Guides</h2>
-        <div class="grid md:grid-cols-3 gap-4">
-          <a href="/blog/gym-owner-salary-guide/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">How Much Do Gym Owners Make?</h3>
-            <p class="text-sm text-gray-600">Salary and revenue expectations for martial arts school owners</p>
-          </a>
-          <a href="/blog/cost-to-open-gym/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Cost to Open a Gym</h3>
-            <p class="text-sm text-gray-600">Full financial breakdown for starting a martial arts school</p>
-          </a>
-          <a href="/free-martial-arts-software/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Free Martial Arts Software</h3>
-            <p class="text-sm text-gray-600">What the free plan covers, including card payment fees</p>
-          </a>
-          <a href="/blog/gym-management-software-comparison/" class="block p-4 bg-light-red rounded-lg hover:shadow-md transition-shadow">
-            <h3 class="font-semibold text-navy mb-1">Gym Management Software Comparison</h3>
-            <p class="text-sm text-gray-600">Compare billing features across leading platforms</p>
-          </a>
-        </div>
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/martial-arts-billing-software/"
+          title="Frequently Asked Questions About Martial Arts Billing Software"
+          faqs={faqItems}
+        />
       </div>
     </div>
   </section>
 
-  <ComparisonTable
-    title="Martial Arts Billing vs Generic Payment Processing vs Manual Collection"
-    headers={['BeltManager (Martial Arts-Specific)', 'Generic Payment Processor', 'Manual Collection']}
-    rows={comparisonData}
+  <CtaBand
+    title="Get Your Billing Records Ready"
+    text="Set up families and memberships now and record payments by hand. US card billing is coming in 2027. Get started free today."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
   />
-
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/martial-arts-billing-software/"
-    title="Frequently Asked Questions About Martial Arts Billing Software"
-    faqs={faqItems}
-  />
-
-  <section class="section bg-navy text-white">
-    <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">
-          Get Your Billing Records Ready
-        </h2>
-        <p class="text-xl mb-8 text-gray-300">
-          Set up families and memberships now and record payments by hand. US card billing is coming in 2027. Get started free today.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary">Get started free</a>
-          <a href="/pricing/" class="btn-secondary bg-white text-navy hover:bg-gray-100">View Pricing</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  @media (min-width: 768px) {
-    .section {
-      padding: 6rem 0;
-    }
-  }
-
-  .prose {
-    color: #14161F;
-  }
-
-  .prose h2 {
-    color: #14161F;
-    font-weight: 700;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.25rem;
-    line-height: 1.75;
-  }
-
-  .prose a {
-    color: #C0420B;
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-</style>

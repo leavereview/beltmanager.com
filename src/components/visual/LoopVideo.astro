@@ -1,0 +1,102 @@
+---
+/**
+ * A short, muted, looping screen recording from the app (demo school data).
+ * Files: /videos/<name>.webm, /videos/<name>.mp4 and /videos/<name>-poster.webp.
+ *
+ * - No autoplay attribute and preload="none": nothing but the poster downloads until the
+ *   video scrolls into view, so it never competes with the LCP image.
+ * - prefers-reduced-motion: the poster stays, nothing plays until the visitor presses play.
+ * - A pause button is always offered (WCAG 2.2.2: motion longer than 5 s can be stopped).
+ * - Without JavaScript the poster shows.
+ */
+interface Props {
+  name: string;
+  width: number;
+  height: number;
+  /** What the loop shows, for screen readers. */
+  label: string;
+  class?: string;
+}
+
+const { name, width, height, label, class: className = '' } = Astro.props;
+---
+
+<div class:list={['loop-video relative h-full w-full', className]} data-loop-video>
+  <video
+    class="block h-full w-full object-cover object-top"
+    width={width}
+    height={height}
+    poster={`/videos/${name}-poster.webp`}
+    muted
+    playsinline
+    loop
+    preload="none"
+    disablepictureinpicture
+    aria-label={`${label} (screen recording, demo data)`}
+  >
+    <source src={`/videos/${name}.webm`} type="video/webm" />
+    <source src={`/videos/${name}.mp4`} type="video/mp4" />
+  </video>
+  <button
+    type="button"
+    class="loop-video__toggle absolute bottom-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-ink/75 text-white shadow-md backdrop-blur transition hover:bg-ink"
+    aria-label="Play animation"
+    hidden
+  >
+    <svg class="loop-video__icon-play h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+    <svg class="loop-video__icon-pause hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+  </button>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-loop-video]').forEach((box) => {
+    const video = box.querySelector('video');
+    const button = box.querySelector<HTMLButtonElement>('.loop-video__toggle');
+    if (!video || !button) return;
+
+    // Reduced motion: wait for the visitor. Otherwise play whenever it's on screen.
+    let heldByVisitor = reduceMotion.matches;
+    let onScreen = false;
+
+    const sync = () => {
+      const playing = !video.paused;
+      button.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+      button.querySelector('.loop-video__icon-play')?.classList.toggle('hidden', playing);
+      button.querySelector('.loop-video__icon-pause')?.classList.toggle('hidden', !playing);
+    };
+    const play = () => video.play().catch(() => { /* autoplay refused: the poster stays */ });
+
+    button.hidden = false;
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    sync();
+
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        heldByVisitor = false;
+        play();
+      } else {
+        heldByVisitor = true;
+        video.pause();
+      }
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen && !heldByVisitor) play();
+        if (!onScreen && !video.paused) video.pause();
+      },
+      { threshold: 0.4 }
+    ).observe(box);
+
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) {
+        heldByVisitor = true;
+        video.pause();
+      }
+    });
+  });
+</script>

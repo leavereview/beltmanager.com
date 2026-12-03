@@ -1,7 +1,8 @@
 ---
 title: "Cost to Open a Gym: Full Breakdown"
 description: "Detailed breakdown of gym startup costs including space, equipment, licensing, and ongoing expenses. Real numbers for martial arts and fitness facilities."
-image: /images/blog-dojo-interior.jpg
+image: "/images/photos/owner-office-laptop.jpg"
+imageAlt: "A martial arts school owner working on a laptop in a small office beside the mats"
 date: "2026-01-30"
 tags: ["Business", "Starting a Gym"]
 author: "BeltManager Team"

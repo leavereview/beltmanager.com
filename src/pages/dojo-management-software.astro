@@ -6,6 +6,18 @@ import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
 import FeaturedAnswer from '../components/seo/FeaturedAnswer.astro';
 import ComparisonTable from '../components/seo/ComparisonTable.astro';
 import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+import PageHero from '../components/visual/PageHero.astro';
+import AppFrame from '../components/visual/AppFrame.astro';
+import BeltProgression from '../components/visual/BeltProgression.astro';
+import BeltLadder from '../components/visual/BeltLadder.astro';
+import FeatureBand from '../components/visual/FeatureBand.astro';
+import PhotoBand from '../components/visual/PhotoBand.astro';
+import CtaBand from '../components/visual/CtaBand.astro';
+import { SCREENS } from '../components/visual/screens';
+import { KARATE_LADDER, READY_KYU } from '../components/visual/ladders';
+
+const kyuLadder = KARATE_LADDER;
+const kyuRows = READY_KYU;
 
 const comparisonData = [
   {
@@ -116,7 +128,7 @@ const faqItems = [
   },
   {
     question: "Do students get their own login?",
-    answer: "Parents sign in to the parent portal, or the free iPhone app, to see each child's belt and upcoming classes, answer whether they're coming, sign documents such as waivers, and see achievements. Classes can be added to their phone's calendar.",
+    answer: "Parents sign in to the parent portal, or the free iPhone and Android app, to see each child's belt and upcoming classes, answer whether they're coming, sign documents such as waivers, and see achievements. Classes can be added to their phone's calendar.",
     links: [
       { text: 'Student portal features', url: '/martial-arts-software/' }
     ]
@@ -152,86 +164,84 @@ const faqItems = [
   title="Dojo Management Software: Free Plan, Up to 25 Students | BeltManager"
   description="Free dojo management software: BeltManager's Free plan covers up to 25 students, with attendance, belt testing and a parent app. Paid plans from $29 a month."
 >
-  <!-- Breadcrumbs -->
-  <BreadcrumbsEnhanced
-    site="beltmanager"
-    items={[
-      { label: 'Home', href: '/' },
-      { label: 'Dojo Management Software', href: '/dojo-management-software/' }
-    ]}
-  />
-
-  <!-- Hero Section -->
-  <section class="section bg-white">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto text-center">
-        <span class="inline-block px-4 py-2 mb-4 text-sm font-semibold text-brand-red bg-brand-red-light rounded-full">Complete Guide</span>
-        <h1 class="text-4xl md:text-5xl font-bold text-brand-navy mb-4">Dojo Management Software</h1>
-        <p class="text-xl text-gray-600">
-          Complete dojo software for traditional martial arts schools. Handle scheduling, belt tracking, billing, and student management while respecting dojo culture and terminology. It is free for up to 25 students: see our <a href="/free-martial-arts-software/" class="text-brand-red hover:underline">free martial arts software</a> page or the <a href="/pricing/" class="text-brand-red hover:underline">pricing</a>.
-        </p>
+  <PageHero
+    eyebrow="Complete Guide"
+    title="Dojo Management Software"
+    primary={{ href: appLink(Astro.url.pathname, 'hero'), label: 'Get started free' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card"
+  >
+    <BreadcrumbsEnhanced
+      slot="breadcrumbs"
+      site="beltmanager"
+      contained={false}
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Dojo Management Software', href: '/dojo-management-software/' }
+      ]}
+    />
+    <p slot="lead">
+      Complete dojo software for traditional martial arts schools. Handle scheduling, belt tracking, billing, and student management while respecting dojo culture and terminology. It is free for up to 25 students: see our <a href="/free-martial-arts-software/" class="text-brand-red hover:underline">free martial arts software</a> page or the <a href="/pricing/" class="text-brand-red hover:underline">pricing</a>.
+    </p>
+    <div slot="visual" class="relative pb-14 lg:pb-6 lg:pl-10">
+      <AppFrame {...SCREENS.beltTest} aspect="16 / 10" priority />
+      <div class="absolute bottom-0 left-0 w-[88%] max-w-[460px] lg:-left-4">
+        <BeltProgression title="Ready for their next kyu" rows={kyuRows} note="" />
       </div>
     </div>
-  </section>
+  </PageHero>
 
-  <!-- Featured Answer -->
-  <FeaturedAnswer question="What is dojo management software?">
-    Dojo management software is a specialized platform for traditional martial arts schools. It handles student databases, kyu/dan rank tracking, belt test ceremonies, class scheduling, and billing while using terminology and workflows appropriate to the dojo environment rather than generic gym language. Software tracks progression through belt systems, manages testing eligibility, maintains curriculum records, and supports family account relationships.
-  </FeaturedAnswer>
+  <FeatureBand tone="white" class="!pt-10 md:!pt-14">
+    <FeaturedAnswer question="What is dojo management software?" contained={false} className="!mt-0">
+      Dojo management software is a specialized platform for traditional martial arts schools. It handles student databases, kyu/dan rank tracking, belt test ceremonies, class scheduling, and billing while using terminology and workflows appropriate to the dojo environment rather than generic gym language. Software tracks progression through belt systems, manages testing eligibility, maintains curriculum records, and supports family account relationships.
+    </FeaturedAnswer>
 
-  <!-- Statistics Section -->
-  <!-- Main Content -->
-  <section class="section bg-white">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+    <h2>Purpose-Built Technology for Traditional Martial Arts Schools</h2>
 
-        <h2>Purpose-Built Technology for Traditional Martial Arts Schools</h2>
+    <p>
+      The traditional dojo operates on principles refined over centuries: respect, discipline, continuous improvement. Yet the administrative demands of running a modern martial arts school bear little resemblance to the straightforward student-teacher relationships of historical training halls.
+    </p>
 
-        <p>
-          The traditional dojo operates on principles refined over centuries: respect, discipline, continuous improvement. Yet the administrative demands of running a modern martial arts school bear little resemblance to the straightforward student-teacher relationships of historical training halls.
-        </p>
+    <p>
+      Dojo management software bridges this gap between traditional values and modern operational requirements. These specialized platforms handle the business complexity that would otherwise distract from instruction, enabling senseis and school owners to maintain focus on what matters most: developing their students' skills and character.
+    </p>
 
-        <p>
-          Dojo management software bridges this gap between traditional values and modern operational requirements. These specialized platforms handle the business complexity that would otherwise distract from instruction, enabling senseis and school owners to maintain focus on what matters most: developing their students' skills and character.
-        </p>
+    <h3>Understanding the Dojo Environment</h3>
 
-        <AppScreenshot src="/images/app/dojo-dashboard.webp" width={1600} height={1220} caption="Dashboard: active students, who is ready for their next kyu grade, and attendance over the last 30 days" />
+    <p>
+      The word <strong>'dojo'</strong> translates roughly to 'place of the way'—a training hall where students pursue mastery through disciplined practice. This cultural foundation influences every aspect of how a dojo operates, from the hierarchical structure of ranks to the ceremonial elements of class conduct.
+    </p>
 
-        <h3>Understanding the Dojo Environment</h3>
+    <p>
+      Effective dojo management software acknowledges these cultural elements rather than imposing generic gym terminology. When software refers to 'members' rather than 'students', 'facilities' rather than 'training halls', or 'fitness levels' rather than 'belt ranks', it creates friction that undermines the training environment.
+    </p>
 
-        <p>
-          The word <strong>'dojo'</strong> translates roughly to 'place of the way'—a training hall where students pursue mastery through disciplined practice. This cultural foundation influences every aspect of how a dojo operates, from the hierarchical structure of ranks to the ceremonial elements of class conduct.
-        </p>
+    <h3>What Makes Dojo Operations Unique</h3>
 
-        <p>
-          Effective dojo management software acknowledges these cultural elements rather than imposing generic gym terminology. When software refers to 'members' rather than 'students', 'facilities' rather than 'training halls', or 'fitness levels' rather than 'belt ranks', it creates friction that undermines the training environment.
-        </p>
+    <p>Traditional martial arts schools differ from fitness facilities in several fundamental ways:</p>
 
-        <AppScreenshot src="/images/app/dojo-belt-progression.webp" width={840} height={1560} caption="A student's training record: readiness for the next belt (days, sessions and techniques), the technique checklist and promotion history" />
+    <ul>
+      <li><strong>Hierarchical progression systems</strong> with formal testing requirements</li>
+      <li><strong>Curriculum-based instruction</strong> rather than freestyle training</li>
+      <li><strong>Cultural protocols and terminology</strong> specific to martial tradition</li>
+      <li><strong>Student-teacher relationships</strong> that extend beyond transactional service</li>
+      <li><strong>Long-term developmental focus</strong> measured in years, not weeks</li>
+      <li><strong>Community aspects</strong> including seminars, competitions, and lineage connections</li>
+    </ul>
 
-        <h3>What Makes Dojo Operations Unique</h3>
+    <p>
+      Generic gym software designed for drop-in fitness classes cannot accommodate these distinctive elements.
+    </p>
 
-        <p>Traditional martial arts schools differ from fitness facilities in several fundamental ways:</p>
+    <Fragment slot="visual">
+      <AppScreenshot {...SCREENS.dashboard} caption="The dashboard: active students, who is ready for their next belt, and recent attendance" class="!my-0" />
+      <BeltLadder title="A kyu and dan ladder" rungs={kyuLadder} />
+    </Fragment>
+  </FeatureBand>
 
-        <ul>
-          <li><strong>Hierarchical progression systems</strong> with formal testing requirements</li>
-          <li><strong>Curriculum-based instruction</strong> rather than freestyle training</li>
-          <li><strong>Cultural protocols and terminology</strong> specific to martial tradition</li>
-          <li><strong>Student-teacher relationships</strong> that extend beyond transactional service</li>
-          <li><strong>Long-term developmental focus</strong> measured in years, not weeks</li>
-          <li><strong>Community aspects</strong> including seminars, competitions, and lineage connections</li>
-        </ul>
-
-        <p>
-          Generic gym software designed for drop-in fitness classes cannot accommodate these distinctive elements.
-        </p>
-
-      </div>
-    </div>
-  </section>
+  <PhotoBand name="instructor-tablet-arrivals" alt="An instructor checks a tablet as students bow onto the mat" position="50% 50%" />
 
   <!-- Comparison Table -->
-  <section class="section bg-gray-50">
+  <section class="section band-canvas">
     <div class="container-custom">
       <div class="max-w-5xl mx-auto">
         <ComparisonTable
@@ -244,73 +254,93 @@ const faqItems = [
   </section>
 
   <!-- Features Section -->
-  <section class="section bg-white">
+  <section class="section band-white">
     <div class="container-custom">
-      <div class="max-w-4xl mx-auto prose prose-lg">
+      <h2 class="title-display-lg mb-10 max-w-3xl">Essential Features for Dojo Software</h2>
 
-        <h2>Essential Features for Dojo Software</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="feature-panel">
+          <h3>1. Kyu and Dan Rank Tracking</h3>
+          <ul>
+            <li>Complete kyu (color belt) and dan (black belt) tracking</li>
+            <li>Time-in-rank requirements with automatic eligibility calculations</li>
+            <li>Attendance minimums per rank with real-time progress visibility</li>
+            <li>Curriculum checklist tracking for technique requirements</li>
+            <li>Stripes on the belt badge, plus achievements and patches</li>
+            <li>Historical progression showing complete rank history</li>
+            <li>Multiple ranking tracks for schools teaching several arts</li>
+            <li>Custom rank naming and color configuration</li>
+          </ul>
+        </div>
 
-        <h3>1. Kyu and Dan Rank Tracking</h3>
-        <ul>
-          <li>Complete kyu (color belt) and dan (black belt) tracking</li>
-          <li>Time-in-rank requirements with automatic eligibility calculations</li>
-          <li>Attendance minimums per rank with real-time progress visibility</li>
-          <li>Curriculum checklist tracking for technique requirements</li>
-          <li>Stripes on the belt badge, plus achievements and patches</li>
-          <li>Historical progression showing complete rank history</li>
-          <li>Multiple ranking tracks for schools teaching several arts</li>
-          <li>Custom rank naming and color configuration</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>2. Belt Testing Management</h3>
+          <ul>
+            <li>Ready-to-test list built from attendance and time at belt</li>
+            <li>Belt test sessions with the students you choose</li>
+            <li>One-tap pass or not-passed results</li>
+            <li>Printable rank certificates</li>
+            <li>Belt updated automatically on a pass</li>
+            <li>Promotion notices to families by email and in the parent app</li>
+          </ul>
+        </div>
 
-        <AppScreenshot src="/images/app/dojo-grading-event.webp" width={1600} height={1200} caption="A belt test session: each student's current and target kyu, with a one-tap pass or not-passed result" />
+        <div class="feature-panel">
+          <h3>3. Student and Family Management</h3>
+          <ul>
+            <li>Family accounts linking related students</li>
+            <li>Sibling discount on the family invoice</li>
+            <li>Parent portal access for youth student accounts</li>
+            <li>Emergency contact and medical information</li>
+            <li>Rank and attendance visibility across family members</li>
+            <li>One invoice per family (US card billing is coming in 2027)</li>
+            <li>E-signed waivers and contracts in the parent portal</li>
+          </ul>
+        </div>
 
-        <h3>2. Belt Testing Management</h3>
-        <ul>
-          <li>Ready-to-test list built from attendance and time at belt</li>
-          <li>Belt test sessions with the students you choose</li>
-          <li>One-tap pass or not-passed results</li>
-          <li>Printable rank certificates</li>
-          <li>Belt updated automatically on a pass</li>
-          <li>Promotion notices to families by email and in the parent app</li>
-        </ul>
+        <div class="feature-panel">
+          <h3>4. Class and Schedule Management</h3>
+          <ul>
+            <li>Recurring weekly classes (beginner, intermediate, advanced, black belt)</li>
+            <li>Age and belt ranges per group (children, teens, adults)</li>
+            <li>Seminar and workshop scheduling</li>
+            <li>Term dates and closures, with automatic notices to families</li>
+            <li>Venues and rooms for multi-room dojos</li>
+          </ul>
+        </div>
+      </div>
 
-        <h3>3. Student and Family Management</h3>
-        <ul>
-          <li>Family accounts linking related students</li>
-          <li>Sibling discount on the family invoice</li>
-          <li>Parent portal access for youth student accounts</li>
-          <li>Emergency contact and medical information</li>
-          <li>Rank and attendance visibility across family members</li>
-          <li>One invoice per family (US card billing is coming in 2027)</li>
-          <li>E-signed waivers and contracts in the parent portal</li>
-        </ul>
+      <div class="mt-14 grid items-start gap-10 lg:grid-cols-2">
+        <AppScreenshot {...SCREENS.curriculum} caption="The curriculum: each belt in order, the time and classes needed before the next test, and the techniques to learn" class="!my-0" />
+        <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters together with their parent, and a sibling discount on each invoice" class="!my-0" />
+      </div>
+    </div>
+  </section>
 
-        <AppScreenshot src="/images/app/dojo-family-account.webp" width={1600} height={1200} caption="A family account: siblings in one household, a 10% sibling discount applied to every invoice, and the family's guardians and subscription" />
+  <section class="section band-canvas">
+    <div class="container-custom">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="panel copy p-7 md:p-9">
+          <h2>Free dojo management software</h2>
 
-        <h3>4. Class and Schedule Management</h3>
-        <ul>
-          <li>Recurring weekly classes (beginner, intermediate, advanced, black belt)</li>
-          <li>Age and belt ranges per group (children, teens, adults)</li>
-          <li>Seminar and workshop scheduling</li>
-          <li>Term dates and closures, with automatic notices to families</li>
-          <li>Venues and rooms for multi-room dojos</li>
-        </ul>
+          <p>
+            BeltManager's Free plan is free forever for up to 25 active students. Every feature is included, from attendance to belt testing and the parent app, and no credit card is needed. Once you have more than 25 students, paid plans start at $29 a month. See the <a href="/free-martial-arts-software/">free martial arts software</a> guide for what the free plan covers, or the <a href="/pricing/">pricing page</a> for the details.
+          </p>
+        </div>
 
-        <h2>Free dojo management software</h2>
+        <div class="panel copy p-7 md:p-9">
+          <h2>Karate dojo management software</h2>
 
-        <p>
-          BeltManager's Free plan is free forever for up to 25 active students. Every feature is included, from attendance to belt testing and the parent app, and no credit card is needed. Once you have more than 25 students, paid plans start at $29 a month. See the <a href="/free-martial-arts-software/">free martial arts software</a> guide for what the free plan covers, or the <a href="/pricing/">pricing page</a> for the details.
-        </p>
+          <p>
+            BeltManager works for karate dojos. Set up your kyu and dan belts with your own names and colors, track attendance and time at each belt, see who is ready to test, and record belt test results with one tap. Karate-specific details are on our <a href="/karate-school-software/">karate school software</a> page.
+          </p>
+        </div>
+      </div>
 
-        <h2>Karate dojo management software</h2>
-
-        <p>
-          BeltManager works for karate dojos. Set up your kyu and dan belts with your own names and colors, track attendance and time at each belt, see who is ready to test, and record belt test results with one tap. Karate-specific details are on our <a href="/karate-school-software/">karate school software</a> page.
-        </p>
-
+      <div class="copy mt-14">
         <h2>Related Resources</h2>
 
-        <ul>
+        <ul class="link-cards">
           <li><a href="/martial-arts-software/">Martial Arts Software</a> — Complete platform overview</li>
           <li><a href="/karate-school-software/">Karate School Software</a> — Karate-specific features</li>
           <li><a href="/blog/karate-belts/">Understanding Karate Belts</a> — Belt system fundamentals</li>
@@ -318,126 +348,30 @@ const faqItems = [
           <li><a href="/martial-arts-billing-software/">Billing Software</a> — Payment processing details</li>
           <li><a href="/blog/best-martial-arts-software/">Software Comparison</a> — Detailed reviews</li>
         </ul>
-
       </div>
     </div>
   </section>
 
   <!-- FAQ Section -->
-  <FAQEnhanced
-    site="beltmanager"
-    pageUrl="https://beltmanager.com/dojo-management-software/"
-    title="Frequently Asked Questions About Dojo Management Software"
-    faqs={faqItems}
-  />
-
-  <!-- CTA Section -->
-  <section class="section bg-brand-red text-white">
+  <section class="band-white py-8 md:py-12">
     <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-4">Ready to Honor Tradition While Embracing Efficiency?</h2>
-        <p class="text-xl mb-8 opacity-95">
-          See how BeltManager respects dojo culture while streamlining operations with belt tracking, family management, and automated testing workflows.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary-large bg-white text-brand-red hover:bg-gray-100">Get started free</a>
-          <a href="/pricing/" class="btn-secondary-large border-white text-white hover:bg-white hover:bg-opacity-10">View Pricing</a>
-        </div>
-        <p class="mt-6 text-sm opacity-90">Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract</p>
+      <div class="mx-auto max-w-5xl">
+        <FAQEnhanced
+          site="beltmanager"
+          pageUrl="https://beltmanager.com/dojo-management-software/"
+          title="Frequently Asked Questions About Dojo Management Software"
+          faqs={faqItems}
+        />
       </div>
     </div>
   </section>
 
+  <CtaBand
+    title="Ready to Honor Tradition While Embracing Efficiency?"
+    text="See how BeltManager respects dojo culture while streamlining operations with belt tracking, family management, and automated testing workflows."
+    primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
+    secondary={{ href: '/pricing/', label: 'View Pricing' }}
+    note="Free for up to 25 students. Paid plans from $29 a month. • No credit card • No contract"
+  />
+
 </BaseLayout>
-
-<style>
-  .section {
-    padding: 4rem 0;
-  }
-
-  .prose {
-    max-width: none;
-  }
-
-  .prose h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .prose h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--brand-navy);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .prose p {
-    margin-bottom: 1.5rem;
-    color: #475569;
-    line-height: 1.7;
-  }
-
-  .prose ul {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-  }
-
-  .prose li {
-    margin-bottom: 0.5rem;
-    color: #475569;
-  }
-
-  .prose strong {
-    color: var(--brand-navy);
-    font-weight: 600;
-  }
-
-  .prose a {
-    color: var(--brand-red);
-    text-decoration: none;
-  }
-
-  .prose a:hover {
-    text-decoration: underline;
-  }
-
-  .btn-primary-large,
-  .btn-secondary-large {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 8px;
-    font-size: 1.125rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  .btn-primary-large:hover,
-  .btn-secondary-large:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary-large {
-    border: 2px solid;
-  }
-
-  @media (max-width: 768px) {
-    .section {
-      padding: 3rem 0;
-    }
-
-    .prose h2 {
-      font-size: 1.5rem;
-    }
-
-    .prose h3 {
-      font-size: 1.25rem;
-    }
-  }
-</style>

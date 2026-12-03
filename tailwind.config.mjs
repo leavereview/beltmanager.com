@@ -51,6 +51,12 @@ export default {
         // The app's display face (Archivo 700/900, self-hosted from public/fonts) — H1/H2 only.
         display: ['Archivo', 'Inter', 'system-ui', 'sans-serif'],
       },
+      // The app's depth tokens (#337): cards sit on the canvas with a hairline and a cool shadow.
+      boxShadow: {
+        card: '0 1px 2px rgb(20 22 31 / 0.04), 0 6px 16px -8px rgb(20 22 31 / 0.1)',
+        lift: '0 2px 4px rgb(20 22 31 / 0.05), 0 14px 28px -12px rgb(20 22 31 / 0.18)',
+        frame: '0 2px 6px rgb(20 22 31 / 0.06), 0 30px 60px -24px rgb(20 22 31 / 0.35)',
+      },
       backgroundImage: {
         // The app's belt-progression motif (white → black). Decoration only, never a state or rank.
         belt: 'linear-gradient(90deg, #E9E4D6 0 12.5%, #F5C518 12.5% 25%, #F0790E 25% 37.5%, #2E9E4F 37.5% 50%, #2563EB 50% 62.5%, #7C3AED 62.5% 75%, #8B5A2B 75% 87.5%, #14161F 87.5% 100%)',
