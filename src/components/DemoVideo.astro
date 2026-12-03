@@ -9,21 +9,45 @@ interface Props {
   placement: string;
   /** Load the poster eagerly (above the fold). */
   priority?: boolean;
+  /** Which cut to show: the US cut (12-hour times, month-first dates, "attendance", "belt testing") or the UK one. */
+  market?: 'us' | 'uk';
 }
 
-const { placement, priority = false } = Astro.props;
-const VIDEO_ID = 'xfVpSUjJu1I';
-const TITLE = 'BeltManager: martial arts school software, 90-second demo';
+const { placement, priority = false, market = 'us' } = Astro.props;
+
+const VIDEOS = {
+  us: {
+    id: 'US_VIDEO_ID',
+    title: 'BeltManager: martial arts school software, 70-second demo',
+    description:
+      'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take attendance, run a belt test and check kids in with the parent app.',
+    poster: '/images/app/demo-video-poster-us.webp',
+    uploadDate: 'US_UPLOAD_DATE',
+    duration: 'PT1M7S',
+  },
+  uk: {
+    id: 'xfVpSUjJu1I',
+    title: 'BeltManager: martial arts school software, 90-second demo',
+    description:
+      'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take the register, run a grading and check kids in with the parent app.',
+    poster: '/images/app/demo-video-poster.webp',
+    uploadDate: '2026-11-27',
+    duration: 'PT1M10S',
+  },
+} as const;
+
+const video = VIDEOS[market];
+const VIDEO_ID = video.id;
+const TITLE = video.title;
 
 const videoSchema = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: TITLE,
-  description:
-    'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take the register, run a grading and check kids in with the parent app.',
-  thumbnailUrl: 'https://beltmanager.com/images/app/demo-video-poster.webp',
-  uploadDate: '2026-11-27',
-  duration: 'PT1M10S',
+  description: video.description,
+  thumbnailUrl: `https://beltmanager.com${video.poster}`,
+  uploadDate: video.uploadDate,
+  duration: video.duration,
   embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_ID}`,
   contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
 };
@@ -41,7 +65,7 @@ const videoSchema = {
       data-ph-capture-attribute-placement={placement}
     >
       <img
-        src="/images/app/demo-video-poster.webp"
+        src={video.poster}
         width="1600"
         height="900"
         alt="Opening frame of the BeltManager demo: the app on a phone next to the line 'Martial arts school software that runs from your phone'"
