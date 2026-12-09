@@ -4,7 +4,7 @@ description: "Six martial arts platforms compared on published 2026 pricing, ran
 image: "/images/front-view-asian-people-practicing-taekwondo.jpg"
 imageAlt: "Students in white uniforms practicing punches side by side in a training hall"
 date: "2026-01-23"
-updatedDate: "2026-07-29"
+updatedDate: "2026-12-09"
 tags: ["Software"]
 author: "BeltManager Team"
 faqs:
@@ -153,7 +153,7 @@ We've written a fuller breakdown of what the no-cost options actually cover, and
 
 **Start from your student count, not the feature list.** Find your band on every platform first. That alone eliminates half the shortlist, and it's the number that will still be true in two years.
 
-**Decide whether rank is central.** If grading drives your class structure and student retention, a martial-arts-first platform earns its place. If you're a fitness gym that also teaches kickboxing, general software is fine and often better.
+**Decide whether rank is central.** If grading drives your class structure and student retention, a martial-arts-first platform earns its place. If you're a fitness gym that also teaches kickboxing, general software is fine and often better. If you're unsure which side you fall on, we've covered that decision on its own in [gym software vs martial arts software](/blog/gym-management-software-comparison/).
 
 **Price the whole thing, not the subscription.** Payment processing rates, SMS credits, branded apps and grading add-ons are where the real cost hides. Clubworx charges $10/month for grading events on its larger plans; Zen Planner reviewers report processing costs as a recurring complaint.
 
@@ -191,5 +191,5 @@ BeltManager is free for up to 25 students, with paid plans from $29 a month and 
 
 - [Martial Arts Software: Features, Pricing & How to Choose](/martial-arts-software/)
 - [Free Martial Arts Software: What the No-Cost Options Actually Cover](/free-martial-arts-software/)
-- [Martial Arts Gym Management Software Comparison](/blog/gym-management-software-comparison/)
+- [Gym Software vs Martial Arts Software: Which Does a Dojo Need?](/blog/gym-management-software-comparison/)
 - [Dojo Management Software](/dojo-management-software/)
