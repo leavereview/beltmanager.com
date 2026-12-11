@@ -1,0 +1,273 @@
+---
+// "What you pay now" calculator. US English. Compares what a school pays its current software
+// each month with BeltManager's price at the same number of active students.
+//
+// Competitor list prices are each vendor's own published price, read December 11, 2026
+// (Kicksite's four tiers were first verified in August 2026). They are only a starting
+// figure: the owner can overwrite it with their real bill, and the result always uses the
+// number in the box. Zen Planner publishes no price by school size, so it has no prefill.
+// If a vendor changes its prices, change VENDORS below and the "checked" date.
+import { appLink } from '../utils/appLink';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../components/seo/BreadcrumbsEnhanced.astro';
+import FAQEnhanced from '../components/seo/FAQEnhanced.astro';
+import Sources from '../components/switch/Sources.astro';
+
+const CHECKED = 'December 11, 2026';
+
+// tiers: [highest student count in the tier, monthly price in dollars]; null = no upper limit.
+const VENDORS = [
+  { id: 'kicksite', name: 'Kicksite', tiers: [[25, 49], [50, 99], [100, 149], [null, 199]], note: 'Kicksite lists four prices by active students.' },
+  { id: 'martialytics', name: 'Martialytics', tiers: [[50, 69], [100, 99], [200, 129], [null, 199]], note: 'Martialytics lists four prices by active students.' },
+  { id: 'spark', name: 'Spark Membership', tiers: [[null, 199]], note: 'Spark’s pricing page lists $199 a month for any size; its help center says $249. Use the figure on your bill.' },
+  { id: 'mystudio', name: 'MyStudio', tiers: [[null, 79]], note: 'MyStudio lists Essentials at $79, Growth at $159 and Scale at $239 a month. Essentials is filled in; change it if you are on another plan.' },
+  { id: 'zenplanner', name: 'Zen Planner', tiers: [], note: 'Zen Planner doesn’t publish a price by school size. Enter what you pay.' },
+  { id: 'other', name: 'Something else', tiers: [], note: 'Enter what you pay each month.' },
+];
+
+const faqItems = [
+  {
+    question: 'Where do the prices in this calculator come from?',
+    answer: `Each starting figure is the vendor's own published list price, read on ${CHECKED}. List prices leave out text messaging, branded apps, payment processing and any discount you negotiated, so replace the figure with the amount on your own bill. The result always uses the number you enter.`,
+    links: [{ text: 'Compare platforms', url: '/compare/' }],
+  },
+  {
+    question: 'What does BeltManager cost?',
+    answer:
+      'BeltManager is free for up to 25 active students, $29 a month for up to 75, $49 for up to 150 and $79 for unlimited students. Every feature is on every plan and there is no contract. Trials, inactive students and inquiries are not counted.',
+    links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Is price the only thing I should compare?',
+    answer:
+      'No. Several of these products do things BeltManager does not, including card billing for US schools, which BeltManager is adding in 2027, text messaging and websites. If you rely on those, a higher price can be the right choice. Our comparison pages say where each competitor is the better fit.',
+    links: [{ text: 'Compare platforms', url: '/compare/' }],
+  },
+  {
+    question: 'How hard is it to switch?',
+    answer:
+      'You export your student list from your current system as a CSV file and import it into BeltManager, with a preview of every row and a 24-hour undo. Card details never move by spreadsheet from any system. Our switching guides cover the export step for each product.',
+    links: [{ text: 'Switching guides', url: '/switch/' }],
+  },
+];
+---
+
+<BaseLayout
+  title="Martial Arts Software Cost Calculator: What You Pay Now"
+  description="Enter your student count and what your school software costs each month. See the BeltManager price at the same size and the difference over a year. List prices checked December 2026."
+  lang="en-US"
+>
+  <BreadcrumbsEnhanced
+    site="beltmanager"
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Compare', href: '/compare/' },
+      { label: 'Software cost calculator', href: '/martial-arts-software-cost-calculator/' },
+    ]}
+  />
+
+  <section class="bg-gradient-to-br from-brand-navy to-gray-900 text-white py-14">
+    <div class="container-custom max-w-3xl">
+      <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Calculator</span>
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">What does your school software cost you?</h1>
+      <p class="text-lg text-gray-300">
+        Pick what you use now and enter your active students. We fill in the published list price; change it to what you really pay. You'll see the BeltManager price at the same size and the difference over a year.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-3xl">
+      <form id="cost-form" class="card p-6 space-y-6" data-vendors={JSON.stringify(VENDORS)}>
+        <div>
+          <label for="cost-vendor" class="block font-semibold text-brand-navy mb-2">What do you use now?</label>
+          <select id="cost-vendor" class="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg bg-white">
+            {VENDORS.map((v) => <option value={v.id}>{v.name}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="cost-students" class="block font-semibold text-brand-navy mb-2">Active students</label>
+          <input id="cost-students" type="number" inputmode="numeric" min="1" max="5000" step="1" value="60" class="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg" />
+        </div>
+        <div>
+          <label for="cost-current" class="block font-semibold text-brand-navy mb-2">What you pay each month ($)</label>
+          <input id="cost-current" type="number" inputmode="decimal" min="0" max="5000" step="1" class="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg" aria-describedby="cost-note" />
+          <p id="cost-note" class="text-sm text-gray-600 mt-2"></p>
+        </div>
+        <div>
+          <label for="cost-extras" class="block font-semibold text-brand-navy mb-2">Extras each month, if any ($)</label>
+          <input id="cost-extras" type="number" inputmode="decimal" min="0" max="5000" step="1" value="0" class="w-full border border-gray-300 rounded-lg px-4 py-3 text-lg" aria-describedby="cost-extras-note" />
+          <p id="cost-extras-note" class="text-sm text-gray-600 mt-2">Text credits, a branded app, a website add-on. Leave at 0 if you're not sure.</p>
+        </div>
+      </form>
+
+      <div id="cost-result" class="card p-6 mt-6 border-t-4 border-brand-red" aria-live="polite">
+        <h2 class="text-2xl font-bold text-brand-navy mb-4">Your numbers</h2>
+        <dl class="space-y-3 text-gray-700">
+          <div class="flex justify-between gap-4"><dt>You pay now</dt><dd id="cost-out-current" class="font-semibold text-right"></dd></div>
+          <div class="flex justify-between gap-4"><dt id="cost-out-plan-label">BeltManager</dt><dd id="cost-out-bm" class="font-semibold text-right"></dd></div>
+          <div class="flex justify-between gap-4 border-t border-gray-200 pt-3 text-lg"><dt class="font-bold text-brand-navy">Difference over a year</dt><dd id="cost-out-year" class="font-bold text-brand-navy text-right"></dd></div>
+        </dl>
+        <p id="cost-out-summary" class="text-gray-700 mt-4"></p>
+        <p class="text-sm text-gray-600 mt-4">
+          Schools that join on or before March 31, 2027 pay nothing until then. US card billing is not in BeltManager yet; it is coming in 2027. If you bill members through your software today, see the <a href="/compare/" class="text-brand-red hover:underline">comparison pages</a> before you decide.
+        </p>
+        <div class="mt-6">
+          <a href={appLink(Astro.url.pathname, 'calculator')} class="btn-primary">Get started free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray-50">
+    <div class="container-custom max-w-3xl">
+      <h2 class="text-2xl font-bold text-brand-navy mb-4">The list prices we start from</h2>
+      <p class="text-gray-700 mb-4">Monthly list prices in US dollars from each vendor's own pricing page, checked {CHECKED}, before text messaging, branded apps and payment processing.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-gray-700">
+          <thead>
+            <tr class="border-b border-gray-300">
+              <th scope="col" class="py-2 pr-4">Software</th>
+              <th scope="col" class="py-2">Published monthly price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-200"><th scope="row" class="py-2 pr-4 font-semibold">BeltManager</th><td class="py-2">Free to 25 students; $29 to 75; $49 to 150; $79 unlimited</td></tr>
+            <tr class="border-b border-gray-200"><th scope="row" class="py-2 pr-4 font-semibold">Kicksite</th><td class="py-2">$49 to 25 students; $99 to 50; $149 to 100; $199 above</td></tr>
+            <tr class="border-b border-gray-200"><th scope="row" class="py-2 pr-4 font-semibold">Martialytics</th><td class="py-2">$69 to 50 students; $99 to 100; $129 to 200; $199 above</td></tr>
+            <tr class="border-b border-gray-200"><th scope="row" class="py-2 pr-4 font-semibold">Spark Membership</th><td class="py-2">$199 for any size on its pricing page; $249 in its help center</td></tr>
+            <tr class="border-b border-gray-200"><th scope="row" class="py-2 pr-4 font-semibold">MyStudio</th><td class="py-2">Essentials $79, Growth $159, Scale $239, each with unlimited students</td></tr>
+            <tr><th scope="row" class="py-2 pr-4 font-semibold">Zen Planner</th><td class="py-2">No price by school size published; enter your own bill</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-700 mt-6">
+        Read the detail for each: <a href="/compare/kicksite/" class="text-brand-red hover:underline">Kicksite</a>, <a href="/compare/martialytics/" class="text-brand-red hover:underline">Martialytics</a>, <a href="/compare/spark-membership/" class="text-brand-red hover:underline">Spark Membership</a>, <a href="/compare/mystudio/" class="text-brand-red hover:underline">MyStudio</a> and <a href="/compare/zen-planner/" class="text-brand-red hover:underline">Zen Planner</a>.
+      </p>
+    </div>
+  </section>
+
+  <FAQEnhanced
+    faqs={faqItems}
+    title="Software Cost Calculator — Common Questions"
+    site="beltmanager"
+    pageUrl="https://beltmanager.com/martial-arts-software-cost-calculator/"
+  />
+
+  <Sources
+    heading="Sources"
+    accessed={`Vendor pricing pages accessed ${CHECKED}`}
+    items={[
+      { label: 'Kicksite: Pricing', url: 'https://www.kicksite.com/pricing' },
+      { label: 'Martialytics: Pricing', url: 'https://www.martialytics.com/pricing' },
+      { label: 'Spark Membership: Pricing', url: 'https://sparkmembership.com/pricing/' },
+      { label: 'Spark help center: How much is Spark?', url: 'https://help.sparkmembership.com/en/articles/5184919-how-much-is-spark' },
+      { label: 'MyStudio: Pricing', url: 'https://www.mystudio.io/pricing' },
+      { label: 'Zen Planner: Pricing', url: 'https://zenplanner.com/pricing/' },
+    ]}
+  />
+</BaseLayout>
+
+<script>
+  type Tier = [number | null, number];
+  interface Vendor {
+    id: string;
+    name: string;
+    tiers: Tier[];
+    note: string;
+  }
+
+  const form = document.getElementById('cost-form');
+  const vendorEl = document.getElementById('cost-vendor') as HTMLSelectElement | null;
+  const studentsEl = document.getElementById('cost-students') as HTMLInputElement | null;
+  const currentEl = document.getElementById('cost-current') as HTMLInputElement | null;
+  const extrasEl = document.getElementById('cost-extras') as HTMLInputElement | null;
+
+  const vendors: Vendor[] = form?.dataset.vendors ? (JSON.parse(form.dataset.vendors) as Vendor[]) : [];
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  /** BeltManager's price for a number of active students. */
+  function beltManagerPlan(students: number): { name: string; price: number } {
+    if (students <= 25) return { name: 'Free', price: 0 };
+    if (students <= 75) return { name: 'Club', price: 29 };
+    if (students <= 150) return { name: 'School', price: 49 };
+    return { name: 'Academy', price: 79 };
+  }
+
+  function listPrice(vendor: Vendor | undefined, students: number): number | null {
+    if (!vendor) return null;
+    const tier = vendor.tiers.find(([max]) => max === null || students <= max);
+    return tier ? tier[1] : null;
+  }
+
+  function readNumber(el: HTMLInputElement | null, fallback: number): number {
+    const value = el ? Number.parseFloat(el.value) : Number.NaN;
+    return Number.isFinite(value) && value >= 0 ? value : fallback;
+  }
+
+  function setText(id: string, text: string): void {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  /** True once the owner has typed their own monthly figure; a prefill never overwrites it. */
+  let currentEdited = false;
+
+  function prefill(): void {
+    const vendor = vendors.find((v) => v.id === vendorEl?.value);
+    const students = Math.max(1, Math.round(readNumber(studentsEl, 1)));
+    setText('cost-note', vendor ? `${vendor.note} Change the figure to match your own bill.` : '');
+    if (currentEdited || !currentEl) return;
+    const price = listPrice(vendor, students);
+    currentEl.value = price === null ? '' : String(price);
+  }
+
+  function render(): void {
+    const students = Math.max(1, Math.round(readNumber(studentsEl, 1)));
+    const plan = beltManagerPlan(students);
+    const hasCurrent = currentEl !== null && currentEl.value.trim() !== '';
+    const current = readNumber(currentEl, 0) + readNumber(extrasEl, 0);
+
+    setText('cost-out-plan-label', `BeltManager (${plan.name} plan, ${students} students)`);
+    setText('cost-out-bm', plan.price === 0 ? 'Free' : `${dollars.format(plan.price)} a month`);
+
+    if (!hasCurrent) {
+      setText('cost-out-current', 'Enter what you pay');
+      setText('cost-out-year', '');
+      setText('cost-out-summary', 'Enter what you pay each month to see the difference.');
+      return;
+    }
+
+    const yearly = (current - plan.price) * 12;
+    setText('cost-out-current', `${dollars.format(current)} a month`);
+    if (yearly > 0) {
+      setText('cost-out-year', `${dollars.format(yearly)} less on BeltManager`);
+      setText('cost-out-summary', `At ${students} active students you would pay ${dollars.format(current * 12)} a year now and ${dollars.format(plan.price * 12)} a year on BeltManager.`);
+    } else if (yearly < 0) {
+      setText('cost-out-year', `${dollars.format(-yearly)} more on BeltManager`);
+      setText('cost-out-summary', 'What you pay now is lower than BeltManager at this size. Price is not a reason to switch.');
+    } else {
+      setText('cost-out-year', 'No difference');
+      setText('cost-out-summary', 'The two cost the same at this size. Compare the features instead.');
+    }
+  }
+
+  vendorEl?.addEventListener('change', () => {
+    currentEdited = false;
+    prefill();
+    render();
+  });
+  studentsEl?.addEventListener('input', () => {
+    prefill();
+    render();
+  });
+  currentEl?.addEventListener('input', () => {
+    currentEdited = true;
+    render();
+  });
+  extrasEl?.addEventListener('input', render);
+  form?.addEventListener('submit', (event) => event.preventDefault());
+
+  prefill();
+  render();
+</script>

@@ -1,0 +1,110 @@
+---
+// Export guide: MyStudio → BeltManager. US English. Sourced to MyStudio's own help center
+// and Terms of Service, accessed December 11, 2026. MyStudio publishes no step-by-step
+// article for exporting the full member list and no column list, so the guide says where
+// its articles place an Export button and what to check, and never invents steps.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import ImportSteps from '../../components/switch/ImportSteps.astro';
+import Sources from '../../components/switch/Sources.astro';
+import RelatedGuides from '../../components/switch/RelatedGuides.astro';
+
+const PRIMARY_URL = 'https://help.mystudio.io/primary-customers-overview';
+const ALL_CUSTOMERS_URL = 'https://help.mystudio.io/all-customers-overview-1';
+const TESTING_URL = 'https://help.mystudio.io/v2-testing-event-grading-and-rank-advancement';
+const PAYMENTS_URL = 'https://help.mystudio.io/exporting-payment-history';
+const TERMS_URL = 'https://www.mystudio.io/terms-of-service';
+---
+
+<BaseLayout
+  title="How to Export Your Members from MyStudio"
+  description="Where MyStudio's Export buttons are, what its help center does and doesn't document, and how to import your members into BeltManager. Sourced to MyStudio, December 2026."
+  type="article"
+  schemaType="Article"
+  publishedDate="2026-12-11"
+  modifiedDate="2026-12-11"
+  lang="en-US"
+>
+  <BreadcrumbsEnhanced
+    site="beltmanager"
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Switching guides', href: '/switch/' },
+      { label: 'MyStudio', href: '/switch/mystudio/' },
+    ]}
+  />
+
+  <section class="bg-gradient-to-br from-brand-navy to-gray-900 text-white py-14">
+    <div class="container-custom max-w-3xl">
+      <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Switching guide</span>
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">How to export your members from MyStudio</h1>
+      <p class="text-lg text-gray-300">
+        MyStudio's help center describes several Export buttons but has no single article for downloading your whole member list. Here's where the buttons are, what to check in the files, and how to bring them into BeltManager.
+      </p>
+      <p class="text-sm text-gray-400 mt-4">Checked against MyStudio's help center and Terms of Service on December 11, 2026.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-3xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">How MyStudio holds a family</h2>
+      <p class="text-gray-700 mb-8">
+        MyStudio's help center [1] describes a <strong>primary customer</strong>, the buyer who pays, with one or more <strong>participants</strong> under them. In BeltManager terms the primary customer is the parent or guardian and each participant is a student. You need both halves: the participant's name and date of birth, and the primary customer's name, email and phone.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where the Export buttons are</h2>
+      <ul class="space-y-3 text-gray-700 mb-6 list-disc pl-6">
+        <li><strong>Primary customers.</strong> The article on the primary customers table [1] mentions an <strong>Export</strong> button above the table. The table shows customer name, participants, email and mobile.</li>
+        <li><strong>All customers.</strong> The article [2] lists <strong>Export</strong> as a bulk action that downloads customers' sign-up and payment information.</li>
+        <li><strong>Belt test events.</strong> The testing events article [3] describes an export of attendees that includes each participant's name, age, current rank and next rank.</li>
+        <li><strong>Payment history.</strong> <strong>Payment History → choose a category → adjust the dates → Export</strong> downloads a CSV [4]. BeltManager doesn't import past payments, but keep the file for your records.</li>
+      </ul>
+      <p class="text-gray-700 mb-8">
+        None of these articles lists the columns in the file, and MyStudio has an older "Classic" version and a newer one, so your screen may differ. If you can't find an export that includes participants' dates of birth, ask MyStudio support for a participant list with date of birth, current rank and the primary customer's contact details.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Open the file before you import it</h2>
+      <ul class="space-y-2 text-gray-700 mb-6 list-disc pl-6">
+        <li>one row per participant (student), not one row per paying customer;</li>
+        <li>first and last name of the participant;</li>
+        <li>date of birth, which BeltManager needs for every student;</li>
+        <li>the primary customer's name, email and phone, to map to <code>Guardian name</code>, <code>Guardian email</code> and <code>Guardian phone</code>;</li>
+        <li>the participant's current rank, to map to <code>Current belt</code>;</li>
+        <li>the program they attend, to map to <code>Group</code>.</li>
+      </ul>
+      <p class="text-gray-700 mb-8">
+        If the customer file and the rank file are separate, paste the rank into a <code>Current belt</code> column beside each participant, or <a href="/contact/" class="text-brand-red hover:underline">ask us</a> and we'll help you line the two up.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Saved cards and your subscription</h2>
+      <p class="text-gray-700 mb-4">
+        MyStudio's Terms of Service [5] say it will not transfer or export payment tokens under any circumstances, so saved cards can't come with you to any other system. BeltManager never imports cards either.
+      </p>
+      <p class="text-gray-700">
+        <strong>Before you cancel MyStudio:</strong> the same terms say subscriptions renew automatically unless you give written notice at least 14 days before your term ends. Check the term in your order form, give notice in writing, and keep your billing running there until your families are set up in BeltManager.
+      </p>
+    </div>
+  </section>
+
+  <ImportSteps variant="us" from="MyStudio" />
+
+  <Sources
+    heading="Sources"
+    accessed="MyStudio help center and Terms of Service accessed December 11, 2026"
+    items={[
+      { label: 'MyStudio: Primary customers overview', url: PRIMARY_URL },
+      { label: 'MyStudio: All customers overview', url: ALL_CUSTOMERS_URL },
+      { label: 'MyStudio: Testing events and rank advancement', url: TESTING_URL },
+      { label: 'MyStudio: Exporting payment history', url: PAYMENTS_URL },
+      { label: 'MyStudio: Terms of Service', url: TERMS_URL, note: 'sections 4.6 and 14.8' },
+    ]}
+  />
+
+  <section class="bg-gray-50 py-8">
+    <div class="container-custom max-w-3xl text-gray-700">
+      Still deciding? See <a href="/compare/mystudio/" class="text-brand-red hover:underline">BeltManager vs MyStudio</a>, or work out the difference with the <a href="/martial-arts-software-cost-calculator/" class="text-brand-red hover:underline">software cost calculator</a>.
+    </div>
+  </section>
+
+  <RelatedGuides current="/switch/mystudio/" />
+</BaseLayout>

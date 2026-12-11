@@ -1,0 +1,110 @@
+---
+// Export guide: Spark Membership → BeltManager. US English. Every Spark step is sourced to
+// Spark's own help center, accessed December 11, 2026. Spark's export article does not list
+// the file's columns or say whether former students are included, and the guide says so.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import ImportSteps from '../../components/switch/ImportSteps.astro';
+import Sources from '../../components/switch/Sources.astro';
+import RelatedGuides from '../../components/switch/RelatedGuides.astro';
+
+const EXPORT_URL = 'https://help.sparkmembership.com/en/articles/14288856-how-to-export-all-contacts-to-excel-for-the-all-contacts-report';
+const CURRENT_RANKS_URL = 'https://help.sparkmembership.com/en/articles/14288070-current-ranks-report';
+const RANK_HISTORY_URL = 'https://help.sparkmembership.com/en/articles/14291496-rank-history-report';
+const CARD_EXPORT_URL = 'https://help.sparkmembership.com/en/articles/5561325-exporting-card-data-from-usaepay';
+---
+
+<BaseLayout
+  title="How to Export Your Students from Spark Membership"
+  description="Download your Spark Membership contacts as a CSV, find each student's rank and promotion date, and import the file into BeltManager. Sourced to Spark's help center, December 2026."
+  type="article"
+  schemaType="Article"
+  publishedDate="2026-12-11"
+  modifiedDate="2026-12-11"
+  lang="en-US"
+>
+  <BreadcrumbsEnhanced
+    site="beltmanager"
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Switching guides', href: '/switch/' },
+      { label: 'Spark Membership', href: '/switch/spark-membership/' },
+    ]}
+  />
+
+  <section class="bg-gradient-to-br from-brand-navy to-gray-900 text-white py-14">
+    <div class="container-custom max-w-3xl">
+      <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Switching guide</span>
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">How to export your students from Spark Membership</h1>
+      <p class="text-lg text-gray-300">
+        Spark lets you download your contacts as a spreadsheet yourself. Here's where the button is, where to find ranks and promotion dates, what to know about saved cards, and how to bring the file into BeltManager.
+      </p>
+      <p class="text-sm text-gray-400 mt-4">Checked against Spark's help center on December 11, 2026.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-3xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Export your contacts</h2>
+      <p class="text-gray-700 mb-4">Spark's help article <em>How to export all contacts to Excel for the All Contacts report</em> [1] gives these steps:</p>
+      <ol class="space-y-3 text-gray-700 mb-6 list-decimal pl-6">
+        <li>In the left menu, open <strong>Contacts</strong>, then <strong>View Students</strong>.</li>
+        <li>Scroll to the bottom of the list.</li>
+        <li>Click <strong>Export all contacts to Excel</strong>. Despite the label, the article describes the download as a CSV file, which is what BeltManager imports.</li>
+      </ol>
+      <p class="text-gray-700 mb-8">
+        The article doesn't list the columns in the file, or say whether former students are included. Open the file before you import it and delete the rows for students who no longer train with you.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Find each student's rank and promotion date</h2>
+      <p class="text-gray-700 mb-4">
+        If the contacts file doesn't carry ranks, Spark has two reports that do:
+      </p>
+      <ul class="space-y-2 text-gray-700 mb-6 list-disc pl-6">
+        <li><strong>Reports → Ranks → Report: Current Ranks</strong> [2] lists each student's latest rank and style.</li>
+        <li><strong>Reports → Rank → Report: Rank History</strong> [3] lists name, style, rank and the date of each promotion for a date range you choose.</li>
+      </ul>
+      <p class="text-gray-700 mb-8">
+        Spark's articles don't say whether these two reports can be downloaded. If you can't export them, copy the current rank into a <code>Current belt</code> column in your contacts file by hand, or <a href="/contact/" class="text-brand-red hover:underline">ask us</a> and we'll help you line the two up.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Open the file before you import it</h2>
+      <ul class="space-y-2 text-gray-700 mb-6 list-disc pl-6">
+        <li>first and last name (in two columns, or one you need to split);</li>
+        <li>date of birth, which BeltManager needs for every student;</li>
+        <li>parent or guardian name, email and phone for students under 18. Spark stores guardian names on the student, so check there is an email or phone beside each one;</li>
+        <li>the student's current rank, to map to <code>Current belt</code>;</li>
+        <li>the class or program they attend, to map to <code>Group</code>.</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Saved cards and billing</h2>
+      <p class="text-gray-700 mb-4">
+        Spark's help center [4] says Spark itself charges nothing to export your saved cards, but the transfer is handled by its card vault, USAePay, which can approve or refuse a request, charges a minimum of $500 for up to 1,000 cards and takes about four weeks on average.
+      </p>
+      <p class="text-gray-700">
+        You don't need that transfer to move to BeltManager: BeltManager never imports cards from another system. <strong>Before you cancel Spark:</strong> check your cancellation terms with Spark in writing, and keep your billing running there until your families are set up in BeltManager.
+      </p>
+    </div>
+  </section>
+
+  <ImportSteps variant="us" from="Spark" />
+
+  <Sources
+    heading="Sources"
+    accessed="Spark Membership help center pages accessed December 11, 2026"
+    items={[
+      { label: 'Spark: How to export all contacts to Excel for the All Contacts report', url: EXPORT_URL },
+      { label: 'Spark: Current Ranks report', url: CURRENT_RANKS_URL },
+      { label: 'Spark: Rank History report', url: RANK_HISTORY_URL },
+      { label: 'Spark: Exporting card data from USAePay', url: CARD_EXPORT_URL },
+    ]}
+  />
+
+  <section class="bg-gray-50 py-8">
+    <div class="container-custom max-w-3xl text-gray-700">
+      Still deciding? See <a href="/compare/spark-membership/" class="text-brand-red hover:underline">BeltManager vs Spark Membership</a>, or work out the difference with the <a href="/martial-arts-software-cost-calculator/" class="text-brand-red hover:underline">software cost calculator</a>.
+    </div>
+  </section>
+
+  <RelatedGuides current="/switch/spark-membership/" />
+</BaseLayout>

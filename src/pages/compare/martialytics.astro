@@ -1,0 +1,232 @@
+---
+// BeltManager vs Martialytics. US English. Every Martialytics fact below was read on
+// Martialytics' own pages on December 11, 2026 (martialytics.com/pricing, martialytics.com,
+// martialytics.com/switch). No customer counts, no claims about why schools leave, and no
+// "they lack X" claims: where a Martialytics page did not mention something, the table says
+// "Not stated" or leaves it out.
+import { appLink } from '../../utils/appLink';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import FeaturedAnswer from '../../components/seo/FeaturedAnswer.astro';
+import ComparisonTable from '../../components/seo/ComparisonTable.astro';
+import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
+import Sources from '../../components/switch/Sources.astro';
+
+const comparisonRows = [
+  { label: 'Belt & rank progression built in', values: [true, true] },
+  { label: 'Price at 20 students', values: ['Free (up to 25 students)', '$69/mo'], highlight: true },
+  { label: 'Price at 60 students', values: ['$29/mo', '$99/mo'], highlight: true },
+  { label: 'Price at 120 students', values: ['$49/mo', '$129/mo'], highlight: true },
+  { label: 'Price at 250 students', values: ['$79/mo', '$199/mo'], highlight: true },
+  { label: 'Who counts toward the price', values: ['Active students', 'Active students'] },
+  { label: 'Free plan', values: ['Yes, up to 25 students', 'No (30-day free trial, no card)'], highlight: true },
+  { label: 'All features on every plan', values: [true, true] },
+  { label: 'Contract', values: ['None', 'None; 10% off for annual billing'] },
+  { label: 'Card and bank billing for members', values: ['US card billing coming in 2027', 'Yes, through your own Stripe or GoCardless account'], highlight: true },
+  { label: 'App for families', values: ['Free parent app (one shared app)', 'Branded student app, included'] },
+  { label: 'Online class booking', values: ['RSVP only', true] },
+  { label: 'Attendance and tablet check-in', values: [true, true] },
+  { label: 'Ready-to-test list from attendance', values: [true, true] },
+  { label: 'School website and marketing automation', values: [false, true] },
+  { label: 'Years in market', values: ['Newer platform', 'Long established'] },
+];
+
+const faqItems = [
+  {
+    question: 'How much does Martialytics cost compared to BeltManager?',
+    answer:
+      "Martialytics publishes four prices by active student count: $69 a month for up to 50 students, $99 for 51 to 100, $129 for 101 to 200 and $199 for 201 or more, with every feature on every plan and 10% off for annual billing. BeltManager is free for up to 25 students, then $29 a month for up to 75, $49 for up to 150 and $79 for unlimited. Both count active students only. Checked against martialytics.com/pricing on December 11, 2026.",
+    links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Is BeltManager better than Martialytics?',
+    answer:
+      'On price, yes at every school size, and BeltManager has a free plan where Martialytics has a 30-day trial. On breadth, no. Martialytics takes card and bank payments today, includes a branded student app, online booking, a school website and marketing automation, and has been running for years. If you need to bill members by card this month, Martialytics can and BeltManager cannot yet.',
+    links: [{ text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }],
+  },
+  {
+    question: 'Does Martialytics take a cut of my payments?',
+    answer:
+      'Its pricing page says no: payments run through your own Stripe or GoCardless account at their standard rates, with no markup from Martialytics. BeltManager does not take US card payments yet; card billing for US schools is coming in 2027.',
+    links: [{ text: 'Billing and payments', url: '/martial-arts-billing-software/' }],
+  },
+  {
+    question: 'Can I move my students from Martialytics to BeltManager?',
+    answer:
+      'Yes. Martialytics lets you download your student list as a CSV file yourself, and BeltManager imports it with a preview of every row and a 24-hour undo. Our Martialytics guide walks through the export and the import. Card details never move by spreadsheet, from any system.',
+    links: [{ text: 'Export your students from Martialytics', url: '/switch/martialytics/' }],
+  },
+  {
+    question: 'Where does Martialytics genuinely win?',
+    answer:
+      'Payments and breadth. It bills members by card or bank debit now, its student app carries your own branding, families can book classes online, and it bundles a website and marketing tools. It also says it handles the switch for you at no charge. For a larger school that wants one system for everything today, those are real advantages.',
+    links: [],
+  },
+];
+
+const schemaMarkup = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'BeltManager vs Martialytics: Pricing and Features Compared',
+  description:
+    'Side-by-side comparison of BeltManager and Martialytics: published pricing at every school size, billing, apps and belt tracking.',
+  author: { '@type': 'Organization', name: 'BeltManager' },
+  publisher: { '@type': 'Organization', name: 'BeltManager' },
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+};
+---
+
+<BaseLayout
+  title="BeltManager vs Martialytics: Pricing & Features Compared"
+  description="BeltManager vs Martialytics for martial arts schools. Martialytics is $69–$199/month by student count; BeltManager is free to 25 students, then $29–$79. Dec 2026."
+  lang="en-US"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
+
+  <BreadcrumbsEnhanced
+    site="beltmanager"
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Compare', href: '/compare/' },
+      { label: 'vs Martialytics', href: '/compare/martialytics/' },
+    ]}
+  />
+
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-navy to-gray-900 text-white py-16">
+    <div class="container-custom relative">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Platform Comparison</span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">BeltManager vs Martialytics</h1>
+        <p class="text-xl text-gray-300 mb-8">
+          Both are built for martial arts schools and both track belts from attendance. Martialytics does more today, including card billing. BeltManager costs less at every size and is free for small schools.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary text-lg px-8 py-4">Try BeltManager Free</a>
+          <a href="#comparison" class="btn-secondary text-lg px-8 py-4">See Feature Table</a>
+        </div>
+        <p class="text-sm text-gray-400 mt-6">Martialytics details checked against its own website on December 11, 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <FeaturedAnswer question="How does BeltManager compare to Martialytics?">
+    Martialytics is an established martial arts platform priced by active students: $69 a month up to 50 students, $99 to 100, $129 to 200 and $199 above that, with every feature included and card or bank billing through your own Stripe or GoCardless account. BeltManager is free up to 25 students and $29, $49 or $79 a month beyond that, but US card billing is not available until 2027. Checked December 11, 2026.
+  </FeaturedAnswer>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">The honest summary</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card p-6 border-t-4 border-gray-300">
+          <h3 class="font-bold text-brand-navy text-lg mb-3">Choose Martialytics if…</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li>You need to bill members by card or bank debit now.</li>
+            <li>You want a student app with your school's own branding.</li>
+            <li>You want families to book classes online, with waitlists.</li>
+            <li>You want a website and marketing automation in the same system.</li>
+          </ul>
+        </div>
+        <div class="card p-6 border-t-4 border-brand-red">
+          <h3 class="font-bold text-brand-navy text-lg mb-3">Choose BeltManager if…</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li>You have 25 students or fewer and want software that stays free.</li>
+            <li>Cost matters: BeltManager is $69 to $120 a month less at the sizes in the table.</li>
+            <li>You collect dues outside your software today (cash, check, bank transfer) and mainly need attendance, belts and families in one place.</li>
+            <li>Most of your students are children: every student under 18 has a parent or guardian on their record, and parents get a free app.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison" class="section bg-gray-50">
+    <div class="container-custom max-w-4xl">
+      <ComparisonTable
+        title="BeltManager vs Martialytics"
+        description="Martialytics figures taken from its own pricing and product pages on December 11, 2026."
+        headers={['Feature', 'BeltManager', 'Martialytics']}
+        rows={comparisonRows}
+      />
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">What each one costs as you grow</h2>
+      <p class="text-gray-700 mb-4">
+        Both products price by active students and both include every feature on every plan, so the comparison is simple. Martialytics starts at $69 a month and reaches $199 at 201 students. BeltManager starts free and tops out at $79 a month for unlimited students.
+      </p>
+      <p class="text-gray-700 mb-8">
+        At 120 students that is $129 against $49 a month, or $960 a year. Put your own numbers into the <a href="/martial-arts-software-cost-calculator/" class="text-brand-red hover:underline">software cost calculator</a>, and see the <a href="/pricing/" class="text-brand-red hover:underline">pricing page</a> for what each BeltManager plan includes.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where Martialytics is the safer pick</h2>
+      <p class="text-gray-700 mb-4">
+        <strong>Getting paid.</strong> Martialytics runs recurring plans, class passes and pay-as-you-go through your own Stripe or GoCardless account, and says it adds no markup. BeltManager records payments you take elsewhere; card billing for US schools is coming in 2027. If automatic billing is the reason you want software, choose Martialytics.
+      </p>
+      <p class="text-gray-700 mb-8">
+        <strong>Breadth and track record.</strong> A branded student app, online booking, a school website and marketing automation are all included, and the product has years of schools behind it. BeltManager is newer and narrower on purpose.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where we think BeltManager is the better fit</h2>
+      <p class="text-gray-700 mb-4">
+        <strong>Small and growing schools.</strong> Free up to 25 students with every feature, and $29 a month up to 75. You can sign up tonight and run a real week of classes before deciding anything.
+      </p>
+      <p class="text-gray-700 mb-4">
+        <strong>Schools full of kids.</strong> BeltManager is built around the family: a guardian is required for every student under 18, siblings share one household, and parents use a free app to see classes, reply to RSVPs and check in.
+      </p>
+      <p class="text-gray-700">
+        <strong>Leaving is easy too.</strong> Your student list imports from a CSV with a preview and a 24-hour undo. The <a href="/switch/martialytics/" class="text-brand-red hover:underline">Martialytics switching guide</a> shows the export step by step.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-brand-navy text-white text-center">
+    <div class="container-custom">
+      <h2 class="text-3xl font-bold mb-3">Try BeltManager — Free for Up to 25 Students</h2>
+      <p class="text-white/80 text-lg mb-8 max-w-xl mx-auto">Every feature on every plan, no demo call required.</p>
+      <a href={appLink(Astro.url.pathname, 'bottom')} class="inline-block bg-brand-red text-white px-10 py-4 rounded-xl font-semibold text-lg hover:bg-red-700 transition-colors">
+        Get started free &rarr;
+      </a>
+      <p class="text-white/50 text-sm mt-3">Free up to 25 students &middot; Paid plans from $29 a month &middot; No card required</p>
+    </div>
+  </section>
+
+  <FAQEnhanced
+    faqs={faqItems}
+    title="BeltManager vs Martialytics — Common Questions"
+    site="beltmanager"
+    pageUrl="https://beltmanager.com/compare/martialytics/"
+  />
+
+  <Sources
+    heading="Sources"
+    accessed="Martialytics pages accessed December 11, 2026"
+    items={[
+      { label: 'Martialytics: Pricing', url: 'https://www.martialytics.com/pricing', note: 'prices, trial, contract, payment fees, what is included' },
+      { label: 'Martialytics: Home page', url: 'https://www.martialytics.com/', note: 'belts, check-in, billing' },
+      { label: 'Martialytics: Switch', url: 'https://www.martialytics.com/switch', note: 'help with switching' },
+    ]}
+  />
+
+  <section class="section bg-gray-50">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl font-bold text-brand-navy mb-6">Related comparisons</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="/compare/spark-membership/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Spark Membership</h3>
+          <p class="text-gray-600 text-sm">One flat price, done-for-you setup</p>
+        </a>
+        <a href="/compare/mystudio/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs MyStudio</h3>
+          <p class="text-gray-600 text-sm">Three plans from $79 a month</p>
+        </a>
+        <a href="/compare/kicksite/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Kicksite</h3>
+          <p class="text-gray-600 text-sm">Priced by active student count</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

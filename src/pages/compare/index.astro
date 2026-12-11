@@ -28,6 +28,33 @@ const platforms = [
     bestFor: 'Larger schools wanting a mature, broad platform with a long track record.',
     gap: 'Most expensive option here, no listed free trial, and cancellation terms worth confirming first.',
   },
+  {
+    name: 'Martialytics',
+    href: '/compare/martialytics/',
+    positioning: 'Martial-arts-specific, priced by active student count',
+    price: '$69/mo (up to 50 students), rising to $199/mo (201+)',
+    trial: '30 days, no card needed',
+    bestFor: 'Schools that want card or bank billing, a branded student app and online booking today.',
+    gap: 'No free plan, and $69 a month is a lot for a school of 20.',
+  },
+  {
+    name: 'Spark Membership',
+    href: '/compare/spark-membership/',
+    positioning: 'All-in-one with done-for-you setup, at one flat price',
+    price: '$199/mo for any size on its pricing page ($249/mo in its help center)',
+    trial: '30 days',
+    bestFor: 'Larger schools that want billing, texting and setup handled by a rep.',
+    gap: 'The flat price is steep for a small school; US schools must use its own payment processor.',
+  },
+  {
+    name: 'MyStudio',
+    href: '/compare/mystudio/',
+    positioning: 'Broad studio platform sold in three plans',
+    price: '$79/mo (Essentials), $159/mo (Growth), $239/mo (Scale)',
+    trial: 'Not listed; sign-up starts with a demo or sales contact',
+    bestFor: 'Schools that want billing, a website and automations with unlimited students.',
+    gap: 'Belt test readiness starts on the $159 plan; subscriptions renew automatically.',
+  },
 ];
 
 const faqItems = [
@@ -40,7 +67,7 @@ const faqItems = [
   {
     question: 'How much does martial arts software cost per month?',
     answer:
-      'Published 2026 entry prices run from $49/month (Kicksite, up to 25 students) to $249/month (Spark Membership, flat rate). Most purpose-built platforms sit between $69 and $99/month for a school of about 50 students. Note that almost all of them price in US dollars, so UK schools should factor in the exchange rate and any card fees. Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free up to 25 students.',
+      'Published 2026 entry prices run from $49/month (Kicksite, up to 25 students) to $199/month (Spark Membership, flat rate on its pricing page; its help center says $249). Most purpose-built platforms sit between $69 and $99/month for a school of about 50 students. Note that almost all of them price in US dollars, so UK schools should factor in the exchange rate and any card fees. Clubworx has a genuinely free tier for up to 20 active members, and BeltManager is free up to 25 students.',
     links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
   },
   {
@@ -70,7 +97,7 @@ const schemaMarkup = {
 
 <BaseLayout
   title="Compare Martial Arts School Software"
-  description="Honest side-by-side comparisons of martial arts management software. Vendor-verified pricing for Kicksite, Zen Planner and BeltManager."
+  description="Honest side-by-side comparisons of martial arts management software. Vendor-verified pricing for Kicksite, Zen Planner, Martialytics, Spark, MyStudio and BeltManager."
 >
   <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
 
@@ -137,8 +164,13 @@ const schemaMarkup = {
         ))}
       </div>
 
-      <p class="text-gray-500 text-sm mt-8">
-        Want the wider field including Martialytics, Gymdesk, Clubworx and Spark Membership? The
+      <p class="text-gray-700 mt-8">
+        Want the difference in dollars? Put your student count and your current bill into the
+        <a href="/martial-arts-software-cost-calculator/" class="text-brand-red hover:underline">software cost calculator</a>.
+      </p>
+
+      <p class="text-gray-500 text-sm mt-4">
+        Want the wider field including Gymdesk and Clubworx? The
         <a href="/blog/best-martial-arts-software/" class="text-brand-red hover:underline"> full martial arts software roundup</a> compares six named platforms on published 2026 pricing, and
         <a href="/free-martial-arts-software/" class="text-brand-red hover:underline">free martial arts software</a> covers what the no-cost tiers actually include.
       </p>
