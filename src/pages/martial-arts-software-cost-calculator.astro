@@ -228,7 +228,8 @@ const faqItems = [
     const hasCurrent = currentEl !== null && currentEl.value.trim() !== '';
     const current = readNumber(currentEl, 0) + readNumber(extrasEl, 0);
 
-    setText('cost-out-plan-label', `BeltManager (${plan.name} plan, ${students} students)`);
+    const studentWord = students === 1 ? 'student' : 'students';
+    setText('cost-out-plan-label', `BeltManager (${plan.name} plan, ${students} ${studentWord})`);
     setText('cost-out-bm', plan.price === 0 ? 'Free' : `${dollars.format(plan.price)} a month`);
 
     if (!hasCurrent) {
@@ -242,7 +243,7 @@ const faqItems = [
     setText('cost-out-current', `${dollars.format(current)} a month`);
     if (yearly > 0) {
       setText('cost-out-year', `${dollars.format(yearly)} less on BeltManager`);
-      setText('cost-out-summary', `At ${students} active students you would pay ${dollars.format(current * 12)} a year now and ${dollars.format(plan.price * 12)} a year on BeltManager.`);
+      setText('cost-out-summary', `At ${students} active ${studentWord} you would pay ${dollars.format(current * 12)} a year now and ${dollars.format(plan.price * 12)} a year on BeltManager.`);
     } else if (yearly < 0) {
       setText('cost-out-year', `${dollars.format(-yearly)} more on BeltManager`);
       setText('cost-out-summary', 'What you pay now is lower than BeltManager at this size. Price is not a reason to switch.');
