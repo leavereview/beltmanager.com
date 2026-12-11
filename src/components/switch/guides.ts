@@ -26,6 +26,18 @@ export const SWITCH_GUIDES: SwitchGuide[] = [
     blurb: 'A people report saved as CSV, and what to ask Zen Planner about payment data.',
   },
   {
+    href: '/switch/spark-membership/',
+    tool: 'Spark Membership',
+    title: 'Export your students from Spark Membership',
+    blurb: 'The contacts export, the two rank reports, and what moving saved cards involves.',
+  },
+  {
+    href: '/switch/mystudio/',
+    tool: 'MyStudio',
+    title: 'Export your members from MyStudio',
+    blurb: 'Where the Export buttons are, and what to check before your term renews.',
+  },
+  {
     href: '/switch/bmaba-club-manager/',
     tool: 'BMABA Club Manager',
     title: 'Get your club data out of BMABA Club Manager',

@@ -1,0 +1,240 @@
+---
+// BeltManager vs Spark Membership. US English. Every Spark fact below was read on Spark's
+// own pages on December 11, 2026 (sparkmembership.com/pricing and help.sparkmembership.com).
+// Spark's pricing page ($199) and help center ($249) disagree; the page says so and picks
+// neither. No customer counts, no review-site claims, no claims about why schools leave.
+import { appLink } from '../../utils/appLink';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import FeaturedAnswer from '../../components/seo/FeaturedAnswer.astro';
+import ComparisonTable from '../../components/seo/ComparisonTable.astro';
+import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
+import Sources from '../../components/switch/Sources.astro';
+
+const PRICING_URL = 'https://sparkmembership.com/pricing/';
+const HOW_MUCH_URL = 'https://help.sparkmembership.com/en/articles/5184919-how-much-is-spark';
+const MERCHANT_URL = 'https://help.sparkmembership.com/en/articles/5273152-merchant-and-merchant-fees-information';
+const CARD_EXPORT_URL = 'https://help.sparkmembership.com/en/articles/5561325-exporting-card-data-from-usaepay';
+
+const comparisonRows = [
+  { label: 'Belt & rank progression built in', values: [true, true] },
+  { label: 'Price at 20 students', values: ['Free (up to 25 students)', '$199/mo'], highlight: true },
+  { label: 'Price at 60 students', values: ['$29/mo', '$199/mo'], highlight: true },
+  { label: 'Price at 120 students', values: ['$49/mo', '$199/mo'], highlight: true },
+  { label: 'Price at 250 students', values: ['$79/mo', '$199/mo'], highlight: true },
+  { label: 'Pricing model', values: ['Four plans by active students', 'One flat price for any size'] },
+  { label: 'Free plan', values: ['Yes, up to 25 students', 'No (30-day free trial)'], highlight: true },
+  { label: 'All features included', values: [true, true] },
+  { label: 'Card billing for members', values: ['US card billing coming in 2027', 'Yes; US and Canadian schools must use Spark’s own payment processor'], highlight: true },
+  { label: 'Text messaging to families', values: [false, 'Yes, with paid text credits'] },
+  { label: 'App for families', values: ['Free parent app', 'Free member app'] },
+  { label: 'Setup', values: ['Self-serve, with a CSV import', 'Done for you by an account rep'] },
+  { label: 'Data migration in', values: ['Self-serve import; we load your file for you if you send it in your first 7 days', 'Free, done by Spark’s team'] },
+  { label: 'Marketing add-on', values: [false, 'Spark Ignite, $199/mo extra'] },
+  { label: 'Years in market', values: ['Newer platform', 'Established'] },
+];
+
+const faqItems = [
+  {
+    question: 'How much does Spark Membership cost compared to BeltManager?',
+    answer:
+      "Spark's pricing page lists one plan at $199 a month after a 30-day free trial, the same price for any number of students. Its help center article \"How much is Spark?\" says $249 a month, so ask Spark which applies to you. Text credits, payment processing fees and the optional Spark Ignite marketing service ($199 a month) are extra. BeltManager is free for up to 25 students, then $29 a month for up to 75, $49 for up to 150 and $79 for unlimited. Checked on Spark's own pages on December 11, 2026.",
+    links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Is BeltManager better than Spark Membership?',
+    answer:
+      'It is far cheaper, and free for a small school. It does less. Spark bills members by card today, sends text messages, has a done-for-you setup with an account rep and sells a marketing service on top. BeltManager covers students, families, classes, attendance and belts, and US card billing is not available until 2027. If you want one vendor to run billing and marketing for you now, Spark is the better fit.',
+    links: [{ text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }],
+  },
+  {
+    question: "Can I use my own payment processor with Spark?",
+    answer:
+      "Spark's help center says schools in the US and Canada use Spark's own merchant processor, and schools elsewhere connect Stripe. It says it cannot connect any other processor at the moment: with your own processor you would log payments by hand, without automatic charges. Ask Spark for its current processing rates before you sign up.",
+    links: [],
+  },
+  {
+    question: 'Can I take my saved cards with me if I leave Spark?',
+    answer:
+      "Spark's help center says Spark itself charges nothing to export your cards, but the transfer is done by its card vault, USAePay, which can approve or refuse a request, charges a minimum of $500 for up to 1,000 cards and takes about four weeks on average. Otherwise you collect card details from families again. BeltManager does not import cards from any system; when card billing arrives, families add their own card.",
+    links: [{ text: 'Export your students from Spark', url: '/switch/spark-membership/' }],
+  },
+  {
+    question: 'Where does Spark genuinely win?',
+    answer:
+      'Done-for-you service and money-in. A dedicated rep sets up your account and moves your data for free, billing and text messaging work today, and the flat price never rises with student count. For a large school that wants to hand setup to somebody else, that is worth paying for.',
+    links: [],
+  },
+];
+
+const schemaMarkup = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'BeltManager vs Spark Membership: Pricing and Features Compared',
+  description:
+    'Side-by-side comparison of BeltManager and Spark Membership: published pricing, payment processing, setup and belt tracking.',
+  author: { '@type': 'Organization', name: 'BeltManager' },
+  publisher: { '@type': 'Organization', name: 'BeltManager' },
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+};
+---
+
+<BaseLayout
+  title="BeltManager vs Spark Membership: Pricing & Features"
+  description="BeltManager vs Spark Membership for martial arts schools. Spark lists one flat price of $199/month; BeltManager is free to 25 students, then $29–$79. Dec 2026."
+  lang="en-US"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
+
+  <BreadcrumbsEnhanced
+    site="beltmanager"
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Compare', href: '/compare/' },
+      { label: 'vs Spark Membership', href: '/compare/spark-membership/' },
+    ]}
+  />
+
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-navy to-gray-900 text-white py-16">
+    <div class="container-custom relative">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Platform Comparison</span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">BeltManager vs Spark Membership</h1>
+        <p class="text-xl text-gray-300 mb-8">
+          Spark is an all-in-one with billing, texting and a rep who sets it up for you, at one flat price. BeltManager is a focused, self-serve tool for students, attendance and belts that is free for small schools.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary text-lg px-8 py-4">Try BeltManager Free</a>
+          <a href="#comparison" class="btn-secondary text-lg px-8 py-4">See Feature Table</a>
+        </div>
+        <p class="text-sm text-gray-400 mt-6">Spark details checked against its own website and help center on December 11, 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <FeaturedAnswer question="How does BeltManager compare to Spark Membership?">
+    Spark Membership lists one plan at $199 a month for any school size, with every feature, a 30-day free trial, free data migration and setup by an account rep; its help center quotes $249. Text credits and payment processing are extra. BeltManager is free up to 25 students and $29, $49 or $79 a month beyond that, and is self-serve, but US card billing is not available until 2027. Checked December 11, 2026.
+  </FeaturedAnswer>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">The honest summary</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card p-6 border-t-4 border-gray-300">
+          <h3 class="font-bold text-brand-navy text-lg mb-3">Choose Spark if…</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li>You need card billing and text messaging now.</li>
+            <li>You want a rep to set up the system and move your data for you.</li>
+            <li>You want marketing run for you as a paid extra.</li>
+            <li>You are happy to use Spark's own payment processor.</li>
+          </ul>
+        </div>
+        <div class="card p-6 border-t-4 border-brand-red">
+          <h3 class="font-bold text-brand-navy text-lg mb-3">Choose BeltManager if…</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li>$199 a month is a lot for your school: BeltManager is free up to 25 students and $79 at most.</li>
+            <li>You want to sign up tonight and try it with your real classes, without a sales call.</li>
+            <li>You collect dues outside your software today and mainly need attendance, belts and families in one place.</li>
+            <li>You want to keep the choice of how you take payments.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison" class="section bg-gray-50">
+    <div class="container-custom max-w-4xl">
+      <ComparisonTable
+        title="BeltManager vs Spark Membership"
+        description="Spark figures taken from its own pricing page and help center on December 11, 2026. Its help center quotes $249 a month where the pricing page says $199."
+        headers={['Feature', 'BeltManager', 'Spark Membership']}
+        rows={comparisonRows}
+      />
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">What a flat price means for your school</h2>
+      <p class="text-gray-700 mb-4">
+        Spark charges the same whether you have 30 students or 300. That suits a big school and is hard on a small one: at 60 students, $199 a month is $3.32 per student, against $29 a month in total on BeltManager.
+      </p>
+      <p class="text-gray-700 mb-8">
+        Over a year, a 60-student school pays $2,388 on Spark's listed price and $348 on BeltManager, before Spark's text credits and processing fees. Try your own numbers in the <a href="/martial-arts-software-cost-calculator/" class="text-brand-red hover:underline">software cost calculator</a>.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where Spark is the safer pick</h2>
+      <p class="text-gray-700 mb-4">
+        <strong>It does the setup for you.</strong> Spark's pricing page promises a dedicated account rep who configures payments, attendance and automations, plus free student data migration. BeltManager is self-serve: quick for a small school, more work for a big one, although we will load your student file for you if you send it in your first 7 days.
+      </p>
+      <p class="text-gray-700 mb-8">
+        <strong>Billing and texting work today.</strong> Spark charges cards automatically and sends text messages using paid credits. BeltManager emails families and sends app notifications; it does not text families, and US card billing is coming in 2027.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Questions to ask Spark before you sign</h2>
+      <ul class="space-y-2 text-gray-700 mb-8 list-disc pl-6">
+        <li>Is my price $199 or $249 a month, and is it fixed?</li>
+        <li>What are the card processing rates, and what does a pack of text credits cost?</li>
+        <li>If I leave, what will it cost and how long will it take to move my saved cards?</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where we think BeltManager is the better fit</h2>
+      <p class="text-gray-700 mb-4">
+        <strong>Small and mid-sized schools.</strong> Free up to 25 students, $29 a month up to 75 and $49 up to 150, with every feature on every plan and no contract.
+      </p>
+      <p class="text-gray-700">
+        <strong>Owners who want to see it first.</strong> Sign up, add your classes and a few students, and run a week before you decide. If you are on Spark now, the <a href="/switch/spark-membership/" class="text-brand-red hover:underline">Spark switching guide</a> shows how to get your student list out.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-brand-navy text-white text-center">
+    <div class="container-custom">
+      <h2 class="text-3xl font-bold mb-3">Try BeltManager — Free for Up to 25 Students</h2>
+      <p class="text-white/80 text-lg mb-8 max-w-xl mx-auto">Every feature on every plan, no demo call required.</p>
+      <a href={appLink(Astro.url.pathname, 'bottom')} class="inline-block bg-brand-red text-white px-10 py-4 rounded-xl font-semibold text-lg hover:bg-red-700 transition-colors">
+        Get started free &rarr;
+      </a>
+      <p class="text-white/50 text-sm mt-3">Free up to 25 students &middot; Paid plans from $29 a month &middot; No card required</p>
+    </div>
+  </section>
+
+  <FAQEnhanced
+    faqs={faqItems}
+    title="BeltManager vs Spark Membership — Common Questions"
+    site="beltmanager"
+    pageUrl="https://beltmanager.com/compare/spark-membership/"
+  />
+
+  <Sources
+    heading="Sources"
+    accessed="Spark Membership pages accessed December 11, 2026"
+    items={[
+      { label: 'Spark Membership: Pricing', url: PRICING_URL, note: '$199 a month, trial, migration, setup' },
+      { label: 'Spark help center: How much is Spark?', url: HOW_MUCH_URL, note: '$249 a month, text credits, Spark Ignite' },
+      { label: 'Spark help center: Merchant and merchant fees information', url: MERCHANT_URL, note: 'payment processor rules' },
+      { label: 'Spark help center: Exporting card data from USAePay', url: CARD_EXPORT_URL, note: 'moving saved cards when you leave' },
+    ]}
+  />
+
+  <section class="section bg-gray-50">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl font-bold text-brand-navy mb-6">Related comparisons</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="/compare/mystudio/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs MyStudio</h3>
+          <p class="text-gray-600 text-sm">Three plans from $79 a month</p>
+        </a>
+        <a href="/compare/martialytics/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Martialytics</h3>
+          <p class="text-gray-600 text-sm">$69–$199 a month by student count</p>
+        </a>
+        <a href="/compare/zen-planner/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Zen Planner</h3>
+          <p class="text-gray-600 text-sm">The established all-in-one</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

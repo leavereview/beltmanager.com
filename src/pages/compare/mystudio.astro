@@ -1,0 +1,246 @@
+---
+// BeltManager vs MyStudio. US English. Every MyStudio fact below was read on MyStudio's own
+// pages on December 11, 2026 (mystudio.io/pricing, its product pages, help.mystudio.io and
+// its Terms of Service). Where MyStudio's pages did not state something (trial, contract
+// length, add-on prices) the page says "not listed" and never fills the gap.
+import { appLink } from '../../utils/appLink';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbsEnhanced from '../../components/seo/BreadcrumbsEnhanced.astro';
+import FeaturedAnswer from '../../components/seo/FeaturedAnswer.astro';
+import ComparisonTable from '../../components/seo/ComparisonTable.astro';
+import FAQEnhanced from '../../components/seo/FAQEnhanced.astro';
+import Sources from '../../components/switch/Sources.astro';
+
+const PRICING_URL = 'https://www.mystudio.io/pricing';
+const TERMS_URL = 'https://www.mystudio.io/terms-of-service';
+const SWITCHING_URL = 'https://www.mystudio.io/solutions/switching-software';
+const APP_URL = 'https://www.mystudio.io/product/member-app';
+
+const comparisonRows = [
+  { label: 'Belt & rank progression built in', values: [true, true] },
+  { label: 'Price at 20 students', values: ['Free (up to 25 students)', '$79/mo (Essentials)'], highlight: true },
+  { label: 'Price at 60 students', values: ['$29/mo', '$79/mo (Essentials)'], highlight: true },
+  { label: 'Price at 120 students', values: ['$49/mo', '$79/mo (Essentials)'], highlight: true },
+  { label: 'Price at 250 students', values: ['$79/mo', '$79/mo (Essentials)'] },
+  { label: 'Higher plans', values: ['None: every feature on every plan', 'Growth $159/mo, Scale $239/mo'], highlight: true },
+  { label: 'Ready-to-test list and belt test events', values: ['Every plan, including Free', 'Growth plan and above'], highlight: true },
+  { label: 'Free plan', values: ['Yes, up to 25 students', 'Not listed'] },
+  { label: 'Self-serve sign-up (no demo call)', values: [true, 'Not listed; the pricing page leads to a demo or sales contact'] },
+  { label: 'Card and bank billing for members', values: ['US card billing coming in 2027', 'Yes: cards 2.9% + 30¢, ACH 1%'], highlight: true },
+  { label: 'School website', values: [false, 'Included'] },
+  { label: 'App for families', values: ['Free parent app', 'Member app included; an app under your own name is an add-on, price not listed'] },
+  { label: 'Text messaging to families', values: [false, 'Add-on, price not listed'] },
+  { label: 'Automations', values: [false, '2, 10 or 50 depending on plan'] },
+  { label: 'Subscription renewal', values: ['Monthly, cancel any time', 'Renews automatically; 14 days’ written notice to stop'] },
+];
+
+const faqItems = [
+  {
+    question: 'How much does MyStudio cost compared to BeltManager?',
+    answer:
+      "MyStudio's pricing page lists three plans for a single location: Essentials at $79 a month, Growth at $159 and Scale at $239, each with unlimited students. Card processing is 2.9% plus 30 cents and ACH is 1%. A website is included. Text messaging and an app published under your school's own name are add-ons with no price listed. BeltManager is free for up to 25 students, then $29 a month for up to 75, $49 for up to 150 and $79 for unlimited, with every feature on every plan. Checked against mystudio.io/pricing on December 11, 2026.",
+    links: [{ text: 'BeltManager pricing', url: '/pricing/' }],
+  },
+  {
+    question: 'Is BeltManager better than MyStudio?',
+    answer:
+      'For a school under 150 students that mainly needs attendance, belts and families, BeltManager costs less and you can start without a sales call. MyStudio does more: it bills members by card and ACH today, includes a school website and automations, and offers texting as an add-on. At 151 students or more, BeltManager and MyStudio Essentials cost the same $79 a month, so choose on features, not price.',
+    links: [{ text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }],
+  },
+  {
+    question: 'Which MyStudio plan includes belt test readiness?',
+    answer:
+      "MyStudio's pricing page puts rank and belt tracking in Essentials, and rank-test readiness, testing events and bulk belt promotions in Growth ($159 a month) and above. In BeltManager the ready-to-test list and belt test sessions that promote a whole group at once are on every plan, including Free.",
+    links: [],
+  },
+  {
+    question: 'Does a MyStudio subscription renew automatically?',
+    answer:
+      "MyStudio's Terms of Service say subscriptions renew automatically for the same term or one year, whichever is shorter, unless you give written notice at least 14 days before the term ends, and that the term is set in your order form. The pricing page does not list contract lengths, so ask before you sign. BeltManager is monthly with no contract.",
+    links: [],
+  },
+  {
+    question: 'Can I take my saved cards with me if I leave MyStudio?',
+    answer:
+      "No. MyStudio's Terms of Service say it will not transfer or export payment tokens under any circumstances, and that you are responsible for collecting new payment details. That is common: card details do not move by spreadsheet from any system. BeltManager does not import cards either; when card billing arrives, families add their own card.",
+    links: [{ text: 'Export your members from MyStudio', url: '/switch/mystudio/' }],
+  },
+  {
+    question: 'Where does MyStudio genuinely win?',
+    answer:
+      'Money-in and marketing. It takes cards and ACH now, includes a website and online sales, runs automations, and says onboarding with data migration and an account manager is included in every plan. Its price does not rise with student count, so a large school pays the same $79 for Essentials as a small one.',
+    links: [],
+  },
+];
+
+const schemaMarkup = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'BeltManager vs MyStudio: Pricing and Features Compared',
+  description:
+    'Side-by-side comparison of BeltManager and MyStudio: published plans and prices, belt test tools, billing and renewal terms.',
+  author: { '@type': 'Organization', name: 'BeltManager' },
+  publisher: { '@type': 'Organization', name: 'BeltManager' },
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
+};
+---
+
+<BaseLayout
+  title="BeltManager vs MyStudio: Pricing & Features Compared"
+  description="BeltManager vs MyStudio for martial arts schools. MyStudio plans are $79, $159 and $239/month; BeltManager is free to 25 students, then $29–$79. Dec 2026."
+  lang="en-US"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />
+
+  <BreadcrumbsEnhanced
+    site="beltmanager"
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Compare', href: '/compare/' },
+      { label: 'vs MyStudio', href: '/compare/mystudio/' },
+    ]}
+  />
+
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-navy to-gray-900 text-white py-16">
+    <div class="container-custom relative">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-brand-red/20 text-brand-red-light px-3 py-1 rounded-full text-sm mb-4">Platform Comparison</span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">BeltManager vs MyStudio</h1>
+        <p class="text-xl text-gray-300 mb-8">
+          MyStudio is a broad studio platform with billing, a website and automations, sold in three plans. BeltManager is a focused tool for martial arts schools with one feature set, and it is free for small schools.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary text-lg px-8 py-4">Try BeltManager Free</a>
+          <a href="#comparison" class="btn-secondary text-lg px-8 py-4">See Feature Table</a>
+        </div>
+        <p class="text-sm text-gray-400 mt-6">MyStudio details checked against its own website, help center and terms on December 11, 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <FeaturedAnswer question="How does BeltManager compare to MyStudio?">
+    MyStudio lists three single-location plans with unlimited students: Essentials at $79 a month, Growth at $159 and Scale at $239. Card and ACH billing, a website and a member app are included; belt test readiness starts on Growth. BeltManager is free up to 25 students and $29, $49 or $79 a month beyond that with every feature on every plan, but US card billing is not available until 2027. Checked December 11, 2026.
+  </FeaturedAnswer>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">The honest summary</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card p-6 border-t-4 border-gray-300">
+          <h3 class="font-bold text-brand-navy text-lg mb-3">Choose MyStudio if…</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li>You need card or ACH billing now.</li>
+            <li>You want your website, online sales and automations in the same system.</li>
+            <li>You have well over 150 students and want a price that never moves with headcount.</li>
+            <li>You want onboarding and data migration done with an account manager.</li>
+          </ul>
+        </div>
+        <div class="card p-6 border-t-4 border-brand-red">
+          <h3 class="font-bold text-brand-navy text-lg mb-3">Choose BeltManager if…</h3>
+          <ul class="space-y-2 text-gray-700 text-sm">
+            <li>You have under 150 students: BeltManager is free, $29 or $49 a month against $79.</li>
+            <li>You want the ready-to-test list and belt test tools without moving up to a $159 plan.</li>
+            <li>You want to sign up tonight, without a demo, and leave any month you like.</li>
+            <li>You collect dues outside your software today and mainly need attendance, belts and families in one place.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison" class="section bg-gray-50">
+    <div class="container-custom max-w-4xl">
+      <ComparisonTable
+        title="BeltManager vs MyStudio"
+        description="MyStudio figures taken from its own pricing page, product pages and Terms of Service on December 11, 2026. Single-location plans."
+        headers={['Feature', 'BeltManager', 'MyStudio']}
+        rows={comparisonRows}
+      />
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Plans by feature, or plans by size</h2>
+      <p class="text-gray-700 mb-4">
+        MyStudio charges by what you unlock: every plan has unlimited students, and features arrive as you move from Essentials to Growth to Scale. BeltManager charges by school size: every school gets every feature, and the price follows your active student count.
+      </p>
+      <p class="text-gray-700 mb-8">
+        For a martial arts school the line that matters is belt testing. On MyStudio's pricing page, rank-test readiness, testing events and bulk belt promotions start on Growth at $159 a month. A 60-student school that wants them pays $159 on MyStudio or $29 on BeltManager. Try your own numbers in the <a href="/martial-arts-software-cost-calculator/" class="text-brand-red hover:underline">software cost calculator</a>.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where MyStudio is the safer pick</h2>
+      <p class="text-gray-700 mb-4">
+        <strong>Getting paid.</strong> MyStudio bills members by card and ACH today, at published rates, and lets you pass fees on to members. BeltManager records payments you take elsewhere; card billing for US schools is coming in 2027.
+      </p>
+      <p class="text-gray-700 mb-8">
+        <strong>Everything in one place.</strong> A built-in website, online sales, automations and optional texting mean one login for the front of house as well as the mat. BeltManager has none of those.
+      </p>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Questions to ask MyStudio before you sign</h2>
+      <ul class="space-y-2 text-gray-700 mb-8 list-disc pl-6">
+        <li>How long is the subscription term in my order form, and when must I give notice to stop it renewing?</li>
+        <li>Is there a free trial I can start myself?</li>
+        <li>What do texting and the branded app cost?</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-navy mb-6">Where we think BeltManager is the better fit</h2>
+      <p class="text-gray-700 mb-4">
+        <strong>Belt tools on every plan.</strong> Set the classes and time needed for each belt, and the ready-to-test list fills itself from attendance, on the Free plan too.
+      </p>
+      <p class="text-gray-700">
+        <strong>No term to track.</strong> BeltManager is monthly with no contract and nothing to renew. If you are on MyStudio now, the <a href="/switch/mystudio/" class="text-brand-red hover:underline">MyStudio switching guide</a> shows where the Export buttons are.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-brand-navy text-white text-center">
+    <div class="container-custom">
+      <h2 class="text-3xl font-bold mb-3">Try BeltManager — Free for Up to 25 Students</h2>
+      <p class="text-white/80 text-lg mb-8 max-w-xl mx-auto">Every feature on every plan, no demo call required.</p>
+      <a href={appLink(Astro.url.pathname, 'bottom')} class="inline-block bg-brand-red text-white px-10 py-4 rounded-xl font-semibold text-lg hover:bg-red-700 transition-colors">
+        Get started free &rarr;
+      </a>
+      <p class="text-white/50 text-sm mt-3">Free up to 25 students &middot; Paid plans from $29 a month &middot; No card required</p>
+    </div>
+  </section>
+
+  <FAQEnhanced
+    faqs={faqItems}
+    title="BeltManager vs MyStudio — Common Questions"
+    site="beltmanager"
+    pageUrl="https://beltmanager.com/compare/mystudio/"
+  />
+
+  <Sources
+    heading="Sources"
+    accessed="MyStudio pages accessed December 11, 2026"
+    items={[
+      { label: 'MyStudio: Pricing', url: PRICING_URL, note: 'plans, prices, what each includes, processing rates, add-ons' },
+      { label: 'MyStudio: Terms of Service', url: TERMS_URL, note: 'renewal and notice (section 14.8), payment tokens (section 4.6)' },
+      { label: 'MyStudio: Switching software', url: SWITCHING_URL, note: 'onboarding and data migration' },
+      { label: 'MyStudio: Member app', url: APP_URL, note: 'included app and the branded add-on' },
+    ]}
+  />
+
+  <section class="section bg-gray-50">
+    <div class="container-custom max-w-4xl">
+      <h2 class="text-2xl font-bold text-brand-navy mb-6">Related comparisons</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="/compare/spark-membership/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Spark Membership</h3>
+          <p class="text-gray-600 text-sm">One flat price, done-for-you setup</p>
+        </a>
+        <a href="/compare/martialytics/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Martialytics</h3>
+          <p class="text-gray-600 text-sm">$69–$199 a month by student count</p>
+        </a>
+        <a href="/compare/kicksite/" class="card p-6 hover:shadow-lg transition-shadow group">
+          <h3 class="font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">vs Kicksite</h3>
+          <p class="text-gray-600 text-sm">Priced by active student count</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
