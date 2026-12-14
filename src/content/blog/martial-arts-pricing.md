@@ -18,7 +18,7 @@ faqs:
   - question: "Can a parent cancel a martial arts contract after signing?"
     answer: "It depends on the state and the contract. The federal Cooling-Off Rule does not cover a sale completed at the seller's permanent place of business. Several state laws do give a short cancellation period for contracts they cover: three days or business days in New York, Florida, Maryland and Washington, counted differently in each, and five business days under California's health studio law. Ask an attorney which law applies to your school."
   - question: "Does BeltManager collect tuition or write contracts?"
-    answer: "BeltManager lets you set up memberships and record payments by hand, and parents can e-sign your waiver and agreement in the parent portal. It does not write or check contract wording. US card billing is coming in 2027; until then you record payments by hand."
+    answer: "BeltManager lets you set up memberships and record payments by hand, and parents can e-sign your waiver and agreement in the parent portal. It does not write or check contract wording. US card billing is open: ask us and we switch it on for your school, or keep recording payments by hand."
 ---
 
 Martial arts pricing comes down to two decisions: what to charge each month, and whether to ask families to commit for a term. This guide gives you a way to set tuition from your own costs, shows what ten real programs publish as their prices, and then sets out what federal law and six states say about membership contracts. If you are still setting up the school, our [martial arts software](/martial-arts-software/) page shows how BeltManager handles students, belts and attendance once the doors are open.
@@ -179,7 +179,7 @@ Costs rise, and a school that never raises tuition ends up cutting something els
 
 BeltManager is built around students, belts, attendance, class schedules and messages to families. On the money side, you can set up memberships and record payments by hand, and parents can e-sign your waiver and agreement in the parent portal or app.
 
-It does not write or check contract wording, and it does not tell you which state law applies to your school. US card billing is coming in 2027; until then you record payments by hand. BeltManager is free for up to 25 students; paid plans are $29, $49 and $79 a month. See [pricing](/pricing/) for what each plan includes.
+It does not write or check contract wording, and it does not tell you which state law applies to your school. US card billing is open: ask us and we switch it on for your school, or keep recording payments by hand. BeltManager is free for up to 25 students; paid plans are $29, $49 and $79 a month. See [pricing](/pricing/) for what each plan includes.
 
 Related guides: the [black belt timeline calculator](/black-belt-timeline-calculator/) for planning your belt ladder and test fees, and the [martial arts terms glossary](/martial-arts-terms/) for the rank words used on your price sheet.
 

@@ -2,7 +2,7 @@
 
 > Martial arts school management software for dojos, karate schools, BJJ academies, and MMA gyms.
 
-BeltManager helps martial arts school owners run attendance, the class schedule, belt testing and student records in one place. BeltManager is free for up to 25 students, with paid plans from $29 a month: Club $29 (up to 75 students), School $49 (up to 150), Academy $79 (unlimited), every feature on every plan, no setup fee and no contract. UK schools pay the same numbers in pounds; see https://beltmanager.com/uk/. Plans take effect April 1, 2027; schools that join on or before March 31, 2027 are free with no student cap until then, then get 50% off a paid plan for 12 months. US card billing is coming in 2027; until then you can set up memberships and record tuition payments by hand. Sign up at https://app.beltmanager.com/signin.
+BeltManager helps martial arts school owners run attendance, the class schedule, belt testing and student records in one place. BeltManager is free for up to 25 students, with paid plans from $29 a month: Club $29 (up to 75 students), School $49 (up to 150), Academy $79 (unlimited), every feature on every plan, no setup fee and no contract. UK schools pay the same numbers in pounds; see https://beltmanager.com/uk/. Plans take effect April 1, 2027; schools that join on or before March 31, 2027 are free with no student cap until then, then get 50% off a paid plan for 12 months. US card billing runs through the school's own Stripe account and is switched on for each school on request; schools can also record tuition payments by hand. Sign up at https://app.beltmanager.com/signin.
 
 ## Core Pages
 
@@ -16,7 +16,7 @@ BeltManager helps martial arts school owners run attendance, the class schedule,
 ## Feature Pages
 
 - [Martial Arts Scheduling Software](https://beltmanager.com/martial-arts-scheduling-software/): A weekly class schedule where students join a group once, with one-tap RSVP, reminders, and instructor ratio and insurance warnings
-- [Martial Arts Billing Software](https://beltmanager.com/martial-arts-billing-software/): Family invoices, sibling discounts and payments recorded by hand today; US card billing is coming in 2027
+- [Martial Arts Billing Software](https://beltmanager.com/martial-arts-billing-software/): Family invoices, sibling discounts, US card billing through Stripe (switched on per school on request) and payments recorded by hand
 - [Martial Arts CRM](https://beltmanager.com/martial-arts-crm/): Leads from first inquiry to joining, attendance and belt history per student, and at-risk student lists
 
 ## Vertical Pages

@@ -184,7 +184,7 @@ BeltManager does not sell insurance, and it does not write or check waiver wordi
 
 If you are not ready for software, our free [attendance sheet template](/attendance-sheet-template/) gives you a paper record to start with.
 
-US card billing is coming in 2027; until then you record payments by hand. BeltManager is free for up to 25 students; paid plans are $29, $49 and $79 a month. See [pricing](/pricing/) for what each plan includes.
+US card billing is open: ask us and we switch it on for your school, or keep recording payments by hand. BeltManager is free for up to 25 students; paid plans are $29, $49 and $79 a month. See [pricing](/pricing/) for what each plan includes.
 
 ## Sources
 

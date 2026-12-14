@@ -40,7 +40,7 @@ const comparisonData = [
   },
   {
     label: 'Recurring Membership Billing',
-    values: ['Coming in 2027', true, 'Manual collection']
+    values: [true, true, 'Manual collection']
   },
   {
     label: 'Class Schedule, Term Dates & Closures',
@@ -99,7 +99,7 @@ const faqItems = [
   },
   {
     question: "How long does it take to get started with BeltManager?",
-    answer: "Setup is self-serve. Sign up, add your belt system and classes, add your students (or send us your list and we'll help import it), put them into their groups and take attendance at your first class. US card billing is coming in 2027, so there is no payment migration to plan yet: until then you can record payments by hand.",
+    answer: "Setup is self-serve. Sign up, add your belt system and classes, add your students (or send us your list and we'll help import it), put them into their groups and take attendance at your first class. If you want US card billing, ask us and we switch it on; you then save each family's card once through Stripe's secure form. Or record payments by hand.",
     links: [
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') },
       { text: 'See pricing', url: '/pricing/' }
@@ -115,7 +115,7 @@ const faqItems = [
   },
   {
     question: "What payment methods does BeltManager support?",
-    answer: "US card billing through Stripe is coming in 2027: recurring memberships, retries and reminders for failed payments, and sibling discounts. Until then you can set up memberships and record cash or bank-transfer payments by hand. Direct debit isn't available yet.",
+    answer: "US card billing through your own Stripe account, switched on for your school when you ask: recurring memberships, a retry and a reminder for failed payments, and sibling discounts. You can also record cash or bank-transfer payments by hand. Direct debit isn't available yet.",
     links: [
       { text: 'Billing features', url: '/martial-arts-billing-software/' },
       { text: 'See pricing', url: '/pricing/' }
@@ -131,7 +131,7 @@ const faqItems = [
   },
   {
     question: "What reports does BeltManager include?",
-    answer: "An attendance report by class and by student with CSV export, a list of students at risk of leaving (missed their recent classes), an insurance compliance report (instructor-to-student ratio and insured student count) and a ready-to-test list built from attendance. The revenue report and its accountant-ready CSV count the payments you record by hand today; card payments join them when US card billing comes in 2027.",
+    answer: "An attendance report by class and by student with CSV export, a list of students at risk of leaving (missed their recent classes), an insurance compliance report (instructor-to-student ratio and insured student count) and a ready-to-test list built from attendance. The revenue report and its accountant-ready CSV count payments recorded by hand and card payments alike.",
     links: [
       { text: 'CRM features', url: '/martial-arts-crm/' },
       { text: 'Contact sales', url: '/contact/' }
@@ -139,7 +139,7 @@ const faqItems = [
   },
   {
     question: "Does BeltManager integrate with other tools?",
-    answer: "Families can add their classes to their phone's calendar with a calendar feed, and US card billing through Stripe is coming in 2027. There are no Zapier, Mailchimp or accounting-software integrations yet.",
+    answer: "Families can add their classes to their phone's calendar with a calendar feed, and US card billing runs through Stripe. There are no Zapier, Mailchimp or accounting-software integrations yet.",
     links: [
       { text: 'Overview', url: '/martial-arts-software/' },
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }
@@ -195,7 +195,7 @@ const breadcrumbItems = [
   >
     <BreadcrumbsEnhanced slot="breadcrumbs" site="beltmanager" items={breadcrumbItems} contained={false} />
     <p slot="lead">
-      The management platform for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing coming in 2027.
+      The management platform for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing through Stripe.
     </p>
     <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
       <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
@@ -294,7 +294,7 @@ const breadcrumbItems = [
     </p>
 
     <Fragment slot="visual">
-      <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters under one family, with the sibling discount applied to each invoice. US card billing is coming in 2027" class="!my-0" />
+      <AppScreenshot {...SCREENS.familyAccount} caption="A family account: brothers and sisters under one family, with the sibling discount applied to each invoice" class="!my-0" />
     </Fragment>
   </FeatureBand>
 
@@ -378,7 +378,7 @@ const breadcrumbItems = [
       Successful software implementation requires planning beyond simply signing up and logging in. A structured approach minimizes disruption and maximizes adoption. Pre-implementation planning includes auditing current processes to identify pain points, cleaning and organizing existing student data for import, documenting current pricing structures and membership types, mapping belt curricula and progression requirements, and identifying staff who will require training.
     </p>
     <p>
-      With BeltManager the setup is self-serve: add your belts and classes, add or import your students, put them into their groups and take attendance at your first class. If you move billing across too, allow time to check every member's amount before US card billing, which is coming in 2027.
+      With BeltManager the setup is self-serve: add your belts and classes, add or import your students, put them into their groups and take attendance at your first class. If you move billing across too, check every member's amount before you switch US card billing on.
     </p>
 
     <h2>Cost Considerations and ROI</h2>
@@ -409,7 +409,7 @@ const breadcrumbItems = [
             This guide describes the whole category, so not everything above is in BeltManager. Today BeltManager covers belt and rank tracking with testing eligibility, belt tests and printable certificates, a recurring schedule with term dates and closures, attendance on your phone, one-tap RSVPs and email and app reminders, family accounts with a parent portal and a free iPhone and Android app, messages to a family, class or the whole school, leads and retention lists, attendance and insurance compliance reports, and e-signed waivers.
           </p>
           <p>
-            US card billing is coming in 2027; until then you record payments by hand. BeltManager doesn't offer open class booking, private lessons, text messages, direct debit, automatic follow-up emails to inquirers, or integrations with accounting or email-marketing tools.
+            US card billing is open: ask us and we switch it on for your school, or keep recording payments by hand. BeltManager doesn't offer open class booking, private lessons, text messages, direct debit, automatic follow-up emails to inquirers, or integrations with accounting or email-marketing tools.
           </p>
         </div>
 
