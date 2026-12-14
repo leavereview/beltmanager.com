@@ -18,7 +18,7 @@ faqs:
   - question: "Should belt test fees be included in tuition?"
     answer: "Either works if it is stated up front. Including tests in tuition is simpler for families and removes the feeling of paying for a belt. A separate fee keeps tuition lower and charges only the students who test. Whichever you choose, publish it in writing when a student enrolls."
   - question: "Can BeltManager take belt test sign-ups and payments online?"
-    answer: "No. BeltManager builds a ready-to-test list from attendance and time at belt, runs the promotion session with one-tap results, updates the belt and tells the family. It does not take online test sign-ups. US card billing is coming in 2027; until then you record payments by hand."
+    answer: "No. BeltManager builds a ready-to-test list from attendance and time at belt, runs the promotion session with one-tap results, updates the belt and tells the family. It does not take online test sign-ups. US card billing is open: ask us and we switch it on for your school, or keep recording payments by hand."
 ---
 
 Two questions come up at every school sooner or later: how often should we test, and what should we charge for it? Test too often and belts stop meaning much. Test too rarely and students drift away between ranks. Charge too little and the test costs you money; charge without explaining it and parents start to call it a belt factory.
@@ -168,7 +168,7 @@ BeltManager is [martial arts software](/martial-arts-software/) built around bel
 - Updates the belt on a pass and tells the family by email and in the parent app
 - Prints a rank certificate
 
-It does not take online test sign-ups, and it does not connect to any governing body or submit applications. US card billing is coming in 2027; until then you record payments by hand. BeltManager is free for up to 25 students; paid plans are $29, $49 and $79 a month.
+It does not take online test sign-ups, and it does not connect to any governing body or submit applications. US card billing is open: ask us and we switch it on for your school, or keep recording payments by hand. BeltManager is free for up to 25 students; paid plans are $29, $49 and $79 a month.
 
 See how it fits your art: [karate school software](/karate-school-software/), [taekwondo school software](/taekwondo-school-software/), [judo club software](/judo-club-software/), [BJJ gym software](/bjj-gym-software/) and [kickboxing and Muay Thai gym software](/kickboxing-gym-software/).
 

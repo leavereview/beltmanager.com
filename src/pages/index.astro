@@ -11,8 +11,8 @@
 // - The parent app is live on iPhone and Android.
 // - No Daxko or "forced migration" claims, no competitor price claims, no user counts, no
 //   testimonials, no children in imagery (app screenshots of demo data only), no kiosk claims.
-// - Card billing is not available to US schools yet (the app creates GB Stripe accounts and
-//   bills in GBP). John (08/11/2026): say US card billing is coming in 2027, no firmer date.
+// - US card billing is open and switched on per school on request (John, 14/12/2026). Say so;
+//   never promise a date for UK card billing other than April 2027.
 //
 // hreflang: this page and /uk/ list each other (en-US / en-GB / x-default).
 import { appLink } from '../utils/appLink';
@@ -70,7 +70,7 @@ const softwareApplicationSchema = {
     "Belt & Rank Tracking",
     "Belt Testing Eligibility from Attendance",
     "Family Accounts",
-    "Tuition Billing (US card billing is coming in 2027)",
+    "Tuition Billing with US card billing through Stripe",
     "Attendance Tracking",
     "Parent Portal & Free Parent App",
     "Staff Roles & Permissions",
@@ -107,7 +107,7 @@ const features = [
   {
     icon: 'credit-card',
     title: 'Billing & Payments',
-    description: 'US card billing is coming in 2027. Until then, record tuition payments by hand.'
+    description: 'Charge tuition to a saved card through your own Stripe account, switched on when you ask, or record payments by hand.'
   },
   {
     icon: 'chart',
@@ -187,7 +187,7 @@ const solutions = [
   { href: "/kickboxing-gym-software/", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Kickboxing Gym Software", text: "Kickboxing and Muay Thai classes, with or without ranks" },
   { href: "/judo-club-software/", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", title: "Judo Club Software", text: "Kyu and dan tracking and promotions for judo clubs" },
   { href: "/martial-arts-crm/", icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z", title: "Martial Arts CRM", text: "Convert leads and retain members with built-in CRM" },
-  { href: "/martial-arts-billing-software/", icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z", title: "Martial Arts Billing Software", text: "Tuition billing; US card billing is coming in 2027" },
+  { href: "/martial-arts-billing-software/", icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z", title: "Martial Arts Billing Software", text: "Tuition billing, with US card billing through Stripe" },
   { href: "/martial-arts-scheduling-software/", icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z", title: "Martial Arts Scheduling Software", text: "Class schedules, RSVPs and belt test events" },
 ];
 
@@ -222,7 +222,7 @@ const faqs = [
   {
     question: 'Can BeltManager collect tuition by card in the US?',
     answer:
-      'Not yet: US card billing is coming in 2027. Until then, keep your current tuition setup while you move attendance, belts and families across.',
+      'Yes. Card billing runs through your own Stripe account and is switched on for each school when it asks. You can move attendance, belts and families across first and keep your current tuition setup until then.',
     links: [],
   },
   {

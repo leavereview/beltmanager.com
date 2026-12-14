@@ -15,13 +15,13 @@ import { SCREENS } from '../components/visual/screens';
 
 const comparisonData = [
   {
-    label: 'Recurring Card Billing (US card billing is coming in 2027)',
+    label: 'Recurring Card Billing',
     values: [true, true, false],
     highlight: true
   },
   {
     label: 'Failed Payment Retries & Reminders',
-    values: ['Coming in 2027', 'Limited', false],
+    values: [true, 'Limited', false],
     highlight: true
   },
   {
@@ -56,14 +56,14 @@ const comparisonData = [
   },
   {
     label: 'Card Details Held by Stripe, Not by You',
-    values: ['Coming in 2027', true, 'Paper/manual']
+    values: [true, true, 'Paper/manual']
   }
 ];
 
 const faqItems = [
   {
     question: "Is BeltManager billing available now?",
-    answer: "Not yet for card payments. BeltManager has a free plan for up to 25 students, and US card billing is coming in 2027 (the Free plan pays a 1% platform fee on card payments; paid plans pay 0%). Until then you can set up memberships and families and record cash or bank-transfer payments by hand, so your records are ready when US card billing arrives.",
+    answer: "Yes. Memberships, family invoices and payments recorded by hand work today, and US card billing through your own Stripe account is open: ask us and we switch it on for your school. Paid plans pay no platform fee; the Free plan pays 1% on card payments after March 31, 2027.",
     links: [
       { text: 'See pricing', url: '/pricing/' },
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }
@@ -78,8 +78,8 @@ const faqItems = [
     ]
   },
   {
-    question: "How will automated billing work in BeltManager?",
-    answer: "With US card billing, coming in 2027, you save a family's card through Stripe and BeltManager charges their membership on the due date. Each family gets one invoice covering all their children. Card details are held by Stripe, never by BeltManager.",
+    question: "How does automated billing work in BeltManager?",
+    answer: "You save a family's card once through Stripe's secure form, and BeltManager charges their membership on the due date. Each family gets one invoice covering all their children. Card details are held by Stripe, never by BeltManager.",
     links: [
       { text: 'Scheduling features', url: '/martial-arts-scheduling-software/' },
       { text: 'Contact us', url: '/contact/' }
@@ -87,7 +87,7 @@ const faqItems = [
   },
   {
     question: "What happens when a payment fails?",
-    answer: "When US card billing comes in 2027, BeltManager retries the card two days after the due date and again on day five. On day seven the family gets one friendly email. You're only told on day fourteen if it's still unpaid, and the invoice stays on the Overdue tab. Nothing in this process stops a child from training. You can choose to add a late fee, which the reminder names in advance.",
+    answer: "BeltManager tries the card once more the next day. If that fails too, you get one email. A week after the due date the family gets one friendly email, and the invoice stays on the Overdue tab until it's settled. Nothing in this process stops a child from training. You can choose to add a late fee, which the reminder names in advance.",
     links: [
       { text: 'CRM features', url: '/martial-arts-crm/' },
       { text: 'Get started free', url: appLink(Astro.url.pathname, 'faq') }
@@ -103,7 +103,7 @@ const faqItems = [
   },
   {
     question: "What payment methods are supported?",
-    answer: "US card billing through Stripe is coming in 2027, plus cash and bank transfers recorded by hand at any time. Direct debit isn't available yet.",
+    answer: "Cards through your own Stripe account (US schools, switched on when you ask), plus cash and bank transfers recorded by hand at any time. Direct debit isn't available yet.",
     links: [
       { text: 'Overview', url: '/martial-arts-software/' },
       { text: 'Contact us', url: '/contact/' }
@@ -135,7 +135,7 @@ const faqItems = [
   },
   {
     question: "Is my payment data secure?",
-    answer: "When US card billing comes in 2027, card payments are planned to run through Stripe, which is PCI DSS compliant. BeltManager never sees or stores full card numbers.",
+    answer: "Card payments run through Stripe, which is PCI DSS compliant. BeltManager never sees or stores full card numbers.",
     links: [
       { text: 'Overview', url: '/martial-arts-software/' },
       { text: 'Contact us', url: '/contact/' }
@@ -153,7 +153,7 @@ const heroFacts = [
   { value: '$0', label: 'Free for up to 25 students', tone: 'tatami' as const },
   { value: '$29', label: 'a month: paid plans start here' },
   { value: 'By hand', label: 'record cash, check and bank-transfer payments today' },
-  { value: '2027', label: 'US card billing is coming' },
+  { value: 'Stripe', label: 'US card billing through your own account' },
 ];
 
 const relatedGuides = [
@@ -167,7 +167,7 @@ const relatedGuides = [
 
 <BaseLayout
   title="Martial Arts & Karate Family Billing Software"
-  description="Family billing for karate, tang soo do and martial arts schools: one tuition invoice per family, sibling discounts, payments recorded by hand. Card billing in 2027."
+  description="Family billing for karate, tang soo do and martial arts schools: one tuition invoice per family, sibling discounts, US card billing through Stripe or payments recorded by hand."
 >
   <PageHero
     eyebrow="Complete Billing Guide"
@@ -177,7 +177,7 @@ const relatedGuides = [
   >
     <BreadcrumbsEnhanced slot="breadcrumbs" site="beltmanager" items={breadcrumbItems} contained={false} />
     <p slot="lead">
-      One invoice per family, sibling discounts, freezes and polite failed-payment follow-up. US card billing is coming in 2027; until then, record payments by hand.
+      One invoice per family, sibling discounts, freezes and polite failed-payment follow-up. US card billing runs through your own Stripe account, or record payments by hand.
     </p>
     <div slot="visual" class="relative lg:pl-10">
       <AppFrame {...SCREENS.memberships} priority />
@@ -194,12 +194,12 @@ const relatedGuides = [
 
   <FeatureBand tone="white">
     <FeaturedAnswer question="What is martial arts billing software?" contained={false} className="!mt-0">
-      Martial arts billing software collects tuition and membership payments for a school: recurring charges, one invoice per family, sibling discounts, failed-payment follow-up and revenue reporting. In BeltManager, US card billing through Stripe is coming in 2027; until then, schools record payments by hand.
+      Martial arts billing software collects tuition and membership payments for a school: recurring charges, one invoice per family, sibling discounts, failed-payment follow-up and revenue reporting. In BeltManager, US schools can have tuition charged to a saved card through their own Stripe account, or record payments by hand.
     </FeaturedAnswer>
 
     <h2>Billing in BeltManager: What's Live and What's Coming</h2>
     <p>
-      BeltManager is free for up to 25 students, with paid plans from $29 a month. US card billing is coming in 2027. When it does, the Free plan pays a 1% platform fee on card payments collected through BeltManager, on top of Stripe's fee; paid plans pay 0%, and cash and bank transfers never carry a fee. Until then you can set up memberships and families and record cash or bank-transfer payments by hand. We'd rather say that plainly than have you sign up expecting to take card payments next week.
+      BeltManager is free for up to 25 students, with paid plans from $29 a month. US card billing is open: ask us and we switch it on for your school. After March 31, 2027, the Free plan pays a 1% platform fee on card payments collected through BeltManager, on top of Stripe's fee; paid plans pay 0%, and cash and bank transfers never carry a fee. You can also set up memberships and families and record cash or bank-transfer payments by hand.
     </p>
     <p>
       Martial arts pricing is rarely one flat fee. Families have two or three children training, memberships pause for injuries and exams, and a few people always pay late. BeltManager's billing is built around families and memberships, not single transactions.
@@ -222,7 +222,7 @@ const relatedGuides = [
       <li><strong>Cash and checks.</strong> Mark an invoice as paid when a family pays by cash, check or bank transfer. This works today.</li>
     </ul>
     <p>
-      What isn't live yet is automated billing: charging a saved card on the due date. US card billing is coming in 2027. Until then, BeltManager keeps your families, memberships and invoices straight, and you record payments as they come in. Plans are free for up to 25 students and from $29 a month after that.
+      Automated billing, charging a saved card on the due date, is open to US schools: ask us and we switch it on. Without it, BeltManager keeps your families, memberships and invoices straight, and you record payments as they come in. Plans are free for up to 25 students and from $29 a month after that.
     </p>
 
     <Fragment slot="visual">
@@ -233,12 +233,12 @@ const relatedGuides = [
   <FeatureBand tone="white">
     <h2>Recurring Card Billing</h2>
     <p>
-      With US card billing, coming in 2027, you save a family's card through Stripe once and BeltManager charges their membership on the due date. Card details are held by Stripe, never by BeltManager or by you.
+      With US card billing, you save a family's card through Stripe once and BeltManager charges their membership on the due date. Card details are held by Stripe, never by BeltManager or by you.
     </p>
 
     <h2>Failed Payments, Handled Politely</h2>
     <p>
-      When US card billing comes in 2027 and a card fails, BeltManager retries it two days after the due date and again on day five. On day seven the family gets one friendly email. You are only pulled in on day fourteen if it's still unpaid, and the invoice stays on the Overdue tab until it's settled.
+      When a card fails, BeltManager tries it once more the next day. If that fails too, you get one email. A week after the due date the family gets one friendly email, and the invoice stays on the Overdue tab until it's settled.
     </p>
     <p>
       Nothing in that process stops a child from training. It escalates the conversation, never access. If you want, you can switch on a late fee as a percentage of the invoice; the reminder email names it before it is ever applied.
@@ -260,7 +260,7 @@ const relatedGuides = [
 
     <h2>Recording Payments by Hand</h2>
     <p>
-      Some families will always pay cash or by bank transfer. Record those payments against the invoice so your records stay complete. This works today, before US card billing, which is coming in 2027.
+      Some families will always pay cash or by bank transfer. Record those payments against the invoice so your records stay complete. This works alongside US card billing.
     </p>
 
     {/* No visual: the family invoice was only captured in UK pounds. */}
@@ -274,7 +274,7 @@ const relatedGuides = [
 
     <h2>Revenue Reporting</h2>
     <p>
-      The revenue report shows what was collected by month and by membership, and exports to CSV for your accountant. It counts every invoice you mark as paid by hand, so it works today; card payments join it when US card billing comes in 2027.
+      The revenue report shows what was collected by month and by membership, and exports to CSV for your accountant. It counts invoices paid by hand and by card alike.
     </p>
 
     <h2>What BeltManager Billing Doesn't Do Yet</h2>
@@ -282,9 +282,9 @@ const relatedGuides = [
       Direct debit isn't available. Belt test fees aren't added to family invoices automatically (you can raise a one-off invoice instead). BeltManager doesn't prorate mid-cycle changes. You can sell uniforms, gear and event tickets in the shop, and each sale goes on the family's invoice, but the shop doesn't track stock.
     </p>
 
-    <h2>Getting Ready for Card Billing</h2>
+    <h2>Getting Started with Card Billing</h2>
     <p>
-      You don't have to wait for US card billing to get your records straight. Add your families, set up memberships and sibling discounts, and record payments by hand now. When US card billing comes in 2027, you save each family's card and BeltManager takes it from there.
+      Add your families, set up memberships and sibling discounts, and record payments by hand from day one. When you want US card billing, ask us and we switch it on: you save each family's card once and BeltManager takes it from there.
     </p>
   </FeatureBand>
 
@@ -331,7 +331,7 @@ const relatedGuides = [
 
   <CtaBand
     title="Get Your Billing Records Ready"
-    text="Set up families and memberships now and record payments by hand. US card billing is coming in 2027. Get started free today."
+    text="Set up families and memberships, then charge cards through Stripe or record payments by hand. Get started free today."
     primary={{ href: appLink(Astro.url.pathname, 'bottom'), label: 'Get started free' }}
     secondary={{ href: '/pricing/', label: 'View Pricing' }}
   />

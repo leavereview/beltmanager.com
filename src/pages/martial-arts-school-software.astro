@@ -2,8 +2,8 @@
 // US landing page (issue #67): the page for a US school owner searching "martial arts school
 // software", "belt testing" or "tuition". US English only: school, belt testing, tuition,
 // students and parents. Rules, same as the home page:
-// - Only features that are built. US card billing is NOT available yet (coming in 2027, no
-//   firmer date), so tuition is recorded by hand. No online sign-up for belt tests.
+// - Only features that are built. US card billing is open, switched on per school on request
+//   (John, 14/12/2026); tuition can also be recorded by hand. No online sign-up for belt tests.
 // - No testimonials, user counts or competitor claims. Screenshots are demo data.
 // - Prices: Free up to 25 active students; $29 / $49 / $79. Keep in step with pricing.astro.
 // Restyled to the visual system on 3 Dec 2026: copy, headings, links and FAQs unchanged.
@@ -36,7 +36,7 @@ const sections = [
   },
   {
     title: 'Tuition, kept straightforward',
-    text: "Each family's tuition is recorded against their account, so you can see who has paid and who is behind. US card billing is coming in 2027, with no firmer date yet. Until then, keep collecting tuition the way you do now and record payments by hand.",
+    text: "Each family's tuition is recorded against their account, so you can see who has paid and who is behind. US card billing through your own Stripe account is open: ask us and we switch it on for your school. Or keep collecting tuition the way you do now and record payments by hand.",
   },
 ];
 
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: 'Can BeltManager collect tuition by card?',
-    answer: 'Not yet for US schools. US card billing is coming in 2027, with no firmer date. Until then you record tuition payments by hand and keep your current payment method.',
+    answer: 'Yes. US card billing runs through your own Stripe account: ask us and we switch it on for your school. Until then you record tuition payments by hand and keep your current payment method.',
     links: [{ text: 'Pricing', url: '/pricing/' }],
   },
   {

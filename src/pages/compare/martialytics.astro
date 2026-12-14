@@ -22,7 +22,7 @@ const comparisonRows = [
   { label: 'Free plan', values: ['Yes, up to 25 students', 'No (30-day free trial, no card)'], highlight: true },
   { label: 'All features on every plan', values: [true, true] },
   { label: 'Contract', values: ['None', 'None; 10% off for annual billing'] },
-  { label: 'Card and bank billing for members', values: ['US card billing coming in 2027', 'Yes, through your own Stripe or GoCardless account'], highlight: true },
+  { label: 'Card and bank billing for members', values: ['Yes: cards through your own Stripe account, switched on when you ask', 'Yes, through your own Stripe or GoCardless account'], highlight: true },
   { label: 'App for families', values: ['Free parent app (one shared app)', 'Branded student app, included'] },
   { label: 'Online class booking', values: ['RSVP only', true] },
   { label: 'Attendance and tablet check-in', values: [true, true] },
@@ -47,7 +47,7 @@ const faqItems = [
   {
     question: 'Does Martialytics take a cut of my payments?',
     answer:
-      'Its pricing page says no: payments run through your own Stripe or GoCardless account at their standard rates, with no markup from Martialytics. BeltManager does not take US card payments yet; card billing for US schools is coming in 2027.',
+      'Its pricing page says no: payments run through your own Stripe or GoCardless account at their standard rates, with no markup from Martialytics. US card billing in BeltManager also runs through your own Stripe account. It adds no platform fee on paid plans; the Free plan pays 1% on card payments after March 31, 2027.',
     links: [{ text: 'Billing and payments', url: '/martial-arts-billing-software/' }],
   },
   {
@@ -111,7 +111,7 @@ const schemaMarkup = {
   </section>
 
   <FeaturedAnswer question="How does BeltManager compare to Martialytics?">
-    Martialytics is an established martial arts platform priced by active students: $69 a month up to 50 students, $99 to 100, $129 to 200 and $199 above that, with every feature included and card or bank billing through your own Stripe or GoCardless account. BeltManager is free up to 25 students and $29, $49 or $79 a month beyond that, but US card billing is not available until 2027. Checked December 11, 2026.
+    Martialytics is an established martial arts platform priced by active students: $69 a month up to 50 students, $99 to 100, $129 to 200 and $199 above that, with every feature included and card or bank billing through your own Stripe or GoCardless account. BeltManager is free up to 25 students and $29, $49 or $79 a month beyond that; its US card billing runs through your own Stripe account and is switched on when you ask. Checked December 11, 2026.
   </FeaturedAnswer>
 
   <section class="section bg-white">
@@ -163,7 +163,7 @@ const schemaMarkup = {
 
       <h2 class="text-3xl font-bold text-brand-navy mb-6">Where Martialytics is the safer pick</h2>
       <p class="text-gray-700 mb-4">
-        <strong>Getting paid.</strong> Martialytics runs recurring plans, class passes and pay-as-you-go through your own Stripe or GoCardless account, and says it adds no markup. BeltManager records payments you take elsewhere; card billing for US schools is coming in 2027. If automatic billing is the reason you want software, choose Martialytics.
+        <strong>Getting paid.</strong> Martialytics runs recurring plans, class passes and pay-as-you-go through your own Stripe or GoCardless account, and says it adds no markup. BeltManager charges cards on the due date through your own Stripe account once we switch it on for your school, but it has no bank debits or class passes. If those are the reason you want software, choose Martialytics.
       </p>
       <p class="text-gray-700 mb-8">
         <strong>Breadth and track record.</strong> A branded student app, online booking, a school website and marketing automation are all included, and the product has years of schools behind it. BeltManager is newer and narrower on purpose.
