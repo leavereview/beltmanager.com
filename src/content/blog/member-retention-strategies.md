@@ -347,6 +347,6 @@ Small improvements in retention have outsized impact on school profitability and
 
 ## Related Articles
 
-- [Martial Arts CRM](/martial-arts-crm/) — automate follow-ups and engagement with your CRM
+- [Martial Arts CRM](/martial-arts-crm/) — track inquiries and trial classes, and spot members at risk of leaving
 - [Martial Arts Marketing Tips](/blog/martial-arts-marketing-tips/) — attract new members to replace those you lose
 - [Gym CRM Software Guide](/blog/gym-crm-software-guide/) — choosing the right CRM for retention workflows
