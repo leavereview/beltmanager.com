@@ -43,11 +43,11 @@ Published monthly prices, verified on each vendor's own pricing page on December
 | Platform | Entry price | Pricing model | Free tier | Trial |
 |---|---|---|---|---|
 | **[Kicksite](/compare/kicksite/)** | $49/mo (0–25 students) | Tiered by students, all features at every tier | No | 30 days, via demo |
-| **Martialytics** | $69/mo (0–50 students) | Tiered by active students | No | 30 days, no card |
+| **[Martialytics](/compare/martialytics/)** | $69/mo (0–50 students) | Tiered by active students | No | 30 days, no card |
 | **Gymdesk** | $75/mo (≤50 members, with Gymdesk Payments) | Tiered by active members | No | 30 days, no card |
 | **[Zen Planner](/compare/zen-planner/)** | From $99/mo (Studio) | Flat-rate tiers | No | None listed |
 | **Clubworx** | A$0 (≤20 members) | Tiered by members | **Yes, ≤20 members** | 15 days on paid plans |
-| **Spark Membership** | $199/mo | One published price, no student tiers listed | No | 8 weeks |
+| **[Spark Membership](/compare/spark-membership/)** | $199/mo | One published price, no student tiers listed | No | 8 weeks |
 | **BeltManager** | Free up to 25 students; $29 / $49 / $79 | Tiered by active students, every feature on every plan | **Yes, ≤25 students** | n/a — free plan |
 
 Full published bands:
@@ -109,7 +109,7 @@ Two caveats. Prices are **AUD**, so the real cost to a UK or US school depends o
 
 Spark publishes one price, **$199/month** after an 8-week free trial, and its pricing page lists no student tiers. For a small school that makes it the most expensive option on this page by a wide margin: at 40 students it costs about twice Kicksite and nearly three times Martialytics. For a large school the gap closes, because Kicksite and Martialytics also reach $199 at the top of their ranges.
 
-Spark's pricing page includes free student data migration. Discounts appear from time to time; budget on the $199 list price.
+Spark's pricing page includes free student data migration. Discounts appear from time to time; budget on the $199 list price. The [BeltManager vs Spark Membership comparison](/compare/spark-membership/) sets the two side by side.
 
 **Best for:** large schools where per-student pricing has become the dominant cost.
 **Watch for:** in-house merchant requirements and add-on costs on top of the flat fee.
