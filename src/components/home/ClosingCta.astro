@@ -1,0 +1,33 @@
+---
+// The closing call to action over the kids-class photo (AI-generated and illustrative: decoration only,
+// never described as a customer). The setup call is 30 minutes, the Calendly event length.
+import { appLink } from '../../utils/appLink';
+import { OFFER_LINE } from './content';
+
+const CALENDLY_URL = 'https://calendly.com/johnpowell-hey/30min?utm_source=home';
+---
+<section class="relative isolate overflow-hidden bg-ink text-white">
+  <img
+    src="/images/photos/kids-class-bowing-1200.webp"
+    srcset="/images/photos/kids-class-bowing-1200.webp 1200w, /images/photos/kids-class-bowing.webp 2400w"
+    sizes="100vw"
+    alt=""
+    width="1200"
+    height="800"
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-ink/80" aria-hidden="true"></div>
+  <div class="absolute inset-x-0 top-0 h-1 bg-belt" aria-hidden="true"></div>
+  <div class="container-custom py-14 text-center md:py-28">
+    <h2 class="title-display-lg !text-white mx-auto mb-4 max-w-3xl text-balance">Set up your school tonight</h2>
+    <p class="mx-auto mb-8 max-w-2xl text-gray-100 md:text-xl">
+      {OFFER_LINE} Want a hand? Bring your student list and class schedule to a 30-minute call.
+    </p>
+    <div class="flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={appLink(Astro.url.pathname, 'bottom')} class="btn-primary px-8 py-4 text-lg" data-ph-capture-attribute-cta="bottom-get-started">Get started free</a>
+      <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn border-2 border-white/40 px-8 py-4 text-lg text-white hover:border-white hover:bg-white/10" data-ph-capture-attribute-cta="bottom-book-call">Book a 30-minute call</a>
+    </div>
+  </div>
+</section>

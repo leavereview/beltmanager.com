@@ -1,0 +1,137 @@
+---
+/**
+ * A silent, looping clip of the app on a phone, with its steps written above it. Carried over from
+ * driveschoolpro.com. The clips in public/videos/home/ are 864 x 1080 (4:5), from the demo school, and
+ * are rendered by scripts/render-home-clips.py, which prints the `at` times the steps need.
+ * The steps are HTML, so they are sharp at any size and are there before the clip loads, with
+ * JavaScript off, and under "reduce motion". While it plays, a bar over each step fills in turn.
+ * No clip is downloaded until the page has finished loading and the clip is near the screen.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  /** Says what HAPPENS in the clip (a <video> has no alt). */
+  alt: string;
+  /** Whose phone this is, e.g. "your" or "a parent's". */
+  phone: string;
+  /** What is being done, e.g. "Taking attendance". */
+  title: string;
+  /** The steps. `at` is the second the step starts. */
+  steps: readonly { readonly at: number; readonly label: string }[];
+  width?: number;
+  height?: number;
+  class?: string;
+}
+const { src, poster, alt, phone, title, steps, width = 864, height = 1080, class: className = '' } = Astro.props;
+---
+<figure class:list={['home-clip-card overflow-hidden rounded-2xl border border-line bg-white text-left shadow-frame', className]}>
+  <figcaption class="px-3 pb-3 pt-3 sm:px-4">
+    <p class="text-sm text-muted"><span class="font-bold text-ink">{title}</span> on {phone} phone</p>
+    <ol class="mt-2 grid grid-cols-3 gap-2">
+      {steps.map((step, i) => (
+        <li data-step data-at={step.at} class="text-[0.8125rem] font-medium leading-tight text-muted data-[on]:font-bold data-[on]:text-ink">
+          <span class="mb-1.5 block h-1 overflow-hidden rounded-full bg-gray-200" aria-hidden="true">
+            <span data-fill class="block h-full origin-left scale-x-0 bg-brand"></span>
+          </span>
+          {i + 1}. {step.label}
+        </li>
+      ))}
+    </ol>
+  </figcaption>
+  <div class="relative">
+    <video
+      class="home-clip block h-auto w-full bg-white"
+      width={width}
+      height={height}
+      poster={poster}
+      aria-label={alt}
+      data-src={src}
+      muted
+      loop
+      playsinline
+      preload="none"
+    ></video>
+    <!-- Motion longer than 5 seconds must be stoppable (WCAG 2.2.2). Shown by the script. -->
+    <button type="button" data-clip-toggle hidden aria-label="Play clip" class="absolute bottom-1 right-1 flex h-11 w-11 items-center justify-center text-white">
+      <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink/75 shadow-md">
+        <svg data-icon-play class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg data-icon-pause class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+      </span>
+    </button>
+  </div>
+</figure>
+
+<script>
+  const clips = document.querySelectorAll<HTMLVideoElement>('video.home-clip');
+
+  // Fill the bar over the step that is playing, and mark that step.
+  const follow = (video: HTMLVideoElement) => {
+    const steps = [...(video.closest('.home-clip-card')?.querySelectorAll<HTMLElement>('[data-step]') ?? [])];
+    const starts = steps.map((step) => Number(step.dataset.at));
+    const draw = () => {
+      const now = video.currentTime;
+      steps.forEach((step, i) => {
+        const from = starts[i];
+        const to = starts[i + 1] ?? (video.duration || from + 1);
+        step.toggleAttribute('data-on', now >= from && now < to);
+        const fill = step.querySelector<HTMLElement>('[data-fill]');
+        if (fill) fill.style.transform = `scaleX(${Math.min(Math.max((now - from) / (to - from), 0), 1)})`;
+      });
+      if (!video.paused) requestAnimationFrame(draw);
+    };
+    video.addEventListener('playing', () => requestAnimationFrame(draw));
+  };
+
+  // Under "reduce motion" every clip waits for the visitor. Otherwise it plays while it is near the
+  // screen, unless the visitor paused it.
+  const held = new Set<HTMLVideoElement>();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const play = (video: HTMLVideoElement) => {
+    if (!video.src && video.dataset.src) video.src = video.dataset.src;
+    video.play().catch(() => { /* autoplay refused: the still and the play button stay */ });
+  };
+
+  if (clips.length) {
+    clips.forEach((video) => {
+      follow(video);
+      if (reduceMotion) held.add(video);
+      const button = video.parentElement?.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+      if (!button) return;
+      const sync = () => {
+        button.setAttribute('aria-label', video.paused ? 'Play clip' : 'Pause clip');
+        button.querySelector('[data-icon-play]')?.classList.toggle('hidden', !video.paused);
+        button.querySelector('[data-icon-pause]')?.classList.toggle('hidden', video.paused);
+      };
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+      button.addEventListener('click', () => {
+        if (video.paused) {
+          held.delete(video);
+          play(video);
+        } else {
+          held.add(video);
+          video.pause();
+        }
+      });
+      button.hidden = false;
+    });
+
+    const start = () => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target as HTMLVideoElement;
+            if (!entry.isIntersecting) video.pause();
+            else if (!held.has(video)) play(video);
+          });
+        },
+        { rootMargin: '200px 0px' },
+      );
+      clips.forEach((video) => observer.observe(video));
+    };
+    // Never compete with the first paint: every clip waits for the page to finish loading.
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+</script>

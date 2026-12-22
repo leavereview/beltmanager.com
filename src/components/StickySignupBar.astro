@@ -1,0 +1,82 @@
+---
+// The phone "Get started free" bar, on every page except the legal ones. On 21 Dec 2026, 8 of 9 pages
+// measured at 375 x 667 had no sign-up button on the first screen. Carried over from driveschoolpro.com.
+// It sits above the cookie notice while that is showing, then drops to the bottom edge. It steps aside
+// whenever one of the page's own sign-up links or the footer's is on screen, so there is always one
+// sign-up button in view and never two.
+import { appLink } from '../utils/appLink';
+
+const HIDDEN_ON = ['/privacy-policy/', '/terms/'];
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const show = !HIDDEN_ON.includes(path);
+---
+{show && (
+  <a
+    id="sticky-mobile-cta"
+    href={appLink(Astro.url.pathname, 'sticky-bar')}
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 flex min-h-[52px] items-center justify-center bg-brand-600 px-4 text-base font-semibold text-white shadow-[0_-2px_8px_rgba(0,0,0,0.12)]"
+  >
+    Get started free
+  </a>
+)}
+{show && (
+  <script is:inline>
+    // Inline, so the bar is right on the first paint (no jump when the notice slides up).
+    (function () {
+      var bar = document.getElementById('sticky-mobile-cta');
+      if (!bar) return;
+      var SIGNUP = 'app.beltmanager.com/signin';
+      var own = document.querySelectorAll(
+        'main a[href*="' + SIGNUP + '"], footer a[href*="' + SIGNUP + '"]'
+      );
+      var canWatch = own.length > 0 && 'IntersectionObserver' in window;
+      var inView = new Set();
+      var watcher = null;
+      var watchedHeight = -1;
+      function noticeHeight() {
+        var notice = document.getElementById('cookie-consent');
+        var answered = false;
+        try { answered = localStorage.getItem('cookieConsent') !== null; } catch (e) {}
+        return notice && !answered ? notice.offsetHeight : 0;
+      }
+      function setHidden(hidden) {
+        if (hidden) bar.setAttribute('data-hidden', '');
+        else bar.removeAttribute('data-hidden');
+      }
+      function place() {
+        var h = noticeHeight();
+        bar.style.bottom = h ? h + 'px' : '';
+        if (!canWatch || h === watchedHeight) return;
+        watchedHeight = h;
+        if (watcher) watcher.disconnect();
+        inView.clear();
+        // "On screen" means at least half showing between the top bar and the cookie notice.
+        watcher = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.intersectionRatio >= 0.5) inView.add(entry.target);
+            else inView.delete(entry.target);
+          });
+          setHidden(inView.size > 0);
+        }, { rootMargin: '-64px 0px -' + h + 'px 0px', threshold: 0.5 });
+        own.forEach(function (el) { watcher.observe(el); });
+      }
+      if (canWatch) setHidden(true); // until the first reading, a moment later
+      place();
+      window.addEventListener('resize', place);
+      ['cookieConsentAccepted', 'cookieConsentRejected'].forEach(function (name) {
+        window.addEventListener(name, place);
+      });
+    })();
+  </script>
+)}
+
+<style is:global>
+  /* Room for the bar, so it never covers the last line of the footer. */
+  @media (max-width: 767px) {
+    body:has(> #sticky-mobile-cta) > footer { padding-bottom: 52px; }
+    /* The open menu has its own sign-up button. */
+    body:has(#mobile-menu:not(.hidden)) > #sticky-mobile-cta { visibility: hidden; }
+  }
+  #sticky-mobile-cta { transition: opacity 0.15s ease, visibility 0.15s; }
+  #sticky-mobile-cta[data-hidden] { opacity: 0; visibility: hidden; }
+</style>

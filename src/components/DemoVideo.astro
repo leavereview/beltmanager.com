@@ -1,4 +1,6 @@
 ---
+import { DEMO_VIDEOS, demoVideoSchema } from './demoVideos';
+
 /**
  * Click-to-play YouTube embed for the 70-second product demo.
  * Shows a local poster image; the youtube-nocookie iframe only loads when a visitor presses play,
@@ -15,42 +17,11 @@ interface Props {
 
 const { placement, priority = false, market = 'us' } = Astro.props;
 
-const VIDEOS = {
-  us: {
-    id: '57R_T-uz91E',
-    title: 'BeltManager: martial arts school software, 70-second demo',
-    description:
-      'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take attendance, run a belt test and check kids in with the parent app.',
-    poster: '/images/app/demo-video-poster-us.webp',
-    uploadDate: '2026-12-03',
-    duration: 'PT1M7S',
-  },
-  uk: {
-    id: 'xfVpSUjJu1I',
-    title: 'BeltManager: martial arts school software, 90-second demo',
-    description:
-      'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take the register, run a grading and check kids in with the parent app.',
-    poster: '/images/app/demo-video-poster.webp',
-    uploadDate: '2026-11-27',
-    duration: 'PT1M10S',
-  },
-} as const;
-
-const video = VIDEOS[market];
+const video = DEMO_VIDEOS[market];
 const VIDEO_ID = video.id;
 const TITLE = video.title;
 
-const videoSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: TITLE,
-  description: video.description,
-  thumbnailUrl: `https://beltmanager.com${video.poster}`,
-  uploadDate: video.uploadDate,
-  duration: video.duration,
-  embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_ID}`,
-  contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
-};
+const videoSchema = demoVideoSchema(video);
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />

@@ -1,0 +1,64 @@
+---
+/**
+ * "Watch the 70-second demo": plays the YouTube demo in a dialog over the page. With JavaScript off it
+ * is a plain link to YouTube. Nothing from YouTube loads until the click (youtube-nocookie, as in
+ * DemoVideo). Use once per page.
+ */
+import { DEMO_VIDEOS, demoVideoSchema } from '../demoVideos';
+interface Props { placement: string; class?: string }
+const { placement, class: className = '' } = Astro.props;
+const video = DEMO_VIDEOS.us;
+---
+<script type="application/ld+json" set:html={JSON.stringify(demoVideoSchema(video))} />
+<a
+  href={`https://www.youtube.com/watch?v=${video.id}`}
+  data-demo-open
+  data-ph-capture-attribute-cta="demo-video-play"
+  data-ph-capture-attribute-placement={placement}
+  class:list={['inline-flex min-h-[48px] items-center gap-2 font-semibold', className]}
+>
+  <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+  Watch the 70-second demo
+</a>
+
+<dialog data-demo-dialog aria-labelledby="demo-dialog-title" class="m-auto w-[min(100%-1.5rem,60rem)] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl bg-white p-0 text-left text-ink shadow-frame backdrop:bg-black/70">
+  <div class="flex items-center justify-between gap-4 px-4 py-2 sm:px-6">
+    <p id="demo-dialog-title" class="font-display text-base font-bold sm:text-lg">BeltManager in 70 seconds</p>
+    <button type="button" data-demo-close class="-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg hover:bg-gray-100" aria-label="Close the demo">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <div data-demo-stage data-video-id={video.id} data-video-title={video.title} class="aspect-video w-full bg-ink"></div>
+  <p class="px-4 py-3 text-sm text-muted sm:px-6">Demo school data.</p>
+</dialog>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('a[data-demo-open]');
+  const dialog = document.querySelector<HTMLDialogElement>('dialog[data-demo-dialog]');
+  const stage = dialog?.querySelector<HTMLElement>('[data-demo-stage]');
+  if (link && dialog && stage && typeof dialog.showModal === 'function') {
+    link.addEventListener('click', (event) => {
+      // Let modified clicks (new tab) behave as a normal link.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${stage.dataset.videoId}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = stage.dataset.videoTitle ?? 'BeltManager demo video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'h-full w-full';
+      stage.replaceChildren(iframe);
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-demo-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the dimmed page behind the dialog closes it.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    // Closing stops the video.
+    dialog.addEventListener('close', () => {
+      stage.replaceChildren();
+      link.focus({ preventScroll: true });
+    });
+  }
+</script>

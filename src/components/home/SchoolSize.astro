@@ -1,0 +1,45 @@
+---
+/**
+ * "How big is your school?": two tiles, and a tap anywhere on one starts a free account. The second link
+ * on each opens the page written for that reader. `tile-small` / `tile-larger` in utm_content let
+ * sign-ups be counted by size.
+ */
+import { appLink } from '../../utils/appLink';
+import { FREE_UNTIL } from './content';
+
+const tiles = [
+  {
+    cta: 'tile-small',
+    title: 'Up to 25 students',
+    body: 'Free for good, with every feature included.',
+    more: { href: '/free-martial-arts-software/', text: 'What free covers' },
+  },
+  {
+    cta: 'tile-larger',
+    title: 'More than 25 students',
+    body: `${FREE_UNTIL}, then from $29 a month.`,
+    more: { href: '/pricing/', text: 'See pricing' },
+  },
+];
+---
+<section class="band-white py-10 md:py-14">
+  <div class="container-custom">
+    <h2 class="title-display-md mb-5 text-center md:mb-8">How big is your school?</h2>
+    <div class="mx-auto grid max-w-4xl gap-3 md:grid-cols-2 md:gap-6">
+      {tiles.map((tile) => (
+        <div class="panel panel-hover relative flex flex-col p-5 md:p-6">
+          <h3 class="text-lg font-bold text-ink">{tile.title}</h3>
+          <p class="mt-1 flex-grow text-muted">{tile.body}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <!-- The ::after covers the whole tile. Not .btn-primary: its hover lift is a transform, which
+                 would shrink that cover to the button. -->
+            <a href={appLink(Astro.url.pathname, tile.cta)} class="inline-flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-brand-600 px-4 font-semibold text-white shadow-md transition-colors after:absolute after:inset-0 after:rounded-2xl hover:bg-brand-700">
+              Get started free<span class="sr-only">: {tile.title.toLowerCase()}</span>
+            </a>
+            <a href={tile.more.href} class="link relative z-10 inline-flex min-h-[44px] items-center whitespace-nowrap text-sm font-semibold underline underline-offset-2">{tile.more.text}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

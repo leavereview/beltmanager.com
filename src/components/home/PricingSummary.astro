@@ -1,0 +1,33 @@
+---
+// The four plans in one card. Keep in step with pricing.astro.
+import { appLink } from '../../utils/appLink';
+import { FREE_UNTIL } from './content';
+
+const plans = [
+  { name: 'Free', students: 'Up to 25 active students', price: '$0' },
+  { name: 'Club', students: 'Up to 75 active students', price: '$29' },
+  { name: 'School', students: 'Up to 150 active students', price: '$49' },
+  { name: 'Academy', students: 'Unlimited active students', price: '$79' },
+];
+---
+<section id="pricing" class="band-white scroll-mt-20 py-12 md:py-20">
+  <div class="container-custom">
+    <div class="mx-auto max-w-2xl">
+      <h2 class="title-display-lg mb-3 text-balance text-center">{FREE_UNTIL}</h2>
+      <p class="mb-6 text-center text-muted md:mb-8 md:text-lg">Every feature, any number of students, no credit card. From April 1, 2027, pick the plan that fits:</p>
+      <div class="panel p-5 md:p-7">
+        <ul class="divide-y divide-line">
+          {plans.map((plan) => (
+            <li class="flex items-center justify-between gap-4 py-3 first:pt-0">
+              <span><span class="block font-bold text-ink">{plan.name}</span><span class="text-sm text-muted">{plan.students}</span></span>
+              <span class="whitespace-nowrap text-right text-2xl font-bold text-ink">{plan.price}<span class="text-sm font-normal text-muted"> / month</span></span>
+            </li>
+          ))}
+        </ul>
+        <a href={appLink(Astro.url.pathname, 'pricing')} class="btn-primary mt-4 w-full text-lg">Get started free</a>
+        <a href="/pricing/" class="link mt-1 flex min-h-[44px] items-center justify-center text-sm font-semibold underline underline-offset-2">See full pricing</a>
+      </div>
+      <p class="mt-4 text-center text-sm text-muted">Join on or before March 31, 2027 and a paid plan is 50% off for its first 12 months. The Free plan has a 1% platform fee on card payments collected through BeltManager; paid plans have none.</p>
+    </div>
+  </div>
+</section>

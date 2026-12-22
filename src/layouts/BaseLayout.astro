@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import PostHog from '../components/PostHog.astro';
+import StickySignupBar from '../components/StickySignupBar.astro';
 import SignupSource from '../components/SignupSource.astro';
 import '../styles/global.css';
 
@@ -176,6 +177,9 @@ const schemaOrg = {
   <!-- Mobile browser chrome color -->
   <meta name="theme-color" content="#14161F" />
 
+  <!-- The site has one light design. "only" stops Safari 27.3 recoloring it when the phone is in dark mode. -->
+  <meta name="color-scheme" content="light only" />
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
@@ -187,6 +191,8 @@ const schemaOrg = {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   
+  <slot name="head" />
+
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
 
@@ -229,6 +235,8 @@ const schemaOrg = {
   
   <Footer />
   <CookieConsent />
+  <!-- After the notice: the bar measures it to sit above it -->
+  <StickySignupBar />
   <!-- Adds where the visitor came from to links into the app (no storage without cookie consent) -->
   <SignupSource />
 </body>
