@@ -44,7 +44,7 @@ export const PARENT_CLIP = {
   steps: [
     { at: 0, label: 'Open the app' },
     { at: 2.8, label: 'Tap Check in' },
-    { at: 5.7, label: 'Both kids are in' },
+    { at: 6.9, label: 'Both kids are in' },
   ],
 } as const;
 

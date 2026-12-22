@@ -55,7 +55,7 @@ DSP code to copy from: `mydriveschool.software/src/components/` (`StickySignupBa
 | --- | --- |
 | take-attendance | 0 Open tonight's class, 2.37 Tap who's here, 5.47 Saved as you go |
 | add-to-a-group | 0 Open the group, 2.4 The next class knows, 5.0 Every regular, listed |
-| parent-app | 0 Open the app, 2.8 Tap Check in, 5.7 Both kids are in |
+| parent-app | 0 Open the app, 2.8 Tap Check in, 6.9 Both kids are in |
 | belt-test | 0 Tap Pass, 2.27 Award the belt, 4.17 It's on their record |
 
 ## Approaches
