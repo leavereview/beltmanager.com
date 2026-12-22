@@ -1,8 +1,9 @@
 ---
 /**
- * "Watch the 70-second demo": plays the YouTube demo in a dialog over the page. With JavaScript off it
- * is a plain link to YouTube. Nothing from YouTube loads until the click (youtube-nocookie, as in
- * DemoVideo). Use once per page.
+ * "Watch the 70-second demo": plays our own copy of the demo in a dialog over the page. With JavaScript
+ * off it is a plain link to YouTube. Not a YouTube embed: iPhone Safari does not let a tap on our page
+ * start sound inside an embed, so visitors had to tap again. Nothing is downloaded until the click.
+ * Use once per page.
  */
 import { DEMO_VIDEOS, demoVideoSchema } from '../demoVideos';
 interface Props { placement: string; class?: string }
@@ -28,7 +29,7 @@ const video = DEMO_VIDEOS.us;
       <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
   </div>
-  <div data-demo-stage data-video-id={video.id} data-video-title={video.title} class="aspect-video w-full bg-ink"></div>
+  <div data-demo-stage data-src={video.src} data-poster={video.poster} data-label={video.title} class="aspect-video w-full bg-ink"></div>
   <p class="px-4 py-3 text-sm text-muted sm:px-6">Demo school data.</p>
 </dialog>
 
@@ -41,14 +42,16 @@ const video = DEMO_VIDEOS.us;
       // Let modified clicks (new tab) behave as a normal link.
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${stage.dataset.videoId}?autoplay=1&rel=0&playsinline=1`;
-      iframe.title = stage.dataset.videoTitle ?? 'BeltManager demo video';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.className = 'h-full w-full';
-      stage.replaceChildren(iframe);
+      const player = document.createElement('video');
+      player.src = stage.dataset.src!;
+      player.poster = stage.dataset.poster!;
+      player.controls = true;
+      player.playsInline = true;
+      player.setAttribute('aria-label', stage.dataset.label!);
+      player.className = 'h-full w-full bg-black object-contain';
+      stage.replaceChildren(player);
       dialog.showModal();
+      player.play().catch(() => { /* the controls are showing; the visitor can press play */ });
     });
     dialog.querySelector('[data-demo-close]')?.addEventListener('click', () => dialog.close());
     // A click on the dimmed page behind the dialog closes it.
