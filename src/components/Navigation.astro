@@ -31,6 +31,10 @@ const navLinks = [
   { label: 'UK', href: '/uk/' },
 ];
 
+// Phones get a one-screen menu: sign-up first, then these rows, with Software folded away. The flat
+// list it replaces put the sign-up button last. "Home" is the logo.
+const phoneRows = navLinks.filter((link) => link.href !== '/');
+
 function isActive(href: string): boolean {
   if (href === '/') {
     return currentPath === '/';
@@ -39,7 +43,8 @@ function isActive(href: string): boolean {
 }
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+<!-- z-[60]: above the cookie notice (z-50), so it never covers the open menu. -->
+<nav class="fixed top-0 left-0 right-0 z-[60] bg-white/95 backdrop-blur-sm border-b border-gray-100">
   <div class="container-custom">
     <div class="flex items-center justify-between h-16 md:h-20">
       <!-- Logo -->
@@ -114,8 +119,11 @@ function isActive(href: string): boolean {
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-6 h-6" id="mobile-menu-icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="w-6 h-6 hidden" id="mobile-menu-icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
@@ -123,51 +131,58 @@ function isActive(href: string): boolean {
 
   <!-- Mobile Menu -->
   <div class="md:hidden hidden" id="mobile-menu">
-    <div class="px-4 py-4 bg-white border-t border-gray-100 shadow-lg overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)]">
-      {navLinks.map((link) => (
-        <div>
-          <a 
-            href={link.href}
-            class:list={[
-              'block px-4 py-3 rounded-lg font-medium',
-              isActive(link.href)
-                ? 'text-brand-red bg-brand-red-light'
-                : 'text-gray-600 hover:bg-gray-50'
-            ]}
-          >
-            {link.label}
-          </a>
-          {link.dropdown && (
-            <div class="ml-4 border-l-2 border-gray-100">
-              {link.dropdown.map((item) => (
-                item.isDivider ? (
-                  <div class="border-t border-gray-200 my-2 ml-4"></div>
-                ) : (
-                  <a
-                    href={item.href}
-                    class:list={[
-                      'block px-4 py-2 text-sm',
-                      isActive(item.href)
-                        ? 'text-brand-red'
-                        : 'text-gray-500 hover:text-brand-red'
-                    ]}
-                  >
-                    {item.label}
-                  </a>
-                )
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-      <a href={appLink(Astro.url.pathname, 'mobile-nav-login', { path: '/' })} class="block px-4 py-3 rounded-lg font-medium text-gray-600 hover:bg-gray-50">
-        Log in
-      </a>
-      <div class="mt-4 px-4">
+    <div class="px-4 py-3 bg-white border-t border-gray-100 shadow-lg overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)]">
+      <div class="flex flex-col gap-2 pb-3">
         <a href={appLink(Astro.url.pathname, 'mobile-nav-signup')} class="btn-primary w-full text-center">
           Get Started Free
         </a>
+        <a href={appLink(Astro.url.pathname, 'mobile-nav-login', { path: '/' })} class="btn-secondary w-full text-center">
+          Log in
+        </a>
       </div>
+      <ul class="border-t border-gray-100 divide-y divide-gray-100">
+        {phoneRows.map((link) => (
+          <li>
+            {link.dropdown ? (
+              <details class="group">
+                <summary class="flex items-center justify-between min-h-[48px] text-base font-semibold text-ink cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  {link.label}
+                  <svg class="w-5 h-5 text-gray-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div class="pb-3">
+                  {link.dropdown.map((item) => (
+                    item.isDivider ? (
+                      <div class="border-t border-gray-100 my-2"></div>
+                    ) : (
+                      <a
+                        href={item.href}
+                        class:list={[
+                          'flex items-center min-h-[44px] px-3 -mx-3 rounded-lg text-[15px] font-medium',
+                          isActive(item.href) ? 'text-brand-red bg-brand-red-light' : 'text-gray-600'
+                        ]}
+                      >
+                        {item.label}
+                      </a>
+                    )
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <a
+                href={link.href}
+                class:list={[
+                  'flex items-center min-h-[48px] text-base font-semibold',
+                  isActive(link.href) ? 'text-brand-red' : 'text-ink'
+                ]}
+              >
+                {link.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </nav>
@@ -176,25 +191,38 @@ function isActive(href: string): boolean {
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+
   let isOpen = false;
+
+  function showState() {
+    mobileMenu?.classList.toggle('hidden', !isOpen);
+    iconOpen?.classList.toggle('hidden', isOpen);
+    iconClose?.classList.toggle('hidden', !isOpen);
+    mobileBtn?.setAttribute('aria-expanded', String(isOpen));
+    mobileBtn?.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
 
   function openMenu() {
     isOpen = true;
-    mobileMenu?.classList.remove('hidden');
-    mobileBtn?.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+    showState();
   }
 
   function closeMenu() {
     isOpen = false;
-    mobileMenu?.classList.add('hidden');
-    mobileBtn?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    showState();
   }
 
   mobileBtn?.addEventListener('click', () => {
     if (isOpen) closeMenu();
     else openMenu();
+  });
+
+  // Turning a phone or widening the window past the phone menu must not leave the page unscrollable.
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    if (e.matches && isOpen) closeMenu();
   });
 
   document.addEventListener('keydown', (e) => {

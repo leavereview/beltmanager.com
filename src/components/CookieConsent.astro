@@ -6,35 +6,36 @@ interface ConsentData {
 }
 ---
 
+<!-- Slim on purpose: the old notice took 133 px, a fifth of a phone screen (21 Dec 2026).
+     Phones: one row across the bottom. From lg: a small card in the bottom-right corner.
+     The two buttons are the same size and style, so refusing is as easy as accepting. -->
 <div
   id="cookie-consent"
-  class="fixed bottom-0 left-0 right-0 z-50 bg-white shadow-lg border-t border-gray-200 transition-transform duration-300 translate-y-full"
+  class="fixed bottom-0 inset-x-0 z-50 bg-white shadow-lg border-t border-line transition-transform duration-300 translate-y-[calc(100%+2rem)] lg:inset-x-auto lg:right-6 lg:bottom-6 lg:w-80 lg:rounded-xl lg:border"
   role="region"
   aria-label="Cookie consent notification"
   aria-live="polite"
 >
-  <div class="container-custom">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-4 sm:px-0">
-      <p class="text-gray-600 text-sm text-center sm:text-left">
-        We use cookies to improve your experience and analyze site traffic.
-        <a href="/privacy-policy/" class="text-red-600 hover:text-red-700 underline">Learn more</a>
-      </p>
-      <div class="flex gap-3 w-full sm:w-auto justify-center">
-        <button
-          id="decline-cookies"
-          class="btn-secondary text-sm px-6 py-2.5"
-          aria-label="Decline cookies"
-        >
-          Decline
-        </button>
-        <button
-          id="accept-cookies"
-          class="btn-primary text-sm px-6 py-2.5"
-          aria-label="Accept all cookies"
-        >
-          Accept All
-        </button>
-      </div>
+  <div class="flex items-center gap-3 px-4 py-2 lg:flex-col lg:items-stretch lg:p-4">
+    <p class="flex-1 text-xs leading-snug text-muted lg:text-sm">
+      We use cookies to analyze site traffic.{' '}
+      <a href="/privacy-policy/" class="text-ink underline hover:no-underline">Learn more</a>
+    </p>
+    <div class="flex shrink-0 gap-2">
+      <button
+        id="decline-cookies"
+        class="min-h-[44px] min-w-[84px] rounded-lg border border-ink bg-white px-3 text-xs font-medium text-ink hover:bg-gray-100 transition-colors lg:flex-1 lg:text-sm"
+        aria-label="Decline cookies"
+      >
+        Decline
+      </button>
+      <button
+        id="accept-cookies"
+        class="min-h-[44px] min-w-[84px] rounded-lg border border-ink bg-white px-3 text-xs font-medium text-ink hover:bg-gray-100 transition-colors lg:flex-1 lg:text-sm"
+        aria-label="Accept All cookies"
+      >
+        Accept All
+      </button>
     </div>
   </div>
 </div>
@@ -97,7 +98,7 @@ interface ConsentData {
     if (!banner) return;
 
     // Slide down animation
-    banner.style.transform = 'translateY(100%)';
+    banner.style.transform = 'translateY(calc(100% + 2rem))';
 
     // Remove from DOM after animation completes
     setTimeout(() => {
@@ -151,6 +152,11 @@ interface ConsentData {
 
   // Initialize on page load
   function init(): void {
+    // "Cookie settings" in the footer brings the notice back.
+    document.querySelectorAll<HTMLElement>('[data-cookie-settings]').forEach((el) => {
+      el.addEventListener('click', () => cookieConsentAPI.revoke());
+    });
+
     const consentData = getConsentData();
 
     // If consent already given (accept or decline), don't show banner

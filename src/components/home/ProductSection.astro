@@ -1,0 +1,41 @@
+---
+/**
+ * One product section: label, heading, a short paragraph, a clip (or a still in the "visual" slot), one
+ * text link and, from md, a sign-up button. Phones have the sign-up bar instead (StickySignupBar).
+ * Phone order: words, picture, link. Extras (the store badges) go in the default slot, under the paragraph.
+ */
+import type { ComponentProps } from 'astro/types';
+import { appLink } from '../../utils/appLink';
+import PhoneClip from './PhoneClip.astro';
+
+interface Props {
+  /** Section id. Also names the button in utm_content. */
+  id: string;
+  label: string;
+  heading: string;
+  body: string;
+  link: { href: string; text: string };
+  clip?: ComponentProps<typeof PhoneClip>;
+  tone?: 'white' | 'canvas';
+  /** Put the picture on the left from lg. */
+  flip?: boolean;
+}
+const { id, label, heading, body, link, clip, tone = 'white', flip = false } = Astro.props;
+---
+<section id={id} class:list={['scroll-mt-20 py-12 md:py-20', tone === 'canvas' ? 'band-canvas' : 'band-white']}>
+  <div class="container-custom grid gap-x-16 gap-y-6 lg:grid-cols-2">
+    <div class:list={['lg:row-start-1 lg:self-end', flip ? 'lg:col-start-2' : 'lg:col-start-1']}>
+      <p class="eyebrow mb-3 md:mb-4">{label}</p>
+      <h2 class="title-display-lg mb-4 md:mb-6">{heading}</h2>
+      <p class="text-muted md:text-lg">{body}</p>
+      <slot />
+    </div>
+    <div class:list={['lg:row-span-2 lg:row-start-1 lg:self-center', flip ? 'lg:col-start-1' : 'lg:col-start-2']}>
+      {clip ? <PhoneClip {...clip} class="mx-auto w-full max-w-[400px]" /> : <slot name="visual" />}
+    </div>
+    <div class:list={['max-lg:text-center lg:row-start-2 lg:self-start', flip ? 'lg:col-start-2' : 'lg:col-start-1']}>
+      <a href={link.href} class="link inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2">{link.text}</a>
+      <p class="mt-3 hidden md:block"><a href={appLink(Astro.url.pathname, id)} class="btn-primary">Get started free</a></p>
+    </div>
+  </div>
+</section>

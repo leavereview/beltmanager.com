@@ -1,0 +1,36 @@
+---
+/**
+ * Homepage hero. On a phone: headline, one short paragraph, the sign-up button, the offer, the demo,
+ * then the clip, so the button and the offer are on the first screen. From lg the clip sits beside the text.
+ */
+import { appLink } from '../../utils/appLink';
+import PhoneClip from './PhoneClip.astro';
+import DemoDialog from './DemoDialog.astro';
+import { HERO_CLIP, OFFER_LINE } from './content';
+---
+<section class="band-ink relative overflow-hidden">
+  <div class="pointer-events-none absolute -right-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-brand/15 blur-3xl" aria-hidden="true"></div>
+  <div class="container-custom relative grid gap-x-12 gap-y-7 pb-12 pt-6 md:py-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center xl:gap-x-20">
+    <div>
+      <h1 class="title-display !text-white mb-4 text-[1.8rem] sm:text-5xl md:mb-6 lg:text-[3.4rem]">
+        A parent app that works. Families grouped. <span class="text-brand">Belt testing from attendance.</span>
+      </h1>
+      <p class="mb-5 text-base leading-snug text-gray-300 md:mb-8 md:text-xl md:leading-relaxed">
+        Software for martial arts schools. Add your students once, and every class knows who's coming.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href={appLink(Astro.url.pathname, 'hero')} class="btn-primary px-8 py-4 text-lg max-sm:order-1" data-ph-capture-attribute-cta="hero-get-started" data-ph-capture-attribute-hero-version="clip-2026-12">
+          Get started free
+        </a>
+        <p class="text-sm leading-snug text-gray-300 max-sm:order-2 sm:hidden">{OFFER_LINE}</p>
+        <DemoDialog placement="hero-us" class="justify-center rounded-lg border-2 border-white/30 px-6 text-white hover:border-white hover:bg-white/10 max-sm:order-3 sm:min-h-[60px]" />
+      </div>
+      <p class="mt-5 hidden text-gray-300 sm:block">{OFFER_LINE}</p>
+      <p class="mt-3 hidden text-sm text-gray-300 md:block">
+        Switching? <a href="/switch/" class="underline hover:text-white">Bring your students with you</a>
+      </p>
+    </div>
+    <PhoneClip {...HERO_CLIP} class="mx-auto w-full max-w-[400px]" />
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-1.5 bg-belt" aria-hidden="true"></div>
+</section>
