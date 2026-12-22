@@ -201,6 +201,8 @@
 
   /* Long-form copy in the reworked pages: comfortable measure, app ink and muted. */
   .copy {
+    min-width: 0;
+    overflow-wrap: break-word;
     @apply text-lg leading-relaxed text-muted;
   }
   .copy > * + * {

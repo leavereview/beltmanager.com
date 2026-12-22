@@ -6,7 +6,7 @@ export const DEMO_VIDEOS = {
     description:
       'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take attendance, run a belt test and check kids in with the parent app.',
     poster: '/images/app/demo-video-poster-us.webp',
-    /** Our own copy, so one tap starts it on an iPhone (home/DemoDialog). */
+    /** Our own copy, so one tap starts it on an iPhone. */
     src: '/videos/beltmanager-demo-us.mp4',
     uploadDate: '2026-12-03',
     duration: 'PT1M7S',
@@ -17,6 +17,7 @@ export const DEMO_VIDEOS = {
     description:
       'A 70-second tour of BeltManager: import students from a spreadsheet, add them to a group once so every class knows who is coming, take the register, run a grading and check kids in with the parent app.',
     poster: '/images/app/demo-video-poster.webp',
+    src: '/videos/beltmanager-demo-uk.mp4',
     uploadDate: '2026-11-27',
     duration: 'PT1M10S',
   },

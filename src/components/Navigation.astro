@@ -53,13 +53,13 @@ function isActive(href: string): boolean {
       </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center gap-1">
+      <div class="hidden lg:flex items-center gap-1">
         {navLinks.map((link) => (
           <div class="relative group">
             <a 
               href={link.href}
               class:list={[
-                'px-4 py-2 rounded-lg font-medium transition-all duration-200',
+                'whitespace-nowrap px-2.5 xl:px-4 py-2 rounded-lg font-medium transition-all duration-200',
                 isActive(link.href)
                   ? 'text-brand-red bg-brand-red-light'
                   : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
@@ -101,8 +101,8 @@ function isActive(href: string): boolean {
       </div>
 
       <!-- Login + CTA Button -->
-      <div class="hidden md:flex items-center gap-2">
-        <a href={appLink(Astro.url.pathname, 'nav-login', { path: '/' })} class="px-4 py-2 rounded-lg font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-all duration-200">
+      <div class="hidden lg:flex items-center gap-2 whitespace-nowrap">
+        <a href={appLink(Astro.url.pathname, 'nav-login', { path: '/' })} class="px-2.5 xl:px-4 py-2 rounded-lg font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-all duration-200">
           Log in
         </a>
         <a href={appLink(Astro.url.pathname, 'nav-signup')} class="btn-primary text-sm">
@@ -113,7 +113,7 @@ function isActive(href: string): boolean {
       <!-- Mobile Menu Button -->
       <button
         type="button"
-        class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+        class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
         id="mobile-menu-btn"
         aria-label="Open menu"
         aria-expanded="false"
@@ -130,8 +130,8 @@ function isActive(href: string): boolean {
   </div>
 
   <!-- Mobile Menu -->
-  <div class="md:hidden hidden" id="mobile-menu">
-    <div class="px-4 py-3 bg-white border-t border-gray-100 shadow-lg overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)]">
+  <div class="lg:hidden hidden" id="mobile-menu">
+    <div class="px-4 py-3 bg-white border-t border-gray-100 shadow-lg overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)]">
       <div class="flex flex-col gap-2 pb-3">
         <a href={appLink(Astro.url.pathname, 'mobile-nav-signup')} class="btn-primary w-full text-center">
           Get Started Free
@@ -221,7 +221,7 @@ function isActive(href: string): boolean {
   });
 
   // Turning a phone or widening the window past the phone menu must not leave the page unscrollable.
-  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
     if (e.matches && isOpen) closeMenu();
   });
 
