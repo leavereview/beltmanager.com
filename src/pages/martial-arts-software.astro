@@ -177,6 +177,16 @@ const relatedGuides = [
   { href: '/blog/types-of-martial-arts/', title: 'Types of Martial Arts', text: 'Choosing which disciplines to offer at your school' },
 ];
 
+// Hub links to the per-discipline pages, so this pillar passes weight down and is clearly the parent topic.
+const disciplinePages = [
+  { href: '/karate-school-software/', title: 'Karate School Software', text: 'Kyu and dan grades, kata readiness and belt tests for karate dojos' },
+  { href: '/bjj-gym-software/', title: 'BJJ Gym Software', text: 'Belts and stripes, time at belt and attendance for jiu-jitsu academies' },
+  { href: '/taekwondo-school-software/', title: 'Taekwondo School Software', text: 'Geup, poom and dan tracking with poomsae lists per belt' },
+  { href: '/judo-club-software/', title: 'Judo Club Software', text: 'Kyu and dan tracking, with throws and kata per belt' },
+  { href: '/mma-gym-software/', title: 'MMA Gym Software', text: 'A multi-discipline schedule with a belt ladder per discipline' },
+  { href: '/kickboxing-gym-software/', title: 'Kickboxing & Muay Thai Gym Software', text: 'Class schedules, attendance and optional levels' },
+];
+
 const breadcrumbItems = [
   { label: 'Home', url: 'https://beltmanager.com/' },
   { label: 'Martial Arts Software', url: 'https://beltmanager.com/martial-arts-software/' }
@@ -185,7 +195,7 @@ const breadcrumbItems = [
 
 <BaseLayout
   title="Martial Arts Management Software for Dojos & Gyms"
-  description="Belt progression, belt tests, class schedules and attendance in one platform for martial arts schools. Free for up to 25 students. Paid plans from $29 a month."
+  description="Martial arts management software for belt progression, belt tests, class schedules and attendance. Free for up to 25 students. Paid plans from $29 a month."
 >
   <PageHero
     eyebrow="Complete Platform Guide"
@@ -195,7 +205,7 @@ const breadcrumbItems = [
   >
     <BreadcrumbsEnhanced slot="breadcrumbs" site="beltmanager" items={breadcrumbItems} contained={false} />
     <p slot="lead">
-      The management platform for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing through Stripe.
+      Martial arts management software for dojos, academies, and combat sports gyms. Belt tracking, belt tests, class schedules, attendance and family communication in one system, with US card billing through Stripe.
     </p>
     <div slot="visual" class="relative pb-16 sm:pb-12 lg:pb-8 lg:pr-10">
       <AppFrame {...SCREENS.dashboard} aspect="4 / 3" priority />
@@ -426,8 +436,28 @@ const breadcrumbItems = [
     </div>
   </section>
 
-  <!-- Related Guides -->
+  <!-- Discipline hub -->
   <section class="section band-white">
+    <div class="container-custom">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="title-display-md mb-3">Martial Arts Management Software for Your Discipline</h2>
+        <p class="mb-8 text-muted">
+          Each art grades differently, so BeltManager lets you set up your own belt system. See how it works for your school, or <a href="/compare/" class="text-brand-red hover:underline">compare BeltManager with other martial arts software</a>.
+        </p>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {disciplinePages.map((page) => (
+            <a href={page.href} class="panel panel-hover group block p-6">
+              <h3 class="mb-1 font-semibold text-ink group-hover:text-brand-700">{page.title}</h3>
+              <p class="text-sm text-muted">{page.text}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Guides -->
+  <section class="section band-canvas">
     <div class="container-custom">
       <div class="mx-auto max-w-5xl">
         <h2 class="title-display-md mb-8">Related Guides</h2>
@@ -443,7 +473,7 @@ const breadcrumbItems = [
     </div>
   </section>
 
-  <section class="section band-canvas">
+  <section class="section band-white">
     <div class="container-custom">
       <div class="mx-auto max-w-5xl">
         <ComparisonTable
@@ -455,7 +485,7 @@ const breadcrumbItems = [
     </div>
   </section>
 
-  <section class="band-white py-8 md:py-12">
+  <section class="band-canvas py-8 md:py-12">
     <div class="container-custom">
       <div class="mx-auto max-w-5xl">
         <FAQEnhanced

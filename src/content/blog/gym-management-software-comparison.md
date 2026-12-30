@@ -22,7 +22,7 @@ faqs:
 
 Most "gym management software comparison" articles are written for gyms. If you run a dojo, the comparison you actually need is a step earlier: **should you be buying gym software at all, or something built around rank?**
 
-That question decides more than which vendor you pick. We build [martial arts software](/martial-arts-software/), so we have an obvious bias — this guide is written to be useful even if you conclude general gym software is the right call for your school, which for some schools it genuinely is.
+That question decides more than which vendor you pick. We build [martial arts management software](/martial-arts-software/), so we have an obvious bias — this guide is written to be useful even if you conclude general gym software is the right call for your school, which for some schools it genuinely is.
 
 This guide is about the category decision, not a ranked list of vendors. If you already know which side you're on and want every platform's published price at your school size, that is in our [best martial arts software roundup](/blog/best-martial-arts-software/).
 
