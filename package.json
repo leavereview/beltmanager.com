@@ -26,6 +26,7 @@
   "overrides": {
     "deepmerge-ts": "^8.0.2",
     "sharp": "$sharp",
-    "svgo": "^4.1.0"
+    "svgo": "^4.1.0",
+    "css-select": "^7.0.0"
   }
 }
