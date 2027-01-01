@@ -25,7 +25,7 @@ For Martial Arts Professional, Black Belt Magazine, USAdojo.com and Martial Jour
 >
 > A short news item that may suit your readers who run a school.
 >
-> BeltManager, an app for running a martial arts school, is now free forever for schools with up to 25 students, and free with no limit for any school that joins by March 31, 2027.
+> BeltManager, an app for running a martial arts school, is now free forever for schools with up to 25 students, and free with no student limit until March 31, 2027.
 >
 > The idea behind it: a student joins a group like "Kids Karate" once and is on every class's attendance list from then on, so instructors stop re-booking the same students every week. Attendance is one tap per student on a phone, belt tests are recorded in the same place, and parents get a free app to say whether their child is coming.
 >
@@ -54,7 +54,7 @@ For Small Business Trends, Tech.co, MarketScale and Business News Daily (rows 6 
 >
 > I'm John Powell. I build software for small service businesses; I built and sold RevelationPets, booking software for pet care businesses, and I now make BeltManager for martial arts schools.
 >
-> A martial arts school with 25 students has the same admin as a big one: attendance, belt tests and parents to keep informed. We have made BeltManager free forever for schools with up to 25 students, and free for everyone who joins by March 31, 2027. The paid plans start at $29 a month for bigger schools.
+> A martial arts school with 25 students has the same admin as a big one: attendance, belt tests and parents to keep informed. We have made BeltManager free forever for schools with up to 25 students, and free with no student limit until March 31, 2027. The paid plans start at $29 a month for bigger schools.
 >
 > It might make a short piece for [outlet] on a corner of small business that software usually ignores. The release is below, and there is a photo you can use at https://beltmanager.com/images/about-founder.jpg.
 >
@@ -77,7 +77,7 @@ For the UK Karate Podcast and Fighters Only (rows 10 and 11). Same as A, in UK w
 >
 > A short news item that may suit your listeners or readers who run a club.
 >
-> BeltManager, an app for running a martial arts club, is now free for ever for clubs with up to 25 students, and free with no limit for any club that joins by 31 March 2027.
+> BeltManager, an app for running a martial arts club, is now free for ever for clubs with up to 25 students, and free with no student limit until 31 March 2027.
 >
 > The idea behind it: a student joins a group like "Kids Karate" once and is on every class register from then on, so instructors stop re-booking the same students every week. The register is one tap per student on a phone, gradings are recorded in the same place, and parents get a free app to say whether their child is coming.
 >
@@ -106,7 +106,7 @@ For rows 12 to 20.
 >
 > I'm John Powell. I build software for small service businesses; I built and sold RevelationPets, booking software for pet care businesses, and I now make BeltManager for martial arts clubs.
 >
-> A martial arts club with 25 students has the same admin as a big one: registers, gradings and parents to keep informed. We have made BeltManager free for ever for clubs with up to 25 students, and free for everyone who joins by 31 March 2027. The paid plans start at £29 a month for bigger clubs, with no VAT added.
+> A martial arts club with 25 students has the same admin as a big one: registers, gradings and parents to keep informed. We have made BeltManager free for ever for clubs with up to 25 students, and free with no student limit until 31 March 2027. The paid plans start at £29 a month for bigger clubs, with no VAT added.
 >
 > It might make a short piece for [outlet] on a corner of small business that software usually ignores. The release is below, and there is a photo you can use at https://beltmanager.com/images/about-founder.jpg.
 >
