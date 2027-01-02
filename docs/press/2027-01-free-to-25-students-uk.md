@@ -47,7 +47,7 @@ Martial arts clubs can sign up free at https://beltmanager.com/uk/.
 ### Notes to editors
 
 - BeltManager is an app for martial arts club owners and instructors: students and families, groups and timetables, registers, belts and gradings, and a free parent app. Instructors use it in a web browser on a phone, tablet or computer.
-- Plans from 1 April 2027: Free (up to 25 active students), Club £29 a month (up to 75), School £49 a month (up to 150) and Academy £79 a month (no limit). Annual plans cost 10 times the monthly price. Only active students count, and a club that goes over its limit gets 30 days' grace and is never locked out. No VAT is charged: John Powell Ltd is not VAT-registered, so these are full prices. Full pricing: https://beltmanager.com/pricing/
+- Plans from 1 April 2027: Free (up to 25 active students), Club £29 a month (up to 75), School £49 a month (up to 150) and Academy £79 a month (no limit). Annual plans cost 10 times the monthly price. The Free plan has a 1% platform fee on card payments taken through BeltManager; paid plans have none. Only active students count, and a club that goes over its limit gets 30 days' grace and is never locked out. No VAT is charged: John Powell Ltd is not VAT-registered, so these are full prices. Full pricing: https://beltmanager.com/pricing/
 - The parent app: https://apps.apple.com/gb/app/id6820553419 (iPhone) and https://play.google.com/store/apps/details?id=com.beltmanager.parent (Android).
 - BeltManager is made by JOHN POWELL LTD (company number 05408918), established in 2005. John Powell previously built and sold RevelationPets, booking software for pet care businesses.
 - About the company: https://beltmanager.com/about/
